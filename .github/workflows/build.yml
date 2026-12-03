@@ -16,7 +16,7 @@ jobs:
             git clone --depth 1 https://github.com/cubeww/gmx-rs.git /tmp/gmx-rs
             cargo build --release --manifest-path /tmp/gmx-rs/Cargo.toml
           fi
-          touch /tmp/gmx-rs/target/release/Runner.exe
+          python3 -c "open('/tmp/gmx-rs/target/release/Runner.exe','wb').write(b'MZ'+b'\x00'*58+b'\x40\x00\x00\x00PE\x00\x00'+b'\x00'*24)"
       - name: Compile Gunpoint.project.gmx
         run: |
           mkdir -p out
