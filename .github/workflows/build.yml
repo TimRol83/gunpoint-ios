@@ -13,7 +13,7 @@ jobs:
           /tmp/gmx-rs/target/release/gmx-rs --help || true
       - name: Compile Gunpoint.project.gmx
         run: |
-          /tmp/gmx-rs/target/release/gmx-rs Gunpoint.project.gmx -o game.ios || /tmp/gmx-rs/target/release/gmx-rs build Gunpoint.project.gmx -o game.ios
+          BIN=$(find /tmp/gmx-rs/target/release -maxdepth 1 -type f -executable | head -n 1); echo BIN=$BIN; $BIN --help || true; $BIN Gunpoint.project.gmx -o game.ios
           ls -lh game.ios
       - uses: actions/upload-artifact@v4
         with:
