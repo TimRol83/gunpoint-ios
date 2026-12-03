@@ -8,7 +8,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - name: Clone and build gmx-rs
         run: |
-          git clone --depth 1 https://github.com /tmp/gmx-rs
+          git clone --depth 1 https://github.com/cubeww/gmx-rs.git /tmp/gmx-rs
           cargo build --release --manifest-path /tmp/gmx-rs/Cargo.toml
       - name: Compile Gunpoint.project.gmx
         run: |
