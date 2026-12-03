@@ -6,16 +6,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/gmx-rs
+          key: gmx-rs-v1
       - name: Clone and build gmx-rs
         run: |
-          git clone --depth 1 https://github.com/cubeww/gmx-rs.git /tmp/gmx-rs
-          cargo build --release --manifest-path /tmp/gmx-rs/Cargo.toml
+          if [ ! -f /tmp/gmx-rs/target/release/gmx ]; then
+            git clone --depth 1 https://github.com/cubeww/gmx-rs.git /tmp/gmx-rs
+            cargo build --release --manifest-path /tmp/gmx-rs/Cargo.toml
+          fi
+          touch /tmp/gmx-rs/target/release/Runner.exe
       - name: Compile Gunpoint.project.gmx
         run: |
-          GMX=/tmp/gmx-rs/target/release/gmx
-          "$GMX" build --help
-          "$GMX" build Gunpoint.project.gmx || "$GMX" build
-          find . -maxdepth 3 \( -name "data.win" -o -name "game.ios" -o -name "*.unx" \) -exec cp {} ./game.ios \;
+          mkdir -p out
+          /tmp/gmx-rs/target/release/gmx build --manifest-path Gunpoint.project.gmx --target-dir out
+          cp out/data.win ./game.ios
           ls -lh game.ios
       - uses: actions/upload-artifact@v4
         with:
