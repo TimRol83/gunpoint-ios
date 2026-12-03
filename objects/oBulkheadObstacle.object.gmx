@@ -1,0 +1,47 @@
+<object><spriteName>sBulkheadObstacle</spriteName><solid>0</solid><visible>0</visible><depth>-90</depth><persistent>0</persistent><parentName>oBlockRoutes</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Diff=Mimic.image_index-12
+
+if Diff&lt;=0 {
+
+    y=Anchor-(Diff*(44/12))
+
+} else {
+
+    y=Anchor+((4-Diff)*11)
+
+}
+
+if Mimic.State="Closing" {
+    Person=instance_place(x,y,oPerson)
+    if instance_exists(Person) {
+        if SoundPlayed=false {
+            sound_play(aVaultDoorCrunch)
+            SoundPlayed=true
+        }
+        if Person.object_index=oPlayer {
+            KillPlayer()
+            oPlayerShot.CorpseCollision=false
+            oPlayerShot.sprite_index=sPlayerShotBehind
+            oPlayerShot.vspeed=0
+            oPlayerShot.hspeed=0
+            oPlayerShot.image_xscale=oPlayer.Facing
+        } else { //Must be a guard
+            OpponentCorpse=instance_create(Person.x,Person.y,Person.Corpse)  
+            OpponentCorpse.image_xscale=Person.image_xscale 
+            if Person.image_xscale=1 { //He's facing right
+                OpponentCorpse.sprite_index=OpponentCorpse.DeadDown
+            } else {
+                OpponentCorpse.sprite_index=OpponentCorpse.DeadUp 
+            } 
+            RatingsKill(Person)
+            with Person { instance_destroy() }
+        }
+    }
+} else {
+    SoundPlayed=false //For next time
+}
+</string></argument></arguments></action></event>
+</events></object>

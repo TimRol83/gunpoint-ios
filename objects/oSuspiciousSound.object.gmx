@@ -1,0 +1,88 @@
+<object><spriteName>sLaserSight</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+for (i=0;i&lt;instance_number(oGunman);i=i+1) { //Make everyone turn to face it
+        ThisGuard=instance_find(oGunman,i)
+        if instance_exists(ThisGuard) {
+            if ThisGuard.State="Guarding" { //Only if they're not busy and nearby
+               if x&lt;ThisGuard.x {ThisGuard.image_xscale=-1} else {ThisGuard.image_xscale=1}
+            }
+        }
+}
+
+for (i=0;i&lt;instance_number(oNoiseDetector);i=i+1) { //Make everyone turn to face it
+        ThisGuard=instance_find(oNoiseDetector,i)
+        if instance_exists(ThisGuard) {
+            ThisGuard.Activate=true
+        }
+}
+
+if instance_exists(oRatings) {
+    oRatings.Noise=oRatings.Noise+1
+}
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Floor!=0 {exit}
+
+Zone=instance_place(x,y,oSoundZone)
+
+if instance_exists(Zone) {
+    FloorHeight=(Zone.sprite_height*Zone.image_yscale)
+    ZoneUp=instance_place(Zone.x,Zone.y-FloorHeight,oSoundZone)
+    ZoneDown=instance_place(Zone.x,Zone.y+FloorHeight,oSoundZone)
+    Floor=Zone.y
+    y=Zone.bbox_bottom-5 //Put myself high enough off the ground that guards can see how to get to me.
+    Zone.SoundHeard="Suspicious"
+} else { exit }
+
+//Are there any guards at all?
+if instance_exists(oGunman) {
+    NearestGuard=noone
+    //Are there any guards on this floor?
+    for (i=0;i&lt;instance_number(oGunman);i=i+1) { //Check every guard in the room
+        ThisGuard=instance_find(oGunman,i)
+        if instance_exists(ThisGuard) {
+            if place_meeting(ThisGuard.x,ThisGuard.y,oSoundZone) { //He's indoors
+                if ThisGuard.State="Guarding" or ThisGuard.State="Patrol" or ThisGuard.State="Switching" {
+                    if (ThisGuard.Zone=Zone) { //Should probably check he has a clear route to it here
+                        CheckNearestGuard()
+                    } else if Zone.Stairs!=1 { //Or this floor has stairs
+                        //And he's on the floor above and can get to the stairs
+                        if ZoneUp!=noone {
+                            if ThisGuard.Zone=ZoneUp &amp;&amp; ZoneUp.Stairs!=1 {
+                                if !collision_line(ThisGuard.x,ThisGuard.y,ZoneUp.Stairs,ThisGuard.y,oBlockRoutes,false,true) {
+                                    CheckNearestGuard()
+                                }
+                            }
+                        } 
+                        
+                        if ZoneDown!=noone { //Or he's on the floor below and can get to the stairs
+                             if ThisGuard.Zone=ZoneDown &amp;&amp; ZoneDown.Stairs!=1 {
+                                if !collision_line(ThisGuard.x,ThisGuard.y,ZoneDown.Stairs,ThisGuard.y,oBlockRoutes,false,true) {
+                                    CheckNearestGuard()
+                                }
+                             }
+                        }
+                        
+                    }
+                }
+                
+            }
+        }
+    }
+    
+    if NearestGuard!=noone { 
+      if NearestGuard.Zone!=Zone or !collision_line(x,NearestGuard.y,NearestGuard.x,NearestGuard.y,oBlockRoutes,true,true) { //Don't do anything if we're ont he same floor but can't get there.
+        NearestGuard.SoundHeard="Suspicious" 
+
+        if NearestGuard.Floor=Floor {
+            NearestGuard.DestinationX=x
+        } else {
+            NearestGuard.DestinationX=NearestGuard.StairsX
+        }
+        NearestGuard.FinalDestination=self.id
+        NearestGuard.DestinationY=Floor
+        NearestGuard.DestinationType="Sound"
+      }        
+    }
+}
+</string></argument></arguments></action></event>
+</events></object>

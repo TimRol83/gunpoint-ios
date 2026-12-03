@@ -1,0 +1,61 @@
+<object><spriteName>sGessler</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>oGunman</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+;
+;
+// Sprites
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+with MyGun { instance_destroy() }
+MyGun=oGesslerController.MyGun
+MyGun.Owner=self.id
+    SetupOutlines()
+MyDescriber.MyDescription="Fritz Gessler, Intex CEO. Kill or incapacitate."
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+if Gunpoint=true &amp;&amp; (sprite_index=WalkingSprite or sprite_index=ShootingSprite) {
+
+    if !instance_exists(oDialogueGessler) { instance_create(x,y,oDialogueGessler) }
+    oDialogueGessler.Enabled=true
+    
+}
+
+
+
+if sprite_index=sGesslerDraw &amp;&amp; image_index&gt;image_number-1 {
+    sprite_index=sGesslerShoot
+    image_speed=0
+    image_index=0
+}
+
+if Surrendered=true { 
+    speed=0 
+    StandingSprite=sGesslerSurrendered
+    ShootingSprite=sGesslerSurrendered
+    if sprite_index=sGesslerSurrender {
+        if image_index&gt;image_number-1 {
+            sprite_index=sGesslerSurrendered
+            image_index=0
+        }
+    }
+
+}
+</string></argument></arguments></action></event>
+</events></object>

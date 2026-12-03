@@ -1,0 +1,179 @@
+<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>-1</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>oLoops.Reboot=true
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Fade music while this alarm is ticking
+;
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="3"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Finish fading something in
+;
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="4"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="5"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Load in tracks 1 frame after room starts
+LoadMusicFiles()
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="8"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Stop main theme on ActOne1
+sound_stop(mTheme)
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+// Disable All Loops - also initialises variables
+oLoops.Raining=false
+oLoops.Music=noone
+DisableAllLoops()
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="48"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//if global.DescriptionsEnabled=true { global.DescriptionsEnabled=false } else { global.DescriptionsEnabled=true }
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="49"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//if global.CrosslinkHighlightEnabled=true { global.CrosslinkHighlightEnabled=false } else { global.CrosslinkHighlightEnabled=true }
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="50"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//ToggleObject(oCrosslinkables)
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="51"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//ToggleObject(oGizmo) What the fuck was this?
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="52"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//ToggleObject(oPlayer) What the fuck was this?
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="53"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//ToggleObject(oMasterLight)
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="54"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//ToggleObject(oHandScanner)
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="55"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//ToggleObject(oDoor)
+//ToggleObject(oDoorOpen)
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="56"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//ToggleObject(oLightSwitch)
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="57"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//ToggleObject(oElevatorButton)
+//ToggleObject(oElevator)
+</string></argument></arguments></action></event>
+    <event eventtype="10" enumb="80"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//StartEnabledLoops()
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Reboot=true {
+    StartEnabledLoops()
+}
+
+if alarm[2]&gt;0 {
+    if FadeOutTime&gt;0 { //Alarm4 prevents crosslink music from starting loud and fading out when room starts.
+        FMODGroupSetVolume(FadeOutGroup,global.MusicVolume*(alarm[2]/(room_speed*FadeOutTime)))
+        //Fraction of the normal music volume current time left on the alarm divided by the total time it was set to.
+    } else {
+        FMODGroupSetVolume(FadeOutGroup,0)
+    }
+}
+
+if alarm[3]&gt;0 {
+    if FadeInTime&gt;0 {
+        FMODGroupSetVolume(FadeInGroup,global.MusicVolume-(global.MusicVolume*(alarm[3]/(room_speed*FadeInTime))))
+    } else {
+        FMODGroupSetVolume(FadeInGroup,global.MusicVolume)
+    }
+}
+
+Indoors=oPlayer.InDark or oPlayer.InLight
+
+if Indoors=true  { //We're indoors
+
+    if Raining=true { //It's raining
+    
+        if RainOutdoors=true or RainIndoors=false { //We think we're outdoors
+        
+            sound_fade(aRain,0,600)
+            sound_volume(aRainIndoors,0.9)
+            RainOutdoors=false
+            RainIndoors=true
+            
+        }
+        
+    }
+    
+} else { //We're outdoors
+
+    if Raining=true { //It's raining
+    
+        if RainIndoors=true or RainOutdoors=false {
+        
+            sound_fade(aRain,0.85,300)
+            sound_fade(aRainIndoors,0,200)
+            RainOutdoors=true
+            RainIndoors=false
+        
+        }
+        
+    }
+    
+}
+        
+if oInventory.Selection=2 {
+
+    if Music=mSubterfuge {
+        
+        if CrosslinkMusic=false or NormalMusic=false {
+            FMODGroupSetVolume(1,global.MusicVolume)
+            FMODGroupSetVolume(3,global.MusicVolume)
+//            FadeLoopIn(3,0.1) //Group 3, crosslink music     
+            CrosslinkMusic=true
+            NormalMusic=true
+            
+        }
+     
+    } else if Music=mLeviathan or Music=mColdHalls or Music=mLeviathanLowKey or Music=mSecurity {
+    
+        if CrosslinkMusic=false or NormalMusic=true {
+            FMODGroupSetVolume(1,0)
+            FMODGroupSetVolume(3,global.MusicVolume)
+            //FadeLoopOut(1,1) //Group 1, normal music
+            //FadeLoopIn(3,0.1) //Group 3, crosslink music
+            NormalMusic=false
+            CrosslinkMusic=true
+        }
+    
+    }
+    
+} else { //Not in crosslink mode
+
+    if Music=mSubterfuge {
+        
+        if CrosslinkMusic=true or NormalMusic=false {
+        
+            FMODGroupSetVolume(1,global.MusicVolume)
+            FMODGroupSetVolume(3,0)
+            CrosslinkMusic=false
+            NormalMusic=true
+            
+        }
+        
+    } else if Music=mLeviathan or Music=mColdHalls or Music=mLeviathanLowKey or Music=mSecurity {
+    
+        if CrosslinkMusic=true or NormalMusic=false {
+            FMODGroupSetVolume(1,global.MusicVolume)
+            FMODGroupSetVolume(3,0)
+            //FadeLoopOut(3,1) //Group 3, 1 second  //If you so much as make this conditional, music stops completely forever.
+            //FadeLoopIn(1,0.1) //Group 1, 1 second
+            NormalMusic=true
+            CrosslinkMusic=false
+        }
+    
+    }
+    
+}
+
+
+if global.MusicVolumeChanged=true {
+    
+    global.MusicVolumeChanged=false
+
+}
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// FMod update
+//On Sound Controller end Step
+FMODUpdate()
+</string></argument></arguments></action></event>
+</events></object>

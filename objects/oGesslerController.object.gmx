@@ -1,0 +1,122 @@
+<object><spriteName>sGessler</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>visible=false
+    instance_create(x,y,oGessler)
+    oGessler.sprite_index=sGesslerShoot
+    oGessler.image_speed=0
+    oGessler.image_index=0
+    oGessler.image_xscale=1
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>sprite_index=sGesslerAmble
+hspeed=-1
+image_xscale=-1
+image_speed=0.3
+with MyDescriber {instance_destroy()}
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="3"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="6"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>NearDoor=instance_nearest(x,y,oDoorOpenIntex)
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>NearDoor=noone
+        MyGun=instance_create(x,y,oGunLink)
+        MyGun.Owner=self.id
+        MyGun.Circuit[3]=true
+        MyGun.Circuit[0]=false
+        MyGun.NullTarget=oCircuitBoxPink
+        MyGun.Anchor.image_index=3
+    SetupOutlines()
+    CreateDescriber("Fritz Gessler, Intex CEO. Kill or incapacitate.")
+//    image_index=-1 WTF?
+image_xscale=-1
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+// Sprites
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>DrawSpriteDarkInCrosslink()
+
+with MyGun { CrosslinkHighlight(sGunmanGunCrosslink) }
+
+if DealtWith=false { ObjectiveHighlight(self.id) }
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>OffScreenArrow()
+
+if instance_exists(NearDoor) {
+    
+    if HoldOffOnFiring=true {
+
+        MySpot=NearDoor.x+80
+    
+        if visible=true { 
+            NearDoor.alarm[1]=30 //Don't let player get up.
+            if hspeed!=0 &amp;&amp; x&lt;MySpot { //Moving and have reached my spot
+                hspeed=0 //Stop
+                GesslerBecomesAttackable(120) //Makes me invisible so this won't trigger again
+                sound_play(aPistolLoad)
+                oGessler.Cocked="Cocked"
+            }
+        }
+        
+    }
+}
+
+DebugText=""
+if oPlayer.y&lt;y+10 {
+    DebugText=DebugText+"Player y close to mine, "
+    if !instance_exists(oGessler) {
+        DebugText=DebugText+"No existing Gessler, "
+        if DealtWith=false {
+            DebugText=DebugText+"Not dealt with, "
+            if HoldOffOnFiring=false { //Player roughly on my floor and hasn't been doorbashed
+                DebugText=DebugText+"Not holding off on firing, "
+                if !collision_line(x,y,oPlayer.x,oPlayer.y,oBlock,false,true) { //Clear line of sight
+                    DebugText=DebugText+"No blocks in the way, creating Gessler."
+                    GesslerBecomesAttackable(1)
+                }
+            }
+        }
+    }
+}
+
+if instance_exists(oDialogueGessler) {
+    if oDialogueGessler.Enabled=true {
+        if collision_line(x,y,oPlayer.x,oPlayer.y,oBlock,false,true) { //No clear line of sight
+            with (oDialogueGessler) {oDialogueGessler.Enabled=false}
+        }
+    }
+}
+        
+
+if sprite_index=sGesslerPress {
+    if image_index&gt;image_number-1 {
+        image_index=sGessler
+    }
+}
+</string></argument></arguments></action></event>
+</events></object>

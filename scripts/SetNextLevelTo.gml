@@ -1,0 +1,1 @@
+oInventory.NextMission=argument0

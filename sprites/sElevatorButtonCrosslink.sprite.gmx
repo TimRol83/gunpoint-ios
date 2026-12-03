@@ -1,0 +1,7 @@
+<sprite><type>0</type><xorig>60</xorig><yorigin>10</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>55</bbox_left><bbox_right>63</bbox_right><bbox_top>7</bbox_top><bbox_bottom>23</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+    <frame index="0">images\sElevatorButtonCrosslink_0.png</frame>
+    <frame index="1">images\sElevatorButtonCrosslink_1.png</frame>
+    <frame index="2">images\sElevatorButtonCrosslink_2.png</frame>
+    <frame index="3">images\sElevatorButtonCrosslink_3.png</frame>
+    <frame index="4">images\sElevatorButtonCrosslink_4.png</frame>
+</frames></sprite>

@@ -1,0 +1,71 @@
+<object><spriteName>sHightowerLiftExit</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>DrawSpriteDarkInCrosslink()
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if image_index&gt;image_number-1 {
+
+    if sprite_index=sHightowerLiftExit {
+        sprite_index=sHightowerWalk
+        image_index=0
+        hspeed=1
+        image_speed=0.4
+    } else if sprite_index=sHightowerJump {
+        image_speed=0
+        image_index=image_number-1
+        gravity=theGravity
+        vspeed=3
+        hspeed=1
+    } else if sprite_index=sHightowerLand {
+        sprite_index=sHightowerWalk
+        image_index=0
+        hspeed=2
+        image_speed=0.4
+    }
+    
+}
+
+if sprite_index=sHightowerLiftExit {
+
+    if image_index&gt;21 &amp;&amp; ShotsFired&lt;1 {
+        sound_play(aSilencedShot)
+        ShotsFired=1
+        with instance_nearest(x,y,oWindow) { GlassBrokenBy(oHightower) }
+        oSelena.x=oSelena.x+30
+        oSelena.hspeed=2.7
+        oSelena.vspeed=1
+        oSelena.sprite_index=sSelenaFall
+        oSelena.gravity=theGravity
+    }
+    
+} else if sprite_index=sHightowerLand {
+    if image_index&gt;18 &amp;&amp; ShotsFired&lt;2 {
+        sound_play(aSilencedShot)
+        ShotsFired=2
+    } else if image_index&gt;24 &amp;&amp; ShotsFired&lt;3 {
+        sound_play(aSilencedShot)
+        ShotsFired=3
+    }
+}
+    
+
+if sprite_index=sHightowerJump {
+    if place_meeting(x,y+vspeed+theGravity,oSolid) {
+        PreserveRight()
+        PreserveBottom()
+        sprite_index=sHightowerLand
+        RestoreRight()
+        RestoreBottom()
+        move_contact_solid(270,-1)
+        vspeed=0
+        hspeed=0
+        gravity=0
+        image_speed=0.3
+        image_index=0
+    }
+}
+
+if x&gt;room_width+sprite_width { instance_destroy() }
+</string></argument></arguments></action></event>
+</events></object>

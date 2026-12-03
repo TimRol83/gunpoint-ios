@@ -1,0 +1,97 @@
+<object><spriteName>sCamera</spriteName><solid>0</solid><visible>-1</visible><depth>-1024</depth><persistent>0</persistent><parentName>oCrosslinkables</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>AlarmDistance=room_width
+if instance_exists(oAlarm) {
+    for (i=0;i&lt;instance_number(oAlarm);i=i+1) {
+        ThisAlarm=instance_find(oAlarm,i)
+        if ThisAlarm.y&gt;y &amp;&amp; ThisAlarm.y&lt;y+sprite_height { //on our floor
+            ThisDistance=abs(ThisAlarm.x-x)
+            if ThisDistance&lt;AlarmDistance {
+                LinkTarget=ThisAlarm
+                AlarmDistance=ThisDistance
+            }
+        }
+    }
+}
+
+/*
+if instance_exists(LinkTarget) {
+     //if point_distance(x,y,LinkTarget.x,LinkTarget.y) &gt; 150 { LinkTarget=noone } else { 
+        LinkTarget.CameraCount=LinkTarget.CameraCount+1 
+        LinkTarget.Reset=true
+     //}
+}
+*/
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>InitialiseElectronics()
+Name="a security camera"
+ConnectFromText="This security camera will activate"
+image_speed=0
+image_index=1
+Alarmed=false
+Disabled=false
+depth=-128
+// Set up outlines
+OutlineLeft=bbox_left
+OutlineTop=bbox_top
+OutlineRight=bbox_left+25
+OutlineBottom=bbox_top+25
+CreateDescriber("A security camera. Activates anything it's linked to when it sees an intruder.")
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkHighlight(sCameraCrosslink)
+
+/*
+if instance_exists(LinkTarget) {
+    if LinkTarget.object_index=oAlarm { draw_text(x,bbox_top+35,"count " + string(LinkTarget.CameraCount)) }
+}
+
+*/
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>/*
+if instance_exists(LinkTarget) {
+    if LinkTarget.object_index=oAlarm { LinkTarget.CameraCount=LinkTarget.CameraCount+1 }
+}
+*/
+
+if Broken=true { exit }
+
+if Activate=true {
+
+   ActivateTarget()
+   
+    if Disabled=false {
+        Disabled=true
+        image_index=0
+    } else {
+        Disabled=false
+        image_index=1
+    }
+   
+    Activate=false
+        
+}
+
+if Disabled=true { exit }
+
+if place_meeting(x,y,oPlayer) &amp;&amp; oPlayer.visible=true {
+    if Alarmed=false {
+        Alarmed=true
+        image_index=2
+       ActivateTarget()
+        if room=ActOne5 {
+            global.SeenAtDataSec=true
+        } else if room=ActPolice5 {
+            global.SeenInTheRoom=true
+        }
+    }
+} else {
+    if Alarmed=true {
+        Alarmed=false
+        image_index=1
+        //if LinkTarget!=noone {LinkTarget.Activate=true} // Not gonna do this, too annoying with alarms
+    }
+}
+</string></argument></arguments></action></event>
+</events></object>

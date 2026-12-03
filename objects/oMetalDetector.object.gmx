@@ -1,0 +1,88 @@
+<object><spriteName>sMetalDetector</spriteName><solid>0</solid><visible>-1</visible><depth>-512</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if instance_exists(oDoorOpen) {
+        LinkTarget=noone
+        for (i=0;i&lt;instance_number(oDoorOpen);i=i+1) { 
+            ThisDoor=instance_find(oDoorOpen,i)
+            if ThisDoor.Circuit=Circuit &amp;&amp; point_distance(x,y,ThisDoor.x,ThisDoor.y)&lt;185 &amp;&amp; abs(y-ThisDoor.y)&lt;45 {
+                if instance_exists(LinkTarget) {
+                    if point_distance(x,y,ThisDoor.x,ThisDoor.y) &lt; point_distance(x,y,LinkTarget.x,LinkTarget.y) {
+                        LinkTarget=ThisDoor
+                    }
+                } else {
+                    LinkTarget=ThisDoor
+                }
+            }
+        }
+    
+}
+if place_meeting(x,y,oNoTarget) { LinkTarget=noone }
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>InitialiseElectronics()
+Name="a motion detector"
+ConnectFromText="This motion detector will activate"
+image_speed=0
+image_index=0
+        
+NearestPerson=instance_nearest(x,y,oPerson)
+NearestPersonLeft=NearestPerson.x&lt;x
+NearestPersonOverlap=NearestPerson.bbox_bottom&gt;=bbox_top &amp;&amp; NearestPerson.bbox_top&lt;=bbox_bottom
+NearestPersonLast=NearestPerson
+NearestPersonLastLeft=NearestPerson.x&lt;x
+NearestPersonLastOverlap=NearestPersonOverlap
+
+alarm[0]=5
+;
+;
+;
+// Set up outlines
+OutlineLeft=bbox_left
+OutlineRight=bbox_right
+OutlineBottom=bbox_bottom
+OutlineTop=bbox_top
+CreateDescriber("A motion detector. Triggers when anyone walks through.")
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkHighlight(sMetalDetectorCrosslink)
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=false { visible=true }
+if Activate=true {
+
+    if image_index=0 {
+        image_index=1
+    } else {
+        image_index=0
+    }
+    
+    
+    ActivateTarget()
+
+    Activate=false
+    
+}
+
+NearestPerson=instance_nearest(x,y,oPerson)
+NearestPersonLeft=NearestPerson.x&lt;x
+NearestPersonOverlap=NearestPerson.bbox_bottom&gt;=bbox_top &amp;&amp; NearestPerson.bbox_top&lt;=bbox_bottom
+
+if NearestPerson=NearestPersonLast {
+
+   if NearestPersonOverlap or NearestPersonLastOverlap {
+
+      if NearestPersonLeft != NearestPersonLastLeft {
+
+         Activate=true
+
+      }
+
+   }
+
+}
+
+NearestPersonLast=NearestPerson
+NearestPersonLastLeft=NearestPerson.x&lt;x
+NearestPersonLastOverlap=NearestPersonOverlap
+// Description("")
+Description("Motion detectors trigger when anyone walks through.")
+</string></argument></arguments></action></event>
+</events></object>

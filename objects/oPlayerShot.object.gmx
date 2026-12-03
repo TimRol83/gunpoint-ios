@@ -1,0 +1,135 @@
+<object><spriteName>sPlayerShot</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//MyDot=instance_create(x,y,oTestDot)
+
+if instance_exists(oStairArrive) { with oStairArrive {instance_destroy()} }
+if instance_exists(oStairArrive) { with oStairEnter {instance_destroy()} }
+;
+;
+;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="7" enumb="7"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>image_index=image_number-1
+image_speed=0
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>x=round(x)
+y=round(y)
+oPlayer.speed=0
+oPlayer.x=x
+oPlayer.y=y
+
+DebugText=""
+if CorpseCollision=false { exit } //Only care about collisions if we're flying through the air.
+
+GlassCollision=instance_place(x+hspeed,y+vspeed,oGlassSolid)
+if instance_exists(GlassCollision) {
+    with GlassCollision { GlassBrokenBy(oPlayerShot) }
+}
+if place_meeting(x,y,oSolid) {
+    OldX=x
+    OldY=y
+    NearestFreeSpotVertical()
+    Debug("Nearest free spot vertical, moved from " + string(OldX) + "," + string(OldY) + " to " + string(x) + "," + string(y))
+    LessOldX=x
+    LessOldY=y
+    NearestFreeSpotHorizontal()
+    Debug("Nearest free spot Horizontal, moved from " + string(LessOldX) + "," + string(LessOldY) + " to " + string(x) + "," + string(y))
+    if x=OldX &amp;&amp; y=OldY { //We're totally stuck
+        NearestFreeSpotVerticalDesperate()
+        if place_meeting(x,y+1,oSolid) {
+              PreserveBottom()
+              sprite_index=sPlayerDead
+              RestoreBottom()
+            vspeed=0
+            gravity=0
+        } else {
+            gravity=theGravity
+        }
+    }
+        
+} else if place_meeting(x,y+vspeed,oSolid) { //If we're going to collide vertically
+   Debug("Vertical collision predicted")
+   if vspeed&lt;0 { //If we're travelling up, we must have hit the roof
+      Debug("Traveling up, vspeed stopped")
+      vspeed=0
+   } else if vspeed&gt;0 { //We must have hit the ground - make us look dead
+     Debug("Travelling down, presumably hitting floor. Gravity and speed zeroed.")
+     vspeed=0
+     gravity=0
+     move_contact_solid(270,-1)
+     if sprite_index=FallingSprite {
+         if image_xscale=-1 {
+              PreserveRight()
+              PreserveBottom()
+              sprite_index=sPlayerDead
+              RestoreRight()
+              RestoreBottom()
+         } else {
+              PreserveLeft()
+              PreserveBottom()
+              sprite_index=sPlayerDead
+              RestoreLeft()
+              RestoreBottom()
+         }
+         sound_play(aPunch4)
+         NearestFreeSpotHorizontal()
+     }
+   }
+}   
+
+
+
+if place_meeting(x+hspeed,y,oSolid) { //If we're going to collide horizontally
+    Debug("Horizontal collision predicted, stopping hspeed")
+    hspeed=0
+}
+
+
+if place_meeting(x,y+1,oSolid) { //&amp;&amp; sprite_index!=FallingSprite - not sure that's needed, fallin' dudes should fall off stuff too.
+    Debug("We've stopped, check we're not overhanging")
+  if !place_meeting(bbox_right,y+1,oSolid) { //No ground beneath us    
+    Debug("But not under right side - move to there to fall off")
+    y=y+1
+    NearestFreeSpotHorizontal()
+    if place_meeting(x,y,oSolid) {
+        x=x+(bbox_right-bbox_left)
+    }
+    PreserveBottom()
+    PreserveLeft()
+    sprite_index=FallingSprite
+    RestoreLeft()
+    RestoreBottom()
+    gravity=theGravity
+  } else if !place_meeting(bbox_left,y+1,oSolid) {
+    Debug("But not under left side - move to there to fall off")
+    y=y+1
+    NearestFreeSpotHorizontal()
+    if place_meeting(x,y,oSolid) {
+        x=x-(bbox_right-bbox_left)
+    }
+    PreserveRight()
+    PreserveBottom()
+    sprite_index=FallingSprite
+    RestoreBottom()
+    RestoreRight()
+    gravity=theGravity
+  } else { //Solid ground all round
+    vspeed=0
+    gravity=0
+    if sprite_index=FallingSprite {
+              PreserveBottom()
+              sprite_index=sPlayerDead
+              RestoreBottom()    
+    }
+  }
+}
+
+if vspeed=0 { friction=0.2 } else { friction=0 }
+
+if DebugText!=OldDebugText { 
+    RollingDebugText=RollingDebugText+"#"+DebugText
+}
+
+OldDebugText=DebugText
+</string></argument></arguments></action></event>
+</events></object>

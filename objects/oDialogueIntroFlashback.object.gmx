@@ -1,0 +1,19 @@
+<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-99999</depth><persistent>0</persistent><parentName>oDialogue</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+AddLine("'Congratulations on purchasing your new BULLFROG brand hypertrousers.'",oPlayer)
+AddLine("'CAUTION: a maximum strength jump may shatter glass ceilings, windows, and... children?'",oPlayer)
+AddLine("'Outdoor use only.'",oPlayer)
+AddLine("Hmm.",oPlayer)
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+if Enabled=true {
+    if Line[0]!="" {
+        ForceUseTip("Space: Continue",oPlayerThrown)
+    } else {
+        Enabled=false 
+        oPlayerThrowingSelf.DialogueOver=true
+    }
+}
+</string></argument></arguments></action></event>
+</events></object>

@@ -1,0 +1,18 @@
+<object><spriteName>sElevatorButton</spriteName><solid>0</solid><visible>-1</visible><depth>512</depth><persistent>0</persistent><parentName>oElevatorButton</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>for (i=0; i&lt;instance_number(oElevatorButton) i=i+1) {
+    ThisThing=instance_find(oElevatorButton,i)
+    if ThisThing.y&gt;y { ThisButtonsFloor=ThisButtonsFloor+1 }
+}    
+global.ElevatorFloor[ThisButtonsFloor]=self.id
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+ThisButtonsFloor=1
+if global.Editing=false {alarm[1]=1}
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+if global.Editing=true {
+    draw_sprite(sElevatorOpening,0,x-32,y)
+}
+//draw_text(x,y+64,string(ThisButtonsFloor))
+</string></argument></arguments></action></event>
+</events></object>

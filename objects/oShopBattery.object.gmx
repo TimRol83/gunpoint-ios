@@ -1,0 +1,33 @@
+<object><spriteName>sShopItem</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>oShopItem</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+action_inherited();
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=true &amp;&amp; BatteryGadgetOwned()=false { visible=false }
+
+if visible=false {exit}
+
+if global.Power&gt;=global.PowerMax {
+    Owned=true
+    global.Power=global.PowerMax
+    Slug="Fully charged."
+} else {
+    if Owned=true { //Only way it could be true at sub-max charge is if buy button was clicked
+        global.Power=global.Power+(1/global.BatteryChargeFactor)
+    }
+    Slug="Current gadget charge: "+string(round(global.Power*global.BatteryChargeFactor))+" / "+string(global.PowerMax*global.BatteryChargeFactor)
+    Owned=false
+}
+
+ShopDescription("The Hushcracker, Prankspasm and Longshot all drain this charge.")
+action_inherited();
+</string></argument></arguments></action></event>
+</events></object>

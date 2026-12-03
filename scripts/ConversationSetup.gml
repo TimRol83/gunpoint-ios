@@ -1,0 +1,10 @@
+oPlayer.ScriptFilename=argument0
+oInventory.NextMission=argument1
+instance_create(0,0,oTextMessage)
+oTextMessage.ClientPortrait=argument2
+oTextMessage.ClientName=argument3
+oTextMessage.ClientBio=argument4
+sound_play(aVibrate)
+sound_volume(aVibrate,1)
+KeyControls=false
+MouseControls=false

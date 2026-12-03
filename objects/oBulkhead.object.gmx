@@ -1,0 +1,58 @@
+<object><spriteName>sBulkhead</spriteName><solid>0</solid><visible>-1</visible><depth>64</depth><persistent>0</persistent><parentName>oCrosslinkables</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>image_speed=MaxSpeed
+sound_play(aBulkheadClose)
+State="Closing"
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="4" ename="oPlayer"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//if oPlayer.x &lt; x { oPlayer.x=oPlayer.x-(oPlayer.bbox_right-bbox_left) } else { oPlayer.x=oPlayer.x+(bbox_right-oPlayer.bbox_left) }
+//A holdover from when we used to forgive stanidng under one.
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>InitialiseElectronics()
+Name="a vault door"
+ConnectFromText="This vault door will activate"
+if global.Editing=false {
+    MyBulkhead=instance_create(x,y,oBulkheadObstacle)
+    MyBulkhead.Mimic=self.id
+    instance_create(x,y,oBulkheadWall)
+}
+;
+;
+;
+;
+// Set up outlines
+OutlineLeft=bbox_left
+OutlineRight=bbox_right
+OutlineBottom=bbox_bottom
+OutlineTop=bbox_top
+CreateDescriber("A vault door. Opens when activated, closes "+ string(AutoCloseTime)+" seconds later.")
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>draw_sprite(sBulkheadBackground,0,x,y)
+CrosslinkHighlight(sBulkheadCrosslink)
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Activate=true {  
+    if State="Closed" { //Only open if not already opening
+        image_speed=MaxSpeed
+        sound_play(aBulkhead)
+        State="Opening"
+    }
+    alarm[0]=AutoCloseTime*room_speed //Activation postpones closure even if already open
+    Activate=false
+}
+
+if (image_index&gt;=12 &amp;&amp; State="Opening") { //Going up and we've gone too far
+    
+    ActivateTarget() //Only activate our target when we hit fully open
+    image_speed=0
+    image_index=12
+    State="Open"
+} else if (image_index&gt;(image_number-2) &amp;&amp; State="Closing") { //Going down and we're too far down
+    //if instance_exists(LinkTarget)&amp;&amp;LinkTarget!=self.id {LinkTarget.Activate=true} //Only activate our target when we hit fully shut
+    image_speed=0
+    image_index=0
+    State="Closed"
+}
+// Description
+Description("A vault door that closes shortly after opening.")
+</string></argument></arguments></action></event>
+</events></object>

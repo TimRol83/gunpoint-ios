@@ -1,0 +1,90 @@
+<object><spriteName>sBossDesk</spriteName><solid>0</solid><visible>-1</visible><depth>128</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>sprite_index=OffSprite 
+        oPlayer.sprite_index=sPlayer
+        oPlayer.image_speed=0
+        KeyControls=true
+        MouseControls=true
+        global.LevelComplete=true
+        for (i=0; i&lt;instance_number(oBossDesk) i=i+1) {
+            BossDesk=instance_find(oBossDesk,i)
+            if BossDesk.sprite_index=BossDesk.OnSprite { global.LevelComplete=false } //If any boss desks remain unused, level is not complete
+        }
+        if global.LevelComplete=true {
+            //sound_play(aBorat)
+            ImportantTutorial("Main objectives complete. Head to the subway on the right when you're ready.",420,5)
+        }
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+// Set up outlines
+SetupOutlines()
+OutlineBottom=bbox_bottom-3 //So it doesn't get lost in the floor
+CreateDescriber("This is your objective: a secure terminal with sensitive information.")
+;
+;
+;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if sprite_index=OnSprite { 
+        CrosslinkSprite(MyCrosslinkSprite)
+        ObjectiveHighlight(self.id)
+    } else {
+        DrawSpriteDarkInCrosslink()
+    }
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>OffScreenArrow()
+
+if sprite_index=OffSprite {
+    MyDescriber.MyDescription="You've got what you need from this terminal."
+    UseTip("")
+} else {
+    UseTip("W: Hack")
+}
+
+if instance_exists(oTutorial) {
+    oTutorial.CompulsoryOutline=self.id
+}
+
+if Activate=true {
+
+    Activate=false
+    
+    if oInventory.Selection=2 {    
+            oInventory.Selection=1
+            sound_play(aCrosslinkOff)
+    }
+    
+    if sprite_index=OnSprite { 
+        oPlayer.sprite_index=sPlayerHack
+        oPlayer.image_speed=0.3
+        oPlayer.image_index=0
+        alarm[1]=(oPlayer.image_number/oPlayer.image_speed)-1
+        oPlayer.speed=0
+        oPlayer.Facing=1
+        oPlayer.gravity=0
+        oPlayer.x=x-1
+        oPlayer.y=y+6
+        oPlayer.Contact="Hacking"
+        KeyControls=false
+        MouseControls=false
+    }
+}
+
+if oPlayer.sprite_index=sPlayerHack { //Dont over-animate
+    if oPlayer.image_index&gt;=oPlayer.image_number-1 {
+        oPlayer.image_index=oPlayer.image_number-1
+        oPlayer.image_speed=0
+    }
+}
+
+
+
+    if oPlayer.sprite_index=sPlayerHack &amp;&amp; oPlayer.image_index&gt;9 &amp;&amp; MySoundPlayed=false &amp;&amp; alarm[1]&gt;-1 {
+        sound_play(aDataSteal)
+        MySoundPlayed=true
+    }
+</string></argument></arguments></action></event>
+</events></object>

@@ -1,0 +1,132 @@
+<object><spriteName>sAlarm</spriteName><solid>0</solid><visible>-1</visible><depth>-1</depth><persistent>0</persistent><parentName>oPrankables</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if sprite_index=sAlarmActive {   
+        sprite_index=sAlarm
+        sound_stop(aAlarm)
+}
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>/*
+if CameraCount&lt;1 {
+    DrawCountdown=false
+    Activate=true
+    Reset=false
+}
+*/
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>InitialiseElectronics()
+Name="an alarm"
+ConnectFromText="This alarm will activate"
+image_speed=0.3
+// Set up outlines
+OutlineLeft=bbox_left
+OutlineRight=bbox_right
+OutlineBottom=bbox_bottom
+OutlineTop=bbox_top
+CreateDescriber("An alarm. When it goes off, the nearest guard comes to deactivate it.")
+;
+;
+;
+;
+;
+;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkHighlight(sAlarmCrosslink)
+/*
+if DrawCountdown=true {
+    Width=(bbox_right+20)-(bbox_left-20)
+    draw_set_color(c_red)
+    draw_set_alpha(1)
+    draw_rectangle(bbox_left-20,bbox_bottom+20,bbox_left-20 + Width*(alarm[1]/TamperTimer),bbox_bottom+15,false)
+    draw_set_halign(fa_center)
+    if CameraCount&lt;1 { draw_text(x,bbox_bottom+35,"Camera feed lost!") }
+    draw_set_halign(fa_left)
+}
+
+
+
+
+draw_text(x,bbox_bottom+35,"reset " + string(Reset))
+draw_text(x,bbox_bottom+25,"Problem " + Problem)
+
+
+
+
+//    draw_text(x,bbox_bottom+10,string(floor(alarm[1]*room_speed)/100))
+    draw_text(x,bbox_bottom+20,string(CameraCount))
+    if instance_exists(global.CurrentSource) {
+        if instance_exists(global.CurrentSource.LinkTarget) {
+            draw_text(x,bbox_bottom+30,string(global.CurrentSource.LinkTarget.object_index))
+            draw_text(x,bbox_bottom+40,string(object_index))
+            draw_text(x,bbox_bottom+50,string(global.CurrentSource.object_index))
+        }
+    }*/
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Activate=true {
+//    if sprite_index=sAlarm { //We're not on
+        sprite_index=sAlarmActive
+        sound_stop(aAlarm)
+        sound_play(aAlarm)
+        //alarm[0]=180 // Boredom alarm, complicates matters#
+        if instance_exists(MySound) { with MySound { instance_destroy() } }
+        MySound=instance_create(x,y,oSuspiciousSound)
+/*    } else {
+        sprite_index=sAlarm
+        sound_stop(aAlarm)
+    }*/
+    Activate=false
+}
+
+if Disarm=true {
+    
+        sprite_index=sAlarm
+        sound_stop(aAlarm)
+        if instance_exists(MySound) { with MySound { instance_destroy() } }
+        Disarm=false
+        
+        ActivateTarget()
+        
+}
+
+
+/* Tamper proofing
+if OldLinkSource!=LinkSource  {
+        Problem="OldLinkSource!=LinkSource"
+        Reset=true
+}
+
+if instance_exists(LinkSource) {
+    if LinkSource.LinkTarget!=self.id { //The thing I think is linking to me isn't linking to me anymore!
+        Problem="LinkSource.LinkTarget!=self.id"
+        LinkSource=noone
+        Reset=true
+    }
+}
+
+OldLinkSource=LinkSource
+
+if floor(alarm[1]/30)=alarm[1]/30 { //Every 30 ticks of alarm[1]
+    sound_play(aSharpClick)
+}
+
+*/
+// Description
+Description("An alarm. Guards within one floor will hear it, and the nearest will come running.")
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>/*
+if CameraCount&lt;1 &amp;&amp; DrawCountdown=false &amp;&amp; Reset=true { //Start countdown if links have changed
+    alarm[1]=TamperTimer
+    DrawCountdown=true
+    Reset=false
+} else if CameraCount&gt;0 &amp;&amp; DrawCountdown=true { //Abort countdown
+    DrawCountdown=false
+    alarm[1]=-1
+}
+
+CameraCount=0
+
+*/
+</string></argument></arguments></action></event>
+</events></object>

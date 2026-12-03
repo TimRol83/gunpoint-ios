@@ -1,0 +1,22 @@
+<sprite><type>0</type><xorig>0</xorig><yorigin>3</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>0</bbox_left><bbox_right>255</bbox_right><bbox_top>0</bbox_top><bbox_bottom>6</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+    <frame index="0">images\sRedFadeOut_0.png</frame>
+    <frame index="1">images\sRedFadeOut_1.png</frame>
+    <frame index="2">images\sRedFadeOut_2.png</frame>
+    <frame index="3">images\sRedFadeOut_3.png</frame>
+    <frame index="4">images\sRedFadeOut_4.png</frame>
+    <frame index="5">images\sRedFadeOut_5.png</frame>
+    <frame index="6">images\sRedFadeOut_6.png</frame>
+    <frame index="7">images\sRedFadeOut_7.png</frame>
+    <frame index="8">images\sRedFadeOut_8.png</frame>
+    <frame index="9">images\sRedFadeOut_9.png</frame>
+    <frame index="10">images\sRedFadeOut_10.png</frame>
+    <frame index="11">images\sRedFadeOut_11.png</frame>
+    <frame index="12">images\sRedFadeOut_12.png</frame>
+    <frame index="13">images\sRedFadeOut_13.png</frame>
+    <frame index="14">images\sRedFadeOut_14.png</frame>
+    <frame index="15">images\sRedFadeOut_15.png</frame>
+    <frame index="16">images\sRedFadeOut_16.png</frame>
+    <frame index="17">images\sRedFadeOut_17.png</frame>
+    <frame index="18">images\sRedFadeOut_18.png</frame>
+    <frame index="19">images\sRedFadeOut_19.png</frame>
+</frames></sprite>

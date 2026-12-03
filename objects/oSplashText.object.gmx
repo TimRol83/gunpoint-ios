@@ -1,0 +1,34 @@
+<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>64</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>BubbleX=view_xview+view_wview/2
+BubbleY=300
+BubbleText="This is an early prototype of some of Gunpoint's mechanics.#
+Please don't give it to anyone else.#
+They can e-mail me at pentadact@gmail.com if they'd like a copy.#
+The first time you play, Gunpoint will record your playthrough.#
+If you'd rather it didn't, or it starts to cause serious juddering, press F2 to disable it.#
+More info: bit.ly/gunpointgame##
+Click to start."
+
+if string(BubbleText)!="" { 
+draw_set_font(fTutorial)
+
+    Width=string_width_ext(BubbleText,global.LineGap,600)+global.TextMargin
+    Height=string_height_ext(BubbleText,global.LineGap,600)
+    Left=floor(BubbleX-Width/2)
+    Right=floor(BubbleX+Width/2)
+    Bottom=floor(BubbleY+Height/2)
+    Top=floor(BubbleY-Height/2)
+    draw_set_alpha(1)
+   draw_set_color(c_black); //Bubble
+   draw_roundrect(Left,Top-6,Right,Bottom+6,false);
+   draw_set_color(c_white); 
+    draw_set_alpha(1)
+   //draw_roundrect(Left,Top,Right,Bottom,true);//Border
+    //Text
+   draw_text_ext(Left+10,Top,BubbleText,global.LineGap,global.MaxTextWidth);
+   
+}
+</string></argument></arguments></action></event>
+    <event eventtype="6" enumb="56"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>room_goto_next()
+</string></argument></arguments></action></event>
+</events></object>

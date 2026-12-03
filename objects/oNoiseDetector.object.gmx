@@ -1,0 +1,66 @@
+<object><spriteName>sNoiseDetector</spriteName><solid>0</solid><visible>-1</visible><depth>-128</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>SoundZone=instance_place(x,y,oSoundZone)
+
+if instance_exists(SoundZone) {
+    FloorHeight=(SoundZone.sprite_height*SoundZone.image_yscale)
+    ZoneUp=instance_place(SoundZone.x,SoundZone.y-FloorHeight,oSoundZone)
+    ZoneDown=instance_place(SoundZone.x,SoundZone.y+FloorHeight,oSoundZone)
+}
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+InitialiseElectronics()
+image_speed=0
+image_index=0
+
+Name="a sound detector"
+ConnectFromText="This sound detector will activate"
+
+SoundZone=noone
+// Set up outlines
+OutlineLeft=bbox_left
+OutlineRight=bbox_right
+OutlineBottom=bbox_bottom
+OutlineTop=bbox_top
+CreateDescriber("A sound detector. Triggered by sounds on this floor (elevators, etc), or loud noises on adjacent floors (glass, alarms).")
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkHighlight(sNoiseDetectorCrosslink)
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>NextFloorNoise=false
+
+if instance_exists(SoundZone) {
+
+    if instance_exists(ZoneUp) {
+        if ZoneUp.SoundHeard="Suspicious" { NextFloorNoise=true }
+    }
+
+    if instance_exists(ZoneDown) {
+        if ZoneDown.SoundHeard="Suspicious" { NextFloorNoise=true }
+    }
+
+    if SoundZone.SoundHeard="Suspicious" or SoundZone.SoundHeard="Small" or SoundZone.SoundHeard="Tiny" or NextFloorNoise=true {
+        if Reset=true { Activate=true }
+        image_index=1
+        alarm[0]=60
+        Reset=false
+    } else {
+        Reset=true
+    }  
+    
+}
+
+if Activate=true {
+    
+    ActivateTarget()
+
+    Activate=false
+    
+}
+// Description("")
+Description("Noise detectors are triggered when they hear a loud sound on this floor.")
+</string></argument></arguments></action></event>
+</events></object>

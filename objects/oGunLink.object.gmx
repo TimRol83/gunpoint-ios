@@ -1,0 +1,43 @@
+<object><spriteName>sNull</spriteName><solid>0</solid><visible>-1</visible><depth>-6000</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>InitialiseElectronics()
+Name="a gun"
+ConnectFromText="When trigger is pulled, this gun will activate"
+DetectCircuit()
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if !instance_exists(Owner) { 
+    instance_destroy() 
+    exit
+}
+
+if Activate=true {
+
+    if LinkTarget=noone or LinkTarget=NullTarget {        
+        //Shooting-things code
+        with Owner { 
+                if image_xscale=1 { TargetX=room_width } else { TargetX=0 } //Shoot horizontally, to the edge of the screen
+                sprite_index=ShootingSprite
+                image_index=1
+                image_speed=0.2
+                hspeed=0
+                AccidentalShot=true
+                Shoot(TargetX,y) 
+                AccidentalShot=false
+                            
+        }
+        
+    } else {
+        
+        ActivateTarget()
+        
+    }
+    
+    FixGun()
+    
+    Activate=false
+    
+}
+
+Anchor.x=x
+Anchor.y=y
+</string></argument></arguments></action></event>
+</events></object>

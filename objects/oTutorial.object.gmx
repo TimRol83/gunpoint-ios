@@ -1,0 +1,161 @@
+<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-99999</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Police response time
+if !instance_exists(oSniper) { 
+    instance_create(oSubwaySign.x+20,oSubwaySign.y-5,oSniper) 
+} //Police snipers only show up if all the police snipers are dead
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if instance_exists(oPlayerThrown) {
+    if oPlayerThrown.alarm[0]&gt;0 { exit }
+}
+
+if oInventory.BlackOut=true { exit }
+
+
+if instance_exists(oPlayer.UsableObject) {
+
+    if TheseThingsAreClose(oPlayer,oPlayer.UsableObject,5) {
+        
+        if OldUsableObject!=oPlayer.UsableObject {
+            UseTipAlpha=0
+            OldUsableObject=oPlayer.UsableObject
+        }
+        if global.ShowUseTips=true { ShowUseTip(oPlayer.UsableObject) }
+        
+        //Highlight(oPlayer.UsableObject)
+        
+    } else {
+    
+        oPlayer.UsableObject=noone
+        OldUsableObject=noone
+        //UseTipAlpha=0
+        
+    }
+    
+}
+
+if global.ShowTooltips=true {
+
+    MouseMoved=false
+    if MouseXDifference!=(mouse_x-view_xview[0]) or MouseYDifference!=(mouse_y-view_yview[0]) { MouseMoved=true }
+    MouseXDifference=(mouse_x-view_xview[0])
+    MouseYDifference=(mouse_y-view_yview[0])
+
+    //Look for nearest thing to describe, if one is close enough
+    
+      if instance_exists(oDescriber) &amp;&amp; oInventory.Selection!=2 {
+        ClosestThing=instance_nearest(mouse_x,mouse_y,oDescriber) //Only let this change if we moved the mouse.
+        if DescriptionRange(ClosestThing) &amp;&amp; ClosestThing.MyDescription!="" &amp;&amp; (TooltipShowing=true or MouseMoved=true) {            
+            Text=ClosestThing.MyDescription
+            alarm[0]=30
+            Margin=OutlineMargin
+            draw_set_color(c_white)
+            draw_set_alpha(OutlineAlpha)
+            if room!=MissionInterface { 
+                CustomOutline(ClosestThing,Margin)
+            }
+            TooltipShowing=true
+        } else {
+            TooltipShowing=false
+        }        
+      }
+
+    //Hide it if there's a tutorial box active
+    if instance_exists(oGuidance) { 
+                if oGuidance.visible=true {
+                    Text=""
+                }
+    }
+            
+    //Display it if we have a valid one
+    if  Text!="" { 
+            DescriptionBubble(view_xview+view_wview/2,view_yview+view_hview,Text)
+    }
+
+}
+
+/* Now handled by ObjectiveHighlight()
+if instance_exists(CompulsoryOutline) &amp;&amp; !instance_exists(oGuidance) {
+    if CompulsoryOutline.Examined=false {
+        draw_set_color(c_white)
+        draw_set_alpha(1)
+        Outline(CompulsoryOutline)
+        
+        if global.ShowTooltips=true {
+            if instance_exists(oDescriber) &amp;&amp; !(oInventory.Selection=2 &amp;&amp; mouse_check_button(mb_left))  {
+                ClosestThing=instance_nearest(mouse_x,mouse_y,oDescriber)
+                if DescriptionRange(ClosestThing) {
+                    ClosestThing.Parent.Examined=true
+                }        
+            }
+        }
+    }
+        
+}
+    
+*/
+CountdownSprite=noone //Don't draw anything unless we need to
+Countdown="" //Don't draw a number unless we need one
+
+if instance_exists(oSniper) { 
+    if view_xview[0]+view_wview[0]&gt;oSniper.x &amp;&amp; view_yview[0]+view_hview[0]&gt;oSniper.y { //If sniper's on-screen, don't show anything
+         CountdownSprite=noone
+    } else {
+        CountdownSprite=sSniperPic //If a sniper's here, we don't care about countdowns and shit, just point to it
+    }
+} else {
+    if alarm[1]&gt;-1 { 
+        draw_set_color(c_red)
+        Countdown=string(floor(alarm[1]/60))+"s" //If the police are coming, show how long till they get here
+        CountdownSprite=sCountdownCircle
+    } else { 
+        if oInventory.Selection=3 {
+            draw_set_color(c_white)
+            Countdown=string(floor(oRatings.TimeBest/2))+"s" //If alarm not ticking and no sniper here still show count if gun drawn
+            CountdownSprite=sCountdownCircle
+        }
+    }
+}
+
+        
+//We draw a sprite if there is one, be it a sniper warning or a background for the countdown
+if CountdownSprite!=noone {
+    CountdownDrawY=view_yview[0]+view_hview[0]-41
+    if instance_exists(oSubwaySign) {
+        if oSubwaySign.y&lt;CountdownDrawY { CountdownDrawY=oSubwaySign.y }
+    }
+    CountdownDrawX=view_xview[0]+view_wview[0]-41
+    
+    if global.ShowTutorials=true { draw_sprite(CountdownSprite,0,CountdownDrawX,CountdownDrawY) }
+    
+}    
+    
+if Countdown!="" &amp;&amp; global.ShowTutorials=true { //We only draw text if there's no sniper
+    
+        draw_set_font(fLarge)
+        draw_set_halign(fa_center)    
+        draw_set_alpha(1)
+        draw_text_ext(CountdownDrawX,CountdownDrawY-18,Countdown,global.LineGap,view_wview) //We can only use CountdownDrawX etc because we know CountdownSprite!=noone - it always gets set if Countdown itself is set.
+        draw_set_halign(fa_left)   
+}
+</string></argument></arguments></action></event>
+</events></object>

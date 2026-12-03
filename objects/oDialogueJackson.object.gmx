@@ -1,0 +1,29 @@
+<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-99999</depth><persistent>0</persistent><parentName>oDialogue</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="7"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>oPlayer.sprite_index=sPlayer
+        MouseControls=true
+        KeyControls=true
+        PlayerCollision=true
+        Contact="Down"
+        instance_destroy()
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+;
+AddLine("No, Intex have that whole call recorded!",oJackson)
+AddLine("...",oJackson)
+AddLine("Yeah, well, thank you Captain Hindsight. I didn't know they were bugging me.",oJackson)
+AddLine("...",oJackson)
+AddLine("You can't hear a bug. It's not the fucking nineties.",oJackson)
+AddLine("...",oJackson)
+AddLine(FinalLine,oJackson)
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+ForceUseTip("Space: Continue",oPlayer)
+        
+if Line[0]="" &amp;&amp; alarm[7]=-1 {
+        oPlayer.image_speed=-0.3
+        alarm[7]=oPlayer.image_index/0.3
+        
+}
+</string></argument></arguments></action></event>
+</events></object>

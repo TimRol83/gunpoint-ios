@@ -1,0 +1,12 @@
+<sprite><type>0</type><xorig>25</xorig><yorigin>25</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>15</bbox_left><bbox_right>41</bbox_right><bbox_top>11</bbox_top><bbox_bottom>50</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+    <frame index="0">images\sGesslerPress_0.png</frame>
+    <frame index="1">images\sGesslerPress_1.png</frame>
+    <frame index="2">images\sGesslerPress_2.png</frame>
+    <frame index="3">images\sGesslerPress_3.png</frame>
+    <frame index="4">images\sGesslerPress_4.png</frame>
+    <frame index="5">images\sGesslerPress_5.png</frame>
+    <frame index="6">images\sGesslerPress_6.png</frame>
+    <frame index="7">images\sGesslerPress_7.png</frame>
+    <frame index="8">images\sGesslerPress_8.png</frame>
+    <frame index="9">images\sGesslerPress_9.png</frame>
+</frames></sprite>

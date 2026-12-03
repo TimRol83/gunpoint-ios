@@ -1,0 +1,2 @@
+HideOtherMenus()
+oShopItem.visible=true

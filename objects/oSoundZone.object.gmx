@@ -1,0 +1,41 @@
+<object><spriteName>sSoundZone</spriteName><solid>0</solid><visible>0</visible><depth>1000011</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>MyDebug="Alarm triggered, "
+
+if image_xscale=1 &amp;&amp; image_yscale=1 { 
+    MyDebug=MyDebug+"Image Scales normal, "
+    if place_meeting(x,y,oSizer) {
+            MyDebug=MyDebug+"Sizer collides, "
+        Sizer=instance_place(x,y,oSizer)
+        if instance_exists(Sizer) {
+            image_xscale=Sizer.Width/sprite_width
+            image_yscale=Sizer.Height/sprite_height
+            MyDebug=MyDebug+"Calibrated, "
+            Sized=true
+        }
+    }
+}
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="4" ename="oStairs"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Stairs=other.x
+    //StairsX=other.x
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+;
+;
+;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if SoundHeard!="No" &amp;&amp; alarm[1]=-1 {
+    alarm[1]=5 //I think this was to give guards time to react
+}
+
+if place_meeting(x,y,oGunman) { //Keep track of whether there's anyone on this floor
+    Occupied=true
+} else {
+    Occupied=false
+}
+</string></argument></arguments></action></event>
+</events></object>

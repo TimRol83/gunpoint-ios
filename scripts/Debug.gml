@@ -1,0 +1,2 @@
+DebugText=DebugText+argument0+"
+"

@@ -1,0 +1,49 @@
+<object><spriteName>sLaptop</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>oSubwayGeneric.LaptopsLeft=oSubwayGeneric.LaptopsLeft+1
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>sprite_index=sLaptopOff
+oInventory.LaptopText=""
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+// Set up outlines
+OutlineLeft=bbox_left
+OutlineRight=bbox_right
+OutlineBottom=bbox_bottom
+OutlineTop=bbox_top
+CreateDescriber("This is an optional objective: a laptop with private data you can steal.")
+;
+;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkSprite(sLaptopCrosslink)
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if sprite_index=sLaptop &amp;&amp; alarm[1]=-1 {
+    
+    UseTip("W: Hack")
+    if Activate=true {
+        Activate=false
+        if LaptopText="" {
+            CloseLaptop()
+        } else {
+            oInventory.LaptopText=LaptopText
+            CountLaptop()    
+            ShowPauseMenu()    
+        }
+    }
+    
+} else {
+    UseTip("")
+}
+
+
+if Counted=false {
+    oRatings.Laptops=oRatings.Laptops+1
+    Counted=true
+}
+// desc
+if sprite_index=sLaptopOff {
+    MyDescriber.MyDescription=""
+}
+</string></argument></arguments></action></event>
+</events></object>

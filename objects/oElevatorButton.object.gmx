@@ -1,0 +1,168 @@
+<object><spriteName>sElevatorButton</spriteName><solid>0</solid><visible>-1</visible><depth>512</depth><persistent>0</persistent><parentName>oCrosslinkables</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Summoning to this floor
+//The elevator needs to come here. Its doors are shut and it's ready to move.
+
+//Set its destination and the halfway point - the lift itself should notice this and start moving.
+ElevatorDestination=y
+ElevatorHalfwayPoint=(y+oElevator.y)/2
+
+//Hide it, show the outline
+oElevator.visible=false
+oElevatorOutline.visible=true
+
+if global.Passenger != noone {
+    global.Passenger.visible=false
+}
+
+//Disengage the brakes and lose the animated doors.    
+Stopped="False"
+with(oElevatorOpening) instance_destroy()
+
+sound_play(aElevatorStart)
+sound_loop(aElevatorLoop)
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>global.ElevatorFloor[ThisButtonsFloor]=self.id
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="11"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if oInventory.Selection=2 {
+    alarm[11]=30
+}
+</string></argument></arguments></action></event>
+    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments></action></event>
+    <event eventtype="4" ename="oPlayer"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Contact="Elevator" &amp;&amp; Stopped="Ready" { //The player's in the lift and it's ready to go
+
+    if keyboard_check(key_left) or keyboard_check(key_right) or mouse_check_button_pressed(mb_right) { //If we're trying to get out
+
+        with(oPlayer) {move_contact_solid(270,10)}
+        Contact="Down"
+        KeyControls=true
+        MouseControls=true
+        Attackable=true
+        global.Passenger.depth=-64
+        global.Passenger=noone
+                
+    } else { //Okay, he's not trying to get out. Is he trying to move the lift?
+    
+        if keyboard_check_pressed(key_up) &amp;&amp; instance_exists(global.ElevatorFloor[ThisButtonsFloor+1]) {global.ElevatorDestinationFloor=ThisButtonsFloor+1}
+        if keyboard_check_pressed(key_down) &amp;&amp; instance_exists(global.ElevatorFloor[ThisButtonsFloor-1]) {global.ElevatorDestinationFloor=ThisButtonsFloor-1}
+        if global.ElevatorDestinationFloor!=ThisButtonsFloor &amp;&amp;  instance_exists(global.ElevatorFloor[global.ElevatorDestinationFloor]) {
+            oElevatorButton.image_index=0 //Turn all buttons off
+            global.ElevatorFloor[global.ElevatorDestinationFloor].image_index=1     //Turn the destination floor's button - it will close the doors and summon the lift
+            sound_play(aButton)
+        }
+    
+    }
+
+}
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Don't cycle through image frames
+InitialiseElectronics()
+Name="an elevator button"
+ConnectFromText="When the lift arrives, this button will activate"
+image_speed=0
+global.PlayedStopSound=false
+
+if place_meeting(x,y,oElevator) {image_index=2}
+// Set up outlines
+OutlineLeft=bbox_left+57
+OutlineRight=bbox_left+62
+OutlineBottom=bbox_top+23
+OutlineTop=bbox_top+8
+CreateDescriber("An elevator button. Summons the elevator when activated.")
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkHighlight(sElevatorButtonCrosslink)
+</string></argument></arguments></action></event>
+    <event eventtype="6" enumb="7"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Dead=true { exit }
+
+if image_index=0 {
+
+if Contact="Elevator" or place_meeting(x,y,oPlayer) or global.PlayerAtLiftControls=true { 
+//If he's in the lift, or at this lift door, or at another lift door where the lift is, let him control the lift
+    if oInventory.Selection!=2 { //Don't activate it if we're in Crosslink mode
+    oElevatorButton.image_index=0
+    image_index=1 
+    sound_play(aButton)
+    }
+}
+
+}
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true { exit }
+
+if !instance_exists(oElevator) { 
+    NearestDoors=instance_nearest(x,y,oElevatorDoors)
+    if !instance_exists(NearestDoors) { instance_create(NearestDoors.x,NearestDoors.y,oElevator) } else { instance_destroy() }
+}
+
+if Contact="Elevator" {
+    MyDescriber.MyDescription="Click to summon the elevator here. Guards on this floor will hear it arrive."
+} else {
+    MyDescriber.MyDescription="Summons the elevator. Guards on this floor will hear it arrive."
+}
+
+if image_index=1 &amp;&amp; Stopped="Ready" { //If our button is lit up and the lift is ready to go, we need to do something
+    
+    instance_create(oElevator.x,oElevator.y,oElevatorOpening) //Close the lift doors
+    oElevatorOpening.image_index=7
+    oElevatorOpening.image_speed=-7/28 //It's the opening anim, so play it backwards
+    oElevatorOpening.depth=256
+    if global.Passenger != noone { global.Passenger.depth=512 }
+    
+    sound_play(aElevatorDoors)
+    alarm[0]=28 //At the time the animation finishes, start moving the lift
+    global.ElevatorDestinationFloor=ThisButtonsFloor //Make a note of where we're headed
+    
+    Stopped="True" //We're still not moving, but we need to tell the world we're not ready for passengers or new instructions
+    
+} else {
+
+    if image_index=2 &amp;&amp; !place_meeting(x,y,oElevator) { //We think the lift's here but it's gone
+    
+        image_index=0
+    
+    }
+
+}
+    
+if place_meeting(x,y,oElevator) {
+    if ThisButtonsFloor=global.ElevatorDestinationFloor &amp;&amp; image_index=1 &amp;&amp; global.PlayedStopSound=false {
+        sound_play(aElevatorStop)
+        global.PlayedStopSound=true
+    } 
+} else {
+    if ThisButtonsFloor=global.ElevatorDestinationFloor {
+        global.PlayedStopSound=false
+    }
+}
+
+if image_index=0 &amp;&amp; Contact!="Elevator" &amp;&amp; KeyControls=true &amp;&amp; !place_meeting(x,y,oElevator) { //The lift isn't here and isn't coming and the player's here
+
+    UseTip("W: Call")
+    
+    if oPlayer.UsableObject=self.id &amp;&amp; (keyboard_check_released(key_up) or keyboard_check_released(key_down)) { //He's summoning it
+        
+        sound_play(aButton)
+        Activate=true
+        
+    }
+    
+} else if place_meeting(x,y,oElevator) {
+    if oPlayer.UsableObject=self.id {oPlayer.UsableObject=noone}
+}
+    
+if Activate=true { //He's summoning it
+    
+        if image_index=2 {
+            if instance_exists(LinkTarget) { 
+                Achieve("ElevatorButton")
+                LinkTarget.Activate=true 
+            }
+        }
+        image_index=1
+        
+}
+
+Activate=false
+</string></argument></arguments></action></event>
+</events></object>

@@ -1,0 +1,35 @@
+<object><spriteName>sCameraObjective</spriteName><solid>0</solid><visible>-1</visible><depth>-1024</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>OutlineLeft=bbox_right-25
+OutlineRight=bbox_right
+OutlineBottom=bbox_top+25
+OutlineTop=bbox_top
+CreateDescriber("Your objective: get to the camera and press W to retrieve the footage.")
+image_speed=0
+;
+;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkSprite(sCameraObjective)
+if Used=false {
+    ObjectiveHighlight(self.id)
+}
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>OffScreenArrow()
+
+if Used=false {
+    UseTip("W: Retrieve")
+} else { //Strop showing usetip
+    UseTip("")
+}
+
+if Activate=true {
+    if instance_exists(oUncompletedObjective) {
+        with instance_nearest(x,y,oUncompletedObjective) { instance_destroy() }
+        sound_play(aPurchase)
+    }
+    Activate=false
+    Used=true
+}
+</string></argument></arguments></action></event>
+</events></object>

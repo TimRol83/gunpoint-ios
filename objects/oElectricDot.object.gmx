@@ -1,0 +1,30 @@
+<object><spriteName>sElectricDot</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>draw_sprite_ext(sprite_index,0,x,y,1,1,0,Colour,1)
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if instance_exists(LinkTarget) {
+    if abs(x-LinkTarget.x) &lt; 5 &amp;&amp; abs(y-LinkTarget.y)&lt; 5 {
+        instance_destroy()
+    }
+    
+    if LinkTarget.Detached=true {
+        instance_destroy()
+    }
+    
+}
+if oInventory.Selection=2 {
+    speed=1
+    visible=true
+} else {
+    speed=0
+    visible=false
+}
+if instance_exists(LinkSource) {
+    if place_meeting(x,y,LinkSource) {
+        visible=false
+    }
+}
+</string></argument></arguments></action></event>
+</events></object>

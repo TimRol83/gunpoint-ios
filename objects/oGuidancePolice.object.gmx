@@ -1,0 +1,18 @@
+<object><spriteName>sBullfrogChargePic</spriteName><solid>0</solid><visible>0</visible><depth>-99999</depth><persistent>0</persistent><parentName>oGuidance</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>oTutorial.Text=""
+oTutorial.Priority=10
+
+GuidanceBubble(sBullfrogChargePic,"If there's a gunshot, police will send backup to block the subway.#
+When your gun is drawn, police response time is shown on the right.#
+Guards run to investigate gunshots.",500)
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+if alarm[0] = -1 {
+    if place_meeting(x,y,oPlayer) &amp;&amp; !instance_exists(oGuidanceResolver) {visible=true} 
+    else { 
+        Laptop=instance_nearest(x,y,oLaptop)
+        if Laptop.sprite_index=sLaptopOff { alarm[0]=30 }
+    }
+}
+</string></argument></arguments></action></event>
+</events></object>

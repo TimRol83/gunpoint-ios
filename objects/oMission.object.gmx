@@ -1,0 +1,96 @@
+<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+;
+;
+;
+;
+AcceptLeft=0
+    AcceptRight=0
+    AcceptTop=0
+    AcceptBottom=0 
+    
+    AcceptX1=0
+    AcceptX2=0
+    AcceptY1=0
+    AcceptY2=0
+        
+    ShopLeft=0
+    ShopRight=0
+    ShopTop=0
+    ShopBottom=0
+    
+    yOffset=-oMenu.InterfaceTop-20
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if room!=MissionInterface or visible=false {exit}
+
+draw_set_font(fTutorial)
+draw_set_alpha(0.5)
+draw_set_color(c_black) //Bubble
+draw_rectangle(oMenu.x-oMenu.MissionLeft-64,y,oMenu.MissionRight,y+oMenu.MissionHeight,false)
+MissionBubble(oMenu.x-oMenu.MissionLeft-34,y+5,oMenu.MissionRight,y+oMenu.MissionHeight,MissionTitle)
+
+draw_set_font(fMissionText)
+draw_set_alpha(0)
+MissionBubble(oMenu.x-oMenu.MissionLeft-34,y+5,oMenu.MissionRight,y+oMenu.MissionHeight,MissionText)
+
+BubbleDetails(oMenu.x-oMenu.MissionLeft+138,y+oMenu.MissionHeight-20,"Pay: $"+string(Pay),c_white)
+
+//Here's where you'd check for equipment
+if HasEquipment=true {
+    Bubble(oMenu.MissionRight-50,y+oMenu.MissionHeight-20,"Accept")
+    AcceptLeft=Left
+    AcceptRight=Right
+    AcceptTop=Top
+    AcceptBottom=Bottom
+} else {
+    BubbleEquip(oMenu.MissionRight-10,y+oMenu.MissionHeight-20,"Requires " + Equipment)
+    ShopLeft=Left
+    ShopRight=Right
+    ShopTop=Top
+    ShopBottom=Bottom
+    
+}
+
+draw_sprite(ObjectivePic,0,oMenu.x-oMenu.MissionLeft,y+65)
+</string></argument></arguments></action></event>
+    <event eventtype="6" enumb="56"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=true 
+&amp;&amp; AcceptX1 &lt; mouse_x 
+&amp;&amp; mouse_x &lt; AcceptX2
+&amp;&amp; AcceptY1 &lt; mouse_y 
+&amp;&amp; mouse_y &lt; AcceptY2 &amp;&amp; oInventory.ClickedSomething=false {
+    oInventory.ClickedSomething=true
+    global.Pay=Pay
+    global.CurrentMissionIndex=global.MissionsComplete //Where to store all the ratings data
+    StartMission(MissionRoom,MissionTitle,MissionText)
+}
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Completed!=0 or visible=false {
+    AcceptX1=0
+    AcceptX2=0
+    AcceptY1=0
+    AcceptY2=0
+    ShopRight=0
+    ShopLeft=0
+    ShopBottom=0
+    ShopTop=0
+} else {
+    AcceptX1=AcceptLeft
+    AcceptX2=AcceptRight
+    AcceptY1=AcceptTop
+    AcceptY2=AcceptBottom
+}
+
+if mouse_check_button_released(mb_left) &amp;&amp; visible=true {
+    if mouse_x &lt; ShopRight &amp;&amp;
+    mouse_x &gt; ShopLeft &amp;&amp;
+    mouse_y &lt; ShopBottom &amp;&amp;
+    mouse_y &gt; ShopTop {
+        sound_play(aBlip)
+        GoToShop()
+    }
+}
+
+y=oMenu.y+yOffset
+</string></argument></arguments></action></event>
+</events></object>

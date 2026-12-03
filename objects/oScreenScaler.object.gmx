@@ -1,0 +1,31 @@
+<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>-1</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// screen base(view_wview and view_hview)
+screen_x = 0;
+screen_y = 0;
+screen_w = 680;
+screen_h = 384;
+screen_scale = 2;
+
+// create a surface for the whole screen to be drawn on
+screen = surface_create(screen_w,screen_h);
+
+// this will destroy the screen object if surfaces are not supported on the graphics card, reverting to the viewport method
+if screen = -1{instance_destroy();}
+
+var w,h;
+w=680*2;
+h=384*2;
+room_set_view(Finale,0,true,0,0,680,384,0,0,w,h,0,0,0,0,noone);
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// this draws the surface on the screen
+surface_reset_target();
+draw_clear(0);
+draw_set_blend_mode_ext(bm_one, bm_zero);
+draw_surface_stretched(screen,screen_x,screen_y,screen_w*screen_scale,screen_h*screen_scale);
+draw_set_blend_mode(bm_normal);
+screen_refresh();
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// this sets surface 'screen' as the drawing target for everything in the game, so all drawing will be done on this surface and not on the game screen
+surface_set_target(screen);
+</string></argument></arguments></action></event>
+</events></object>

@@ -1,0 +1,22 @@
+<sprite><type>0</type><xorig>0</xorig><yorigin>3</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>0</bbox_left><bbox_right>255</bbox_right><bbox_top>0</bbox_top><bbox_bottom>6</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+    <frame index="0">images\sBlueFadeOut_0.png</frame>
+    <frame index="1">images\sBlueFadeOut_1.png</frame>
+    <frame index="2">images\sBlueFadeOut_2.png</frame>
+    <frame index="3">images\sBlueFadeOut_3.png</frame>
+    <frame index="4">images\sBlueFadeOut_4.png</frame>
+    <frame index="5">images\sBlueFadeOut_5.png</frame>
+    <frame index="6">images\sBlueFadeOut_6.png</frame>
+    <frame index="7">images\sBlueFadeOut_7.png</frame>
+    <frame index="8">images\sBlueFadeOut_8.png</frame>
+    <frame index="9">images\sBlueFadeOut_9.png</frame>
+    <frame index="10">images\sBlueFadeOut_10.png</frame>
+    <frame index="11">images\sBlueFadeOut_11.png</frame>
+    <frame index="12">images\sBlueFadeOut_12.png</frame>
+    <frame index="13">images\sBlueFadeOut_13.png</frame>
+    <frame index="14">images\sBlueFadeOut_14.png</frame>
+    <frame index="15">images\sBlueFadeOut_15.png</frame>
+    <frame index="16">images\sBlueFadeOut_16.png</frame>
+    <frame index="17">images\sBlueFadeOut_17.png</frame>
+    <frame index="18">images\sBlueFadeOut_18.png</frame>
+    <frame index="19">images\sBlueFadeOut_19.png</frame>
+</frames></sprite>

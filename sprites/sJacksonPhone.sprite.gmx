@@ -1,0 +1,36 @@
+<sprite><type>0</type><xorig>64</xorig><yorigin>51</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>28</bbox_left><bbox_right>97</bbox_right><bbox_top>12</bbox_top><bbox_bottom>50</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+    <frame index="0">images\sJacksonPhone_0.png</frame>
+    <frame index="1">images\sJacksonPhone_1.png</frame>
+    <frame index="2">images\sJacksonPhone_2.png</frame>
+    <frame index="3">images\sJacksonPhone_3.png</frame>
+    <frame index="4">images\sJacksonPhone_4.png</frame>
+    <frame index="5">images\sJacksonPhone_5.png</frame>
+    <frame index="6">images\sJacksonPhone_6.png</frame>
+    <frame index="7">images\sJacksonPhone_7.png</frame>
+    <frame index="8">images\sJacksonPhone_8.png</frame>
+    <frame index="9">images\sJacksonPhone_9.png</frame>
+    <frame index="10">images\sJacksonPhone_10.png</frame>
+    <frame index="11">images\sJacksonPhone_11.png</frame>
+    <frame index="12">images\sJacksonPhone_12.png</frame>
+    <frame index="13">images\sJacksonPhone_13.png</frame>
+    <frame index="14">images\sJacksonPhone_14.png</frame>
+    <frame index="15">images\sJacksonPhone_15.png</frame>
+    <frame index="16">images\sJacksonPhone_16.png</frame>
+    <frame index="17">images\sJacksonPhone_17.png</frame>
+    <frame index="18">images\sJacksonPhone_18.png</frame>
+    <frame index="19">images\sJacksonPhone_19.png</frame>
+    <frame index="20">images\sJacksonPhone_20.png</frame>
+    <frame index="21">images\sJacksonPhone_21.png</frame>
+    <frame index="22">images\sJacksonPhone_22.png</frame>
+    <frame index="23">images\sJacksonPhone_23.png</frame>
+    <frame index="24">images\sJacksonPhone_24.png</frame>
+    <frame index="25">images\sJacksonPhone_25.png</frame>
+    <frame index="26">images\sJacksonPhone_26.png</frame>
+    <frame index="27">images\sJacksonPhone_27.png</frame>
+    <frame index="28">images\sJacksonPhone_28.png</frame>
+    <frame index="29">images\sJacksonPhone_29.png</frame>
+    <frame index="30">images\sJacksonPhone_30.png</frame>
+    <frame index="31">images\sJacksonPhone_31.png</frame>
+    <frame index="32">images\sJacksonPhone_32.png</frame>
+    <frame index="33">images\sJacksonPhone_33.png</frame>
+</frames></sprite>

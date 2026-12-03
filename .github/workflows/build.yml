@@ -1,0 +1,21 @@
+name: Build Gunpoint game.ios
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Clone and build gmx-rs
+        run: |
+          git clone --depth 1 https://github.com /cubeww/gmx-rs.git /tmp/gmx-rs
+          cargo build --release --manifest-path /tmp/gmx-rs/Cargo.toml
+          /tmp/gmx-rs/target/release/gmx-rs --help || true
+      - name: Compile Gunpoint.project.gmx
+        run: |
+          /tmp/gmx-rs/target/release/gmx-rs Gunpoint.project.gmx -o game.ios || /tmp/gmx-rs/target/release/gmx-rs build Gunpoint.project.gmx -o game.ios
+          ls -lh game.ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gunpoint-game-ios
+          path: game.ios

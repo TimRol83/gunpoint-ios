@@ -1,0 +1,136 @@
+<object><spriteName>sElevatorOpen</spriteName><solid>0</solid><visible>0</visible><depth>768</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// We've arrived at our destination and the doors have opened - let the world know we're ready to take a passenger.
+//We've arrived at our destination and the doors have opened - let the world know we're ready to take a passenger.
+
+Stopped="Ready"
+oElevatorOpening.image_speed=0
+
+//Let the poor guy out
+
+if global.Passenger != noone {
+    global.Passenger.depth=0
+    MouseControls=true
+    KeyControls=true
+}
+</string></argument></arguments></action></event>
+    <event eventtype="4" ename="oPlayer"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Stopped="Ready" &amp;&amp; KeyControls=true &amp;&amp; oInventory.Selection!=2 { //He's not in the lift but it is here and ready to go
+    
+    if keyboard_check_released(key_up) or keyboard_check_released(key_down) { 
+        //He wants to get into the lift. 
+        global.Passenger=oPlayer
+        global.Passenger.hspeed=0
+        global.Passenger.vspeed=0
+        global.Passenger.gravity=0    
+        global.Passenger.x=x-6
+        global.Passenger.y=y+4
+        global.Passenger.depth=512
+        global.Passenger.sprite_index=sPlayerSlouch
+        global.Passenger.Facing=1
+        
+        Contact="Elevator"
+        KeyControls=false
+        Attackable=false
+        MouseControls=false
+        
+    }
+        
+}
+
+if Stopped="Ready" &amp;&amp; oInventory.Selection!=2 {
+    if Contact="Elevator" { 
+        UseTip("W: Go up#
+S: Go down")
+    } else {
+        UseTip("W: Get in")
+    }
+}
+</string></argument></arguments></action></event>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+NearDoors=instance_nearest(x,y,oElevatorDoors)
+if instance_exists(NearDoors) {
+    if NearDoors.sprite_index=sElevatorRooke {
+        sprite_index=sElevatorOpenRooke
+    } else if NearDoors.sprite_index=sElevatorLab {
+        sprite_index=sElevatorOpenLab
+    } //Otherwise stay as is
+}
+
+visible=true
+ElevatorDestination=y
+ElevatorHalfwayPoint=y
+
+for (i=0;i&lt;9;i=i+1) {
+    global.ElevatorFloor[i]=noone
+}
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkSprite(sElevatorDoorsCrosslink)
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//Every frame, if we're moving, check if we're about to hit our destination
+//If not, adjust speed depending on how far through our journey we are.
+
+
+
+if Stopped="False" &amp;&amp; instance_exists(global.ElevatorFloor[global.ElevatorDestinationFloor]) { //If we're moving
+       
+
+    //Are we about to reach our destination?
+//We're below it, and going backwards one step would put us above it?
+//or We're above it, and next step we'll be below it
+    if y=ElevatorDestination or (y &gt; ElevatorDestination &amp;&amp; y + vspeed &lt;= ElevatorDestination) or (y &lt; ElevatorDestination &amp;&amp; y + vspeed &gt;= ElevatorDestination) { 
+        
+        y=ElevatorDestination //Snap to the exact location
+        ElevatorHalfwayPoint=y //Make sure we're not going accelerate
+        global.ElevatorFloor[global.ElevatorDestinationFloor].image_index=2 //Tell the button we're here
+        Target=global.ElevatorFloor[global.ElevatorDestinationFloor].LinkTarget
+        if instance_exists(Target) { //And activate its target
+                Achieve("ElevatorButton")
+              Target.Activate=true             
+        }
+        vspeed=0 //And stop
+
+    
+        //We're here, now we need to open the doors
+    
+        instance_create(x,y,oElevatorOpening)
+        OpeningFrames=oElevatorOpening.image_number-1
+        oElevatorOpening.image_speed=OpeningFrames/28
+        oElevatorOpening.depth=256
+        if global.Passenger != noone { global.Passenger.depth=512 }
+        sound_play(aElevatorDoors)
+        sound_stop(aElevatorLoop)
+        alarm[0]=28 //Make a note to destroy them in thirty frames.
+    
+        oElevator.visible=true //Make sure there's an open lift behind them when they open
+        oElevatorOutline.visible=false
+        
+        sound_play(aElevatorBeep)
+        
+        SmallSound(x,y)
+        
+        if global.Passenger != noone {
+            global.Passenger.x=oElevator.x-6
+            global.Passenger.y=oElevator.y+4
+            global.Passenger.Facing=1
+            global.Passenger.hspeed=0
+            global.Passenger.vspeed=0
+            global.Passenger.gravity=0    
+            global.Passenger.visible=true
+            global.Passenger.sprite_index=sPlayerSlouch
+            
+        }
+
+        Stopped="True" //Put the brakes on so we don't keep making movement calculations until our destination changes
+        //But don't let people in yet - that'll happen when the doors are open
+        
+    } else { //Okay, we're not close, adjust speed
+            
+        if y &gt; ElevatorHalfwayPoint + (2*vspeed/(abs(vspeed)+1))&amp;&amp; abs(vspeed)&lt;7 { //If we're below the halfway point and within the speed limit
+            vspeed=vspeed-0.03  //Slow our descent or speed our ascent
+        } else { 
+            vspeed=vspeed+0.03  //Slow our ascent or speed our descent
+        }
+
+    }
+}
+</string></argument></arguments></action></event>
+</events></object>

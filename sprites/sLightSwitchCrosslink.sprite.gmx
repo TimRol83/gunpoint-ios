@@ -1,0 +1,7 @@
+<sprite><type>0</type><xorig>15</xorig><yorigin>16</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>0</bbox_left><bbox_right>30</bbox_right><bbox_top>0</bbox_top><bbox_bottom>31</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+    <frame index="0">images\sLightSwitchCrosslink_0.png</frame>
+    <frame index="1">images\sLightSwitchCrosslink_1.png</frame>
+    <frame index="2">images\sLightSwitchCrosslink_2.png</frame>
+    <frame index="3">images\sLightSwitchCrosslink_3.png</frame>
+    <frame index="4">images\sLightSwitchCrosslink_4.png</frame>
+</frames></sprite>

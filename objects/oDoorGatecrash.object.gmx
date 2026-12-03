@@ -1,0 +1,64 @@
+<object><spriteName>sDoorGatecrashed</spriteName><solid>0</solid><visible>-1</visible><depth>-2</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if place_meeting(x,y,oGunman) &amp;&amp; Halt=false {
+        Achieve("GatecrashersGuard")
+        sound_play(aDoorBash)
+        Opponent=instance_place(x,y,oGunman)
+        OpponentProne=instance_create(Opponent.x,Opponent.y,Opponent.ProneObject)  
+        OpponentProne.sprite_index=Opponent.ProneSprite  
+        if image_xscale=1 { 
+            OpponentProne.image_xscale=-1
+        } else {
+            OpponentProne.image_xscale=1
+        }
+        if Opponent.Type="Gessler" { //Oh boy
+            oGesslerController.OneLiner="You can bill me for the door."
+            oGesslerController.DealtWith=true
+            Achieve("GesslerGatecrash")
+        }
+        with Opponent { instance_destroy() }
+}
+
+if image_index&gt;=(image_number-1) {
+    image_index=image_number-1
+    image_speed=0
+    Halt=true
+}
+
+if place_meeting(x,y+1+vspeed,oSolid) {//ground underneath
+    hspeed=hspeed-(image_xscale/10)
+    if image_xscale&gt;0 &amp;&amp; hspeed&lt;0 { hspeed=0 }
+    if image_xscale&lt;0 &amp;&amp; hspeed&gt;0 { hspeed=0 }
+    if gravity!=0 {
+        vspeed=0
+        gravity=0
+        image_index=image_number-2
+        image_speed=0
+        move_contact_solid(270,-1)
+    }
+} else {
+    gravity=theGravity
+    image_index=image_number-2
+    image_speed=0
+}
+
+
+if place_meeting(x,y,oBlock) {
+    hspeed=0
+    image_index=image_number-1
+    image_speed=0
+}
+
+WindowBreak=instance_place(x,y,oWindow)
+if !instance_exists(WindowBreak) {WindowBreak=instance_place(x,y,oWindowLeft)}
+if instance_exists(WindowBreak) {
+    WindowBreak.CurrentDoor=self.id
+    with WindowBreak { GlassBrokenBy(CurrentDoor) }
+    Achieve("GatecrashersWindow")    
+}
+</string></argument></arguments></action></event>
+</events></object>

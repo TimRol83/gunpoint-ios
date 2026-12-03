@@ -1,0 +1,20 @@
+TimeFactor=argument0
+MaxSpeed=240*TimeFactor
+Acceleration=30*TimeFactor
+LandingDeceleration=30*TimeFactor
+PinnedDeceleration=30*TimeFactor
+theGravity=18*TimeFactor 
+if gravity!=0 { gravity=theGravity } //In case frame rate varies while mid-air
+JumpStrengthMax=JumpStrengthMaxBase*TimeFactor
+ShotToShotTime=0.25/TimeFactor
+SoftLandingThreshold=480*TimeFactor
+LandingHardAnimationSpeed=24*TimeFactor
+global.PanSpeed=720*TimeFactor
+global.UpBoostUp=60*TimeFactor
+global.UpBoostMax=240*TimeFactor
+global.BreakSpeed=360*TimeFactor
+global.CeilingBreakSpeed=360*TimeFactor
+PunchClickingThreshold=1/TimeFactor
+JumpStrengthQuick=300*TimeFactor
+JumpAwayDelay=0.333/TimeFactor
+room_speed=1/TimeFactor
