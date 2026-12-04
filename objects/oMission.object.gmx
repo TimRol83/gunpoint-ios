@@ -71,7 +71,7 @@ if HasEquipment=true {
     AcceptTop=Top
     AcceptBottom=Bottom
 } else {
-    BubbleEquip(oMenu.MissionRight-10,y+oMenu.MissionHeight-20,"Requires " + Equipment)
+    BubbleEquip(oMenu.MissionRight-10,y+oMenu.MissionHeight-20,"Requires " + string(Equipment))
     ShopLeft=Left
     ShopRight=Right
     ShopTop=Top
