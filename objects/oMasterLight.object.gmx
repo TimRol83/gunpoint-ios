@@ -24,6 +24,7 @@ wit = 0;
 InitialiseElectronics()
 Name="a light"
 ConnectFromText="This light will activate"
+On = true;
 if place_meeting(x,y,oDarkness) { 
     On=false 
     sprite_index=sMasterLightOff
