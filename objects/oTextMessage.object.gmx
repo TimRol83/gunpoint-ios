@@ -145,6 +145,8 @@ Prefix[4]="4. " //Shouldn't be needed
 ;
 ;
 ;
+TopMessageY = y - 150;
+Spacer = 24;
 ReadInScriptFile()
 
 if room=Epilogue { 
