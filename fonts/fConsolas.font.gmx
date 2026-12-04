@@ -53,7 +53,7 @@
     <glyph character="83" x="19" y="51" w="8" h="16" shift="9" offset="1"/>
     <glyph character="84" x="28" y="51" w="8" h="16" shift="7" offset="0"/>
     <glyph character="85" x="37" y="51" w="8" h="16" shift="9" offset="1"/>
-    <glyph character="86" x="46" y="51" w="12" h="16" shift="9" offset="4294967295"/>
+    <glyph character="86" x="46" y="51" w="12" h="16" shift="9" offset="-1"/>
     <glyph character="87" x="59" y="51" w="14" h="16" shift="13" offset="0"/>
     <glyph character="88" x="74" y="51" w="8" h="16" shift="7" offset="0"/>
     <glyph character="89" x="83" y="51" w="8" h="16" shift="9" offset="1"/>
@@ -73,7 +73,7 @@
     <glyph character="103" x="54" y="68" w="6" h="16" shift="7" offset="1"/>
     <glyph character="104" x="61" y="68" w="6" h="16" shift="7" offset="1"/>
     <glyph character="105" x="68" y="68" w="2" h="16" shift="3" offset="1"/>
-    <glyph character="106" x="71" y="68" w="4" h="16" shift="3" offset="4294967295"/>
+    <glyph character="106" x="71" y="68" w="4" h="16" shift="3" offset="-1"/>
     <glyph character="107" x="76" y="68" w="6" h="16" shift="7" offset="1"/>
     <glyph character="108" x="83" y="68" w="2" h="16" shift="3" offset="1"/>
     <glyph character="109" x="86" y="68" w="10" h="16" shift="11" offset="1"/>

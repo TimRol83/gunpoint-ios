@@ -73,7 +73,7 @@
     <glyph character="103" x="144" y="38" w="8" h="18" shift="9" offset="1"/>
     <glyph character="104" x="153" y="38" w="8" h="18" shift="9" offset="1"/>
     <glyph character="105" x="162" y="38" w="3" h="18" shift="4" offset="1"/>
-    <glyph character="106" x="166" y="38" w="5" h="18" shift="4" offset="4294967295"/>
+    <glyph character="106" x="166" y="38" w="5" h="18" shift="4" offset="-1"/>
     <glyph character="107" x="172" y="38" w="8" h="18" shift="8" offset="1"/>
     <glyph character="108" x="181" y="38" w="3" h="18" shift="4" offset="1"/>
     <glyph character="109" x="185" y="38" w="11" h="18" shift="12" offset="1"/>
