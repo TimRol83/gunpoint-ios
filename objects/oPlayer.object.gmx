@@ -763,12 +763,12 @@ for (var _t = 0; _t &lt; 5; _t++) {
     if (device_mouse_check_button(_t, mb_left)) {
         var _tx = device_mouse_x_to_gui(_t);
         var _ty = device_mouse_y_to_gui(_t);
-        if (_tx &gt;= 40 &amp;&amp; _tx &lt;= 190 &amp;&amp; _ty &gt;= 830 &amp;&amp; _ty &lt;= 970) _l = true;
-        if (_tx &gt;= 210 &amp;&amp; _tx &lt;= 360 &amp;&amp; _ty &gt;= 830 &amp;&amp; _ty &lt;= 970) _r = true;
-        if (_tx &gt;= 125 &amp;&amp; _tx &lt;= 275 &amp;&amp; _ty &gt;= 670 &amp;&amp; _ty &lt;= 810) _u = true;
-        if (_tx &gt;= 380 &amp;&amp; _tx &lt;= 530 &amp;&amp; _ty &gt;= 830 &amp;&amp; _ty &lt;= 970) _d = true;
-        if (_tx &gt;= 1520 &amp;&amp; _tx &lt;= 1740 &amp;&amp; _ty &gt;= 830 &amp;&amp; _ty &lt;= 970) _lnk = true;
-        if (_tx &gt;= 1520 &amp;&amp; _tx &lt;= 1740 &amp;&amp; _ty &gt;= 670 &amp;&amp; _ty &lt;= 810) _use = true;
+        if (_tx &gt;= 30) if (_tx &lt;= 150) if (_ty &gt;= 690) if (_ty &lt;= 805) _l = true;
+        if (_tx &gt;= 165) if (_tx &lt;= 285) if (_ty &gt;= 690) if (_ty &lt;= 805) _r = true;
+        if (_tx &gt;= 98) if (_tx &lt;= 218) if (_ty &gt;= 560) if (_ty &lt;= 675) _u = true;
+        if (_tx &gt;= 300) if (_tx &lt;= 420) if (_ty &gt;= 690) if (_ty &lt;= 805) _d = true;
+        if (_tx &gt;= 1240) if (_tx &lt;= 1430) if (_ty &gt;= 690) if (_ty &lt;= 805) _lnk = true;
+        if (_tx &gt;= 1240) if (_tx &lt;= 1430) if (_ty &gt;= 560) if (_ty &lt;= 675) _use = true;
     }
 }
 if (_l) keyboard_key_press(ord("A")); else keyboard_key_release(ord("A"));
@@ -777,36 +777,35 @@ if (_u) keyboard_key_press(ord("W")); else keyboard_key_release(ord("W"));
 if (_d) keyboard_key_press(ord("S")); else keyboard_key_release(ord("S"));
 if (_use) keyboard_key_press(ord("E")); else keyboard_key_release(ord("E"));
 if (!variable_instance_exists(id, "_lnk_held")) _lnk_held = false;
-if (_lnk &amp;&amp; !_lnk_held) { _lnk_held = true; SwitchToGun(); }
-if (!_lnk) _lnk_held = false;
+if (_lnk) { if (!_lnk_held) { _lnk_held = true; SwitchToGun(); } } else { _lnk_held = false; }
 
 var _oa = draw_get_alpha(), _oc = draw_get_color();
 draw_set_color(c_black);
-draw_set_alpha(_l ? 0.85 : 0.5); draw_rectangle(40, 830, 190, 970, false);
-draw_set_alpha(_r ? 0.85 : 0.5); draw_rectangle(210, 830, 360, 970, false);
-draw_set_alpha(_u ? 0.85 : 0.5); draw_rectangle(125, 670, 275, 810, false);
-draw_set_alpha(_d ? 0.85 : 0.5); draw_rectangle(380, 830, 530, 970, false);
-draw_set_alpha(_lnk ? 0.85 : 0.5); draw_rectangle(1520, 830, 1740, 970, false);
-draw_set_alpha(_use ? 0.85 : 0.5); draw_rectangle(1520, 670, 1740, 810, false);
+draw_set_alpha(_l ? 0.85 : 0.5); draw_rectangle(30, 690, 150, 805, false);
+draw_set_alpha(_r ? 0.85 : 0.5); draw_rectangle(165, 690, 285, 805, false);
+draw_set_alpha(_u ? 0.85 : 0.5); draw_rectangle(98, 560, 218, 675, false);
+draw_set_alpha(_d ? 0.85 : 0.5); draw_rectangle(300, 690, 420, 805, false);
+draw_set_alpha(_lnk ? 0.85 : 0.5); draw_rectangle(1240, 690, 1430, 805, false);
+draw_set_alpha(_use ? 0.85 : 0.5); draw_rectangle(1240, 560, 1430, 675, false);
 
 draw_set_alpha(1.0);
 draw_set_color(c_lime);
-draw_rectangle(40, 830, 190, 970, true);
-draw_rectangle(210, 830, 360, 970, true);
-draw_rectangle(125, 670, 275, 810, true);
-draw_rectangle(380, 830, 530, 970, true);
-draw_rectangle(1520, 830, 1740, 970, true);
-draw_rectangle(1520, 670, 1740, 810, true);
+draw_rectangle(30, 690, 150, 805, true);
+draw_rectangle(165, 690, 285, 805, true);
+draw_rectangle(98, 560, 218, 675, true);
+draw_rectangle(300, 690, 420, 805, true);
+draw_rectangle(1240, 690, 1430, 805, true);
+draw_rectangle(1240, 560, 1430, 675, true);
 
 scr_set_font(global.fChoiceText);
 scr_set_halign(fa_center);
 scr_set_valign(fa_middle);
-scr_draw_text(115, 900, "&lt;");
-scr_draw_text(285, 900, "&gt;");
-scr_draw_text(200, 740, "^");
-scr_draw_text(455, 900, "v");
-scr_draw_text(1630, 900, "LINK");
-scr_draw_text(1630, 740, "USE");
+scr_draw_text(90, 748, "&lt;");
+scr_draw_text(225, 748, "&gt;");
+scr_draw_text(158, 618, "^");
+scr_draw_text(360, 748, "v");
+scr_draw_text(1335, 748, "LINK");
+scr_draw_text(1335, 618, "USE");
 scr_set_halign(fa_left);
 scr_set_valign(fa_top);
 draw_set_color(_oc);
