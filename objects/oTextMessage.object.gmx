@@ -148,6 +148,10 @@ Spacer = 24;
 Top = TopMessageY;
 Bottom = TopMessageY + 300;
 for (var sl=0; sl&lt;100; sl+=1) { SaidLine[sl] = ""; Speaker[sl] = ""; LineY[sl] = 0; }
+NextLineToBeSaid = 1;
+Line[0] = "";
+Line[2] = "";
+Line[3] = "0";
 ReadInScriptFile()
 
 if room=Epilogue { 
