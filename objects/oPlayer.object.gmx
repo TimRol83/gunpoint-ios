@@ -758,17 +758,22 @@ event_inherited();
         <arguments>
           <argument>
             <kind>1</kind>
-            <string>var _l = false, _r = false, _u = false, _d = false, _lnk = false, _use = false;
+            <string>if (!variable_instance_exists(id, "_zoomed")) _zoomed = false;
+if (!variable_instance_exists(id, "_zoom_held")) _zoom_held = false;
+if (!variable_instance_exists(id, "_lnk_held")) _lnk_held = false;
+
+var _l = false, _r = false, _u = false, _d = false, _lnk = false, _use = false, _zm = false;
 for (var _t = 0; _t &lt; 5; _t++) {
     if (device_mouse_check_button(_t, mb_left)) {
-        var _tx = device_mouse_x_to_gui(_t);
-        var _ty = device_mouse_y_to_gui(_t);
+        var _tx = device_mouse_x(_t) * (960.0 / max(1, room_width));
+        var _ty = device_mouse_y(_t) * (600.0 / max(1, room_height));
         if (_tx &gt;= 20) if (_tx &lt;= 95) if (_ty &gt;= 505) if (_ty &lt;= 580) _l = true;
         if (_tx &gt;= 105) if (_tx &lt;= 180) if (_ty &gt;= 505) if (_ty &lt;= 580) _r = true;
         if (_tx &gt;= 62) if (_tx &lt;= 138) if (_ty &gt;= 420) if (_ty &lt;= 495) _u = true;
         if (_tx &gt;= 190) if (_tx &lt;= 265) if (_ty &gt;= 505) if (_ty &lt;= 580) _d = true;
         if (_tx &gt;= 815) if (_tx &lt;= 940) if (_ty &gt;= 505) if (_ty &lt;= 580) _lnk = true;
         if (_tx &gt;= 815) if (_tx &lt;= 940) if (_ty &gt;= 420) if (_ty &lt;= 495) _use = true;
+        if (_tx &gt;= 675) if (_tx &lt;= 800) if (_ty &gt;= 505) if (_ty &lt;= 580) _zm = true;
     }
 }
 if (_l) keyboard_key_press(ord("A")); else keyboard_key_release(ord("A"));
@@ -776,17 +781,31 @@ if (_r) keyboard_key_press(ord("D")); else keyboard_key_release(ord("D"));
 if (_u) keyboard_key_press(ord("W")); else keyboard_key_release(ord("W"));
 if (_d) keyboard_key_press(ord("S")); else keyboard_key_release(ord("S"));
 if (_use) keyboard_key_press(ord("E")); else keyboard_key_release(ord("E"));
-if (!variable_instance_exists(id, "_lnk_held")) _lnk_held = false;
 if (_lnk) { if (!_lnk_held) { _lnk_held = true; SwitchToGun(); } } else { _lnk_held = false; }
+if (_zm) { if (!_zoom_held) { _zoom_held = true; _zoomed = !_zoomed; } } else { _zoom_held = false; }
+
+if (_zoomed) {
+    view_enabled = true;
+    view_visible[0] = true;
+    view_wview[0] = 1350;
+    view_hview[0] = 600;
+    view_wport[0] = 2700;
+    view_hport[0] = 1200;
+    view_xview[0] = clamp(round(x - 675), 0, max(0, room_width - 1350));
+    view_yview[0] = clamp(round(y - 300), 0, max(0, room_height - 600));
+} else {
+    view_enabled = false;
+}
 
 var _oa = draw_get_alpha(), _oc = draw_get_color();
 draw_set_color(c_black);
-draw_set_alpha(_l ? 0.85 : 0.55); draw_rectangle(20, 505, 95, 580, false);
-draw_set_alpha(_r ? 0.85 : 0.55); draw_rectangle(105, 505, 180, 580, false);
-draw_set_alpha(_u ? 0.85 : 0.55); draw_rectangle(62, 420, 138, 495, false);
-draw_set_alpha(_d ? 0.85 : 0.55); draw_rectangle(190, 505, 265, 580, false);
-draw_set_alpha(_lnk ? 0.85 : 0.55); draw_rectangle(815, 505, 940, 580, false);
-draw_set_alpha(_use ? 0.85 : 0.55); draw_rectangle(815, 420, 940, 495, false);
+draw_set_alpha(_l ? 0.9 : 0.55); draw_rectangle(20, 505, 95, 580, false);
+draw_set_alpha(_r ? 0.9 : 0.55); draw_rectangle(105, 505, 180, 580, false);
+draw_set_alpha(_u ? 0.9 : 0.55); draw_rectangle(62, 420, 138, 495, false);
+draw_set_alpha(_d ? 0.9 : 0.55); draw_rectangle(190, 505, 265, 580, false);
+draw_set_alpha(_lnk ? 0.9 : 0.55); draw_rectangle(815, 505, 940, 580, false);
+draw_set_alpha(_use ? 0.9 : 0.55); draw_rectangle(815, 420, 940, 495, false);
+draw_set_alpha(_zoomed ? 0.9 : 0.55); draw_rectangle(675, 505, 800, 580, false);
 
 draw_set_alpha(1.0);
 draw_set_color(c_lime);
@@ -796,6 +815,7 @@ draw_rectangle(62, 420, 138, 495, true);
 draw_rectangle(190, 505, 265, 580, true);
 draw_rectangle(815, 505, 940, 580, true);
 draw_rectangle(815, 420, 940, 495, true);
+draw_rectangle(675, 505, 800, 580, true);
 
 scr_set_font(global.fChoiceText);
 scr_set_halign(fa_center);
@@ -806,6 +826,7 @@ scr_draw_text(100, 457, "^");
 scr_draw_text(227, 542, "v");
 scr_draw_text(877, 542, "LINK");
 scr_draw_text(877, 457, "USE");
+scr_draw_text(737, 542, "ZOOM");
 scr_set_halign(fa_left);
 scr_set_valign(fa_top);
 draw_set_color(_oc);
