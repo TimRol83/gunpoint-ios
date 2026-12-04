@@ -2551,8 +2551,10 @@ if (_zoomed) {
     view_hview[0] = 600;
     view_wport[0] = 2700;
     view_hport[0] = 1200;
-    view_xview[0] = clamp(round(x - 675), 0, max(0, room_width - 1350));
-    view_yview[0] = clamp(round(y - 300), 0, max(0, room_height - 600));
+    var _zx = round(x - 675); if (_zx &lt; 0) _zx = 0; if (_zx &gt; room_width - 1350) _zx = max(0, room_width - 1350);
+    var _zy = round(y - 260); if (_zy &lt; 0) _zy = 0; if (_zy &gt; room_height - 600) _zy = max(0, room_height - 600);
+    view_xview[0] = _zx;
+    view_yview[0] = _zy;
 } else {
     view_enabled = false;
 }
