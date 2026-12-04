@@ -1,3 +1,4 @@
+if (!variable_instance_exists(id, "MyArrow")) MyArrow = noone;
 if MyArrow=noone {
     MyArrow=instance_create(x,y,oOffScreenArrow)
     Inset=3
