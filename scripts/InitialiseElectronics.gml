@@ -1,3 +1,4 @@
+Rotation = 0;
 NullTarget = noone;
 OldDepth=depth
 LinkTarget=noone
