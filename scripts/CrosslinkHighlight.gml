@@ -1,3 +1,4 @@
+if (!variable_instance_exists(id, "Anchor") || Anchor == 0 || Anchor == noone) { InitialiseElectronics(); }
 if global.CrosslinkHighlightEnabled=true && global.Editing=false {
 
 ConnectColour=c_white
