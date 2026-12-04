@@ -22,7 +22,7 @@
     <option_freeze>0</option_freeze>
     <option_showprogress>1</option_showprogress>
     <option_customprogress>0</option_customprogress>
-    <option_loadtransparent>0</option_progress>
+    <option_loadtransparent>0</option_loadtransparent>
     <option_loadalpha>255</option_loadalpha>
     <option_scaleprogress>-1</option_scaleprogress>
     <option_displayerrors>-1</option_displayerrors>
