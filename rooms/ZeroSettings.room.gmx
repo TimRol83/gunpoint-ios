@@ -285,7 +285,7 @@ if global.Editing=true { //Can't think why it would be, on first boot.
     if file_exists(global.Documents+"Settings\Resolution.txt")=true {
         GoToRoom(global.StartRoom)
     } else { //No res file! Let the player set one in windowed mode.
-        GoToRoom(Resolution)
+        GoToRoom(global.StartRoom)
     }
 }
     
