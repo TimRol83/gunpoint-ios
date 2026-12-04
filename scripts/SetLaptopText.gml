@@ -1,1 +1,0 @@
-oLaptop.LaptopText=argument0

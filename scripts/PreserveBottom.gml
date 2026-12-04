@@ -1,1 +1,0 @@
-PreservedBottom=bbox_bottom

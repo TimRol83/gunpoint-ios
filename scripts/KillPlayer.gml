@@ -1,9 +1,0 @@
-        global.Dead=true
-        PreservedBottom=oPlayer.bbox_bottom
-        instance_create(oPlayer.x,oPlayer.y,oPlayerShot)
-        oPlayer.visible=false
-        oPlayerShot.vspeed=oPlayer.vspeed
-        oPlayerShot.hspeed=oPlayer.hspeed*0.5
-        KeyControls=false
-        MouseControls=false
-        Attackable=false

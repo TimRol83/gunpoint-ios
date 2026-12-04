@@ -1,6 +1,0 @@
-StopAndFreeIfPlaying(global.MusicInstance)
-StopAndFreeIfPlaying(global.CrosslinkInstance)
-StopAndFreeIfPlaying(global.SavedMusicInstance)
-StopAndFreeIfPlaying(global.SavedCrosslinkInstance)
-StopAndFreeIfPlaying(global.CommentaryInstance)
-FMODAllStop()

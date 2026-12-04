@@ -1,2 +1,0 @@
-HideOtherMenus()
-oShopItem.visible=true

@@ -1,1 +1,0 @@
-PreservedRight=bbox_right

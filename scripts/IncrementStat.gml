@@ -1,1 +1,0 @@
-Steam_UserStats_SetStatInt(argument0,Steam_UserStats_GetStatInt(argument0)+1)
