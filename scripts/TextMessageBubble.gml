@@ -1,3 +1,4 @@
+BubbleWidth=400; Bubblewidth=400;
 var BubbleX, BubbleY, BubbleText;
 BubbleText=argument0
 SpeakerPrefix=argument1
