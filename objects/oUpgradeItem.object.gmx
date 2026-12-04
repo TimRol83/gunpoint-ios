@@ -8,6 +8,7 @@ Row = 0;
 TextColour = 0;
 UpgradeItemTex = 0;
 UpgradeMax = 0;
+UpgradePoints = 0;
 ab = 0;
 draw_rectangl = 0;
 draw_set_alph = 0;
