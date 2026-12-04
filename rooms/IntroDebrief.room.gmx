@@ -1,4 +1,4 @@
-<room><caption></caption><width>1920</width><height>1200</height><vsnap>16</vsnap><hsnap>16</hsnap><isometric>0</isometric><speed>60</speed><persistent>0</persistent><colour>0</colour><showcolour>-1</showcolour><code>ConversationSetup("IntroDebrief.gpc",MissionInterface,sRookePortrait,"Rooke","Melanie Rooke
+<room><caption></caption><width>1920</width><height>1200</height><vsnap>16</vsnap><hsnap>16</hsnap><isometric>0</isometric><speed>60</speed><persistent>0</persistent><colour>0</colour><showcolour>-1</showcolour><code>ConversationSetup("IntroDebrief.gpc",ActOne1Brief,sRookePortrait,"Rooke","Melanie Rooke
 CEO, Rooke Firearms")
 if sound_isplaying(mTheme) {
     sound_fade(mTheme,global.MusicVolume*0.9,2000)
