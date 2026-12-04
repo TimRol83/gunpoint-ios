@@ -6,8 +6,10 @@ if oPlayer.ScriptFilename="ActPolice5DebriefUnseen.gpc" && global.SeenInTheRoom=
     oPlayer.ScriptFilename="ActPolice5DebriefSeen.gpc" 
 }
 
-if file_exists(working_directory + "Scripts/" + string(oPlayer.ScriptFilename))=true {
-    TextMessageFile=file_text_open_read(working_directory + "Scripts/" + string(oPlayer.ScriptFilename))     
+var _sf = "Scripts/" + string(oPlayer.ScriptFilename);
+if (!file_exists(_sf)) { _sf = working_directory + _sf; }
+if file_exists(_sf)=true {
+    TextMessageFile=file_text_open_read(_sf)     
     do {
         i=i+1
         Line[i]=file_text_read_string(TextMessageFile)   
