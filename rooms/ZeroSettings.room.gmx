@@ -1,4 +1,14 @@
-<room><caption></caption><width>1024</width><height>600</height><vsnap>16</vsnap><hsnap>16</hsnap><isometric>0</isometric><speed>60</speed><persistent>0</persistent><colour>7296068</colour><showcolour>-1</showcolour><code>virtual_key_add(30,display_get_gui_height()-150,110,110,vk_left);
+<room><caption></caption><width>1024</width><height>600</height><vsnap>16</vsnap><hsnap>16</hsnap><isometric>0</isometric><speed>60</speed><persistent>0</persistent><colour>7296068</colour><showcolour>-1</showcolour><code>global.BorderFactorX=2.5;
+global.BorderFactorY=2.5;
+global.UpBoostRange=200;
+global.ActPolice1Pay=1000;
+virtual_key_add(30,display_get_gui_height()-150,110,110,ord('A'));
+virtual_key_add(160,display_get_gui_height()-150,110,110,ord('D'));
+virtual_key_add(95,display_get_gui_height()-260,110,90,ord('W'));
+virtual_key_add(95,display_get_gui_height()-60,110,60,ord('S'));
+virtual_key_add(display_get_gui_width()-160,display_get_gui_height()-160,130,130,vk_space);
+virtual_key_add(display_get_gui_width()-160,display_get_gui_height()-310,130,120,vk_alt);
+virtual_key_add(30,display_get_gui_height()-150,110,110,vk_left);
 virtual_key_add(160,display_get_gui_height()-150,110,110,vk_right);
 virtual_key_add(95,display_get_gui_height()-260,110,90,vk_up);
 virtual_key_add(95,display_get_gui_height()-60,110,60,vk_down);
