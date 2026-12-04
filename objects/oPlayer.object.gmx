@@ -758,35 +758,55 @@ event_inherited();
         <arguments>
           <argument>
             <kind>1</kind>
-            <string>var _gw = display_get_gui_width(), _gh = display_get_gui_height();
-if (_gw &lt;= 0) _gw = 960;
-if (_gh &lt;= 0) _gh = 540;
-var _bw = round(_gw * 0.085), _bh = round(_gh * 0.13);
-var _y2 = _gh - round(_gh * 0.03), _y1 = _y2 - _bh;
-var _uy2 = _y1 - round(_gh * 0.02), _uy1 = _uy2 - _bh;
+            <string>var _l = false, _r = false, _u = false, _d = false, _lnk = false, _use = false;
+for (var _t = 0; _t &lt; 5; _t++) {
+    if (device_mouse_check_button(_t, mb_left)) {
+        var _tx = device_mouse_x_to_gui(_t);
+        var _ty = device_mouse_y_to_gui(_t);
+        if (_tx &gt;= 40 &amp;&amp; _tx &lt;= 190 &amp;&amp; _ty &gt;= 830 &amp;&amp; _ty &lt;= 970) _l = true;
+        if (_tx &gt;= 210 &amp;&amp; _tx &lt;= 360 &amp;&amp; _ty &gt;= 830 &amp;&amp; _ty &lt;= 970) _r = true;
+        if (_tx &gt;= 125 &amp;&amp; _tx &lt;= 275 &amp;&amp; _ty &gt;= 670 &amp;&amp; _ty &lt;= 810) _u = true;
+        if (_tx &gt;= 380 &amp;&amp; _tx &lt;= 530 &amp;&amp; _ty &gt;= 830 &amp;&amp; _ty &lt;= 970) _d = true;
+        if (_tx &gt;= 1520 &amp;&amp; _tx &lt;= 1740 &amp;&amp; _ty &gt;= 830 &amp;&amp; _ty &lt;= 970) _lnk = true;
+        if (_tx &gt;= 1520 &amp;&amp; _tx &lt;= 1740 &amp;&amp; _ty &gt;= 670 &amp;&amp; _ty &lt;= 810) _use = true;
+    }
+}
+if (_l) keyboard_key_press(ord("A")); else keyboard_key_release(ord("A"));
+if (_r) keyboard_key_press(ord("D")); else keyboard_key_release(ord("D"));
+if (_u) keyboard_key_press(ord("W")); else keyboard_key_release(ord("W"));
+if (_d) keyboard_key_press(ord("S")); else keyboard_key_release(ord("S"));
+if (_use) keyboard_key_press(ord("E")); else keyboard_key_release(ord("E"));
+if (!variable_instance_exists(id, "_lnk_held")) _lnk_held = false;
+if (_lnk &amp;&amp; !_lnk_held) { _lnk_held = true; SwitchToGun(); }
+if (!_lnk) _lnk_held = false;
+
 var _oa = draw_get_alpha(), _oc = draw_get_color();
-draw_set_alpha(0.55);
 draw_set_color(c_black);
-draw_rectangle(round(_gw*0.02), _y1, round(_gw*0.02)+_bw, _y2, false);
-draw_rectangle(round(_gw*0.12), _y1, round(_gw*0.12)+_bw, _y2, false);
-draw_rectangle(round(_gw*0.07), _uy1, round(_gw*0.07)+_bw, _uy2, false);
-draw_rectangle(round(_gw*0.22), _y1, round(_gw*0.22)+_bw, _y2, false);
-draw_rectangle(_gw - round(_gw*0.15), _y1, _gw - round(_gw*0.02), _y2, false);
+draw_set_alpha(_l ? 0.85 : 0.5); draw_rectangle(40, 830, 190, 970, false);
+draw_set_alpha(_r ? 0.85 : 0.5); draw_rectangle(210, 830, 360, 970, false);
+draw_set_alpha(_u ? 0.85 : 0.5); draw_rectangle(125, 670, 275, 810, false);
+draw_set_alpha(_d ? 0.85 : 0.5); draw_rectangle(380, 830, 530, 970, false);
+draw_set_alpha(_lnk ? 0.85 : 0.5); draw_rectangle(1520, 830, 1740, 970, false);
+draw_set_alpha(_use ? 0.85 : 0.5); draw_rectangle(1520, 670, 1740, 810, false);
+
 draw_set_alpha(1.0);
 draw_set_color(c_lime);
-draw_rectangle(round(_gw*0.02), _y1, round(_gw*0.02)+_bw, _y2, true);
-draw_rectangle(round(_gw*0.12), _y1, round(_gw*0.12)+_bw, _y2, true);
-draw_rectangle(round(_gw*0.07), _uy1, round(_gw*0.07)+_bw, _uy2, true);
-draw_rectangle(round(_gw*0.22), _y1, round(_gw*0.22)+_bw, _y2, true);
-draw_rectangle(_gw - round(_gw*0.15), _y1, _gw - round(_gw*0.02), _y2, true);
+draw_rectangle(40, 830, 190, 970, true);
+draw_rectangle(210, 830, 360, 970, true);
+draw_rectangle(125, 670, 275, 810, true);
+draw_rectangle(380, 830, 530, 970, true);
+draw_rectangle(1520, 830, 1740, 970, true);
+draw_rectangle(1520, 670, 1740, 810, true);
+
 scr_set_font(global.fChoiceText);
 scr_set_halign(fa_center);
 scr_set_valign(fa_middle);
-scr_draw_text(round(_gw*0.02)+_bw/2, (_y1+_y2)/2, "&lt;");
-scr_draw_text(round(_gw*0.12)+_bw/2, (_y1+_y2)/2, "&gt;");
-scr_draw_text(round(_gw*0.07)+_bw/2, (_uy1+_uy2)/2, "^");
-scr_draw_text(round(_gw*0.22)+_bw/2, (_y1+_y2)/2, "v");
-scr_draw_text(_gw - round(_gw*0.085), (_y1+_y2)/2, "LINK");
+scr_draw_text(115, 900, "&lt;");
+scr_draw_text(285, 900, "&gt;");
+scr_draw_text(200, 740, "^");
+scr_draw_text(455, 900, "v");
+scr_draw_text(1630, 900, "LINK");
+scr_draw_text(1630, 740, "USE");
 scr_set_halign(fa_left);
 scr_set_valign(fa_top);
 draw_set_color(_oc);
