@@ -1,0 +1,1 @@
+global.LevelAutosaves=0

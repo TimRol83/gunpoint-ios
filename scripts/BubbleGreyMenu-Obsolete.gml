@@ -1,0 +1,23 @@
+var BubbleX, BubbleY, BubbleText;
+BubbleX=argument0;
+BubbleY=argument1;
+BubbleText=argument2;
+
+if string(BubbleText)!="" { 
+    draw_set_font(fMissionText)
+
+    Width=string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
+    Height=string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)*1.1
+    Left=floor(BubbleX-50)
+    Right=floor(BubbleX+50)
+    Bottom=floor(BubbleY+Height/2)+5
+    Top=floor(BubbleY-Height/2)
+    draw_set_alpha(0.5)
+   draw_set_color(c_black)
+   draw_roundrect(Left,Top-Height*0.3,Right,Bottom,false)
+   draw_set_color(c_white)
+    draw_set_alpha(1)
+    //Text
+   draw_text_ext(Left+10,Top,BubbleText,global.LineGap,global.MaxTextWidth)
+   
+}

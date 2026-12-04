@@ -1,0 +1,10 @@
+oPlayer.TempPower=global.Power
+oPlayer.TempGun=global.Gun
+oPlayer.TempBullets=global.Bullets
+oPlayer.TempTransfuser=global.Transfuser
+oPlayer.TempGatecrasher=global.Gatecrasher
+oPlayer.TempDeathfluke=global.Deathfluke
+oPlayer.TempPrankspasm=global.Prankspasm
+oPlayer.TempLongshot=global.Longshot
+oPlayer.TempNoisemaker=global.Noisemaker
+oPlayer.TempHushcracker=global.Hushcracker
