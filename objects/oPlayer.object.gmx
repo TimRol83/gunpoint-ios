@@ -279,6 +279,9 @@ if Contact!="Pinned" {
     <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>global._btn_l = false; global._btn_r = false; global._btn_u = false; global._btn_d = false; global._btn_use = false;
 global._btn_up_p = false; global._btn_dn_p = false; global._btn_lt_p = false; global._btn_rt_p = false;
 TimeFactor = 1;
+FallFactor = 0.5;
+LeapFactor = 1.5;
+LeapLimit = 12;
 KeyControls = true;
 MouseControls = true;
 PlayerCollision = true;
