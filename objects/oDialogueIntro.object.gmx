@@ -1,6 +1,5 @@
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-99999</depth><persistent>0</persistent><parentName>oDialogue</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>event_inherited();
-ForceUseTi = 0;
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>ForceUseTi = 0;
 TipShown = 0;
 action_inherite = 0;
 keyboard_check_release = 0;
@@ -20,6 +19,8 @@ AddLine("I was actually about to call you about something else, but now I'm more
 AddLine("Well, try to move on. What did you need?",oPlayer)
 AddLine("My name's Selena Delgado, my boss Rooke says you're some kind of freelance spy? I might have a job for you. Wanna come up?",oSelena)
 AddLine("Sure, buzz me in.",oPlayer)
+
+event_inherited();
 </string></argument></arguments></action></event>
     <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
 if Line[0]!="" &amp;&amp; TipShown=false {

@@ -2,8 +2,7 @@
     <event eventtype="4" ename="oDarkness"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
 DrawNightVision=true
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>event_inherited();
-DrawNightVision = 0;
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>DrawNightVision = 0;
 action_inherite = 0;
 action_inherited();
 ;
@@ -30,5 +29,7 @@ action_inherited();
 //if instance_exists(MyGun) { with MyGun { instance_destroy() } } //haha harsh
 if global.Editing=true {exit}
 MyDescriber.MyDescription="A Professional. Can see in the dark, and shoots even at gunpoint."
+
+event_inherited();
 </string></argument></arguments></action></event>
 </events></object>
