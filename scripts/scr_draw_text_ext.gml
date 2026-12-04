@@ -1,4 +1,5 @@
 var _x0=argument0,_y0=argument1,_s=string(argument2),_sep=argument3,_maxw=argument4;
+if (_s == "0" && _y0 > 490) exit;
 var _fid=global.cur_font,_spr=global.font_spr[_fid],_lh=(_sep>0)?_sep:global.font_lh[_fid],_col=draw_get_color(),_alp=draw_get_alpha();
 var _yy=_y0,_tot_h=scr_string_height_ext(_s,_sep,_maxw);
 if(global.cur_valign==fa_middle)_yy-=_tot_h*0.5; else if(global.cur_valign==fa_bottom)_yy-=_tot_h;
