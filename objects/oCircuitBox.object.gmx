@@ -10,7 +10,15 @@ draw_sprit = 0;
 position_meetin = 0;
 sound_pla = 0;
 ;
-image_speed=0
+image_speed=0;
+Scanned = false;
+MouseOver = false;
+FadeOut = 0;
+ChangeTime = 15;
+ImageIndex = 0;
+Colour = c_white;
+ColourCode = 0;
+
 
 if instance_place(x,y,oBlock) &amp;&amp; global.Editing=false {
     visible=false
