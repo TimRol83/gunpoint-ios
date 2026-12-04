@@ -200,6 +200,7 @@ if oInventory.Selection=2 {
     c=oCircuitBoxRed.alarm[0]
     ShowFirst=oCircuitBoxRed.DisplayTime
     ChangeFirst=ShowFirst+oCircuitBoxRed.ChangeTime
+ShowSecond=ChangeFirst+oCircuitBoxRed.DisplayTime
     ShowSecond=ChangeFirst+ShowFirst
     ChangeSecond=ChangeFirst*2
     
