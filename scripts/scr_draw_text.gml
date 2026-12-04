@@ -1,1 +1,1 @@
-scr_draw_text_ext(argument[0],argument[1],argument[2],-1,-1);
+scr_draw_text_ext(argument0,argument1,argument2,-1,-1);

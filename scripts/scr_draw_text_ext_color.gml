@@ -1,1 +1,1 @@
-var _oc=draw_get_color(),_oa=draw_get_alpha();draw_set_color(argument[5]);draw_set_alpha(argument[9]);scr_draw_text_ext(argument[0],argument[1],argument[2],argument[3],argument[4]);draw_set_color(_oc);draw_set_alpha(_oa);
+var _oc=draw_get_color(),_oa=draw_get_alpha();draw_set_color(argument5);draw_set_alpha(argument9);scr_draw_text_ext(argument0,argument1,argument2,argument3,argument4);draw_set_color(_oc);draw_set_alpha(_oa);

@@ -1,1 +1,1 @@
-global.cur_font = argument[0];
+global.cur_font = argument0;
