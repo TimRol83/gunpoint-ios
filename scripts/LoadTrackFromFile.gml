@@ -1,4 +1,4 @@
-var _raw = string(argument0), _vol = argument1, _base = _raw;
+var _raw = string(argument[0]), _vol = argument[1], _base = _raw;
 while (string_pos("\\", _base) > 0) _base = string_delete(_base, 1, string_pos("\\", _base));
 while (string_pos("/", _base) > 0) _base = string_delete(_base, 1, string_pos("/", _base));
 _base = string_replace(_base, ".guns", ".ogg");

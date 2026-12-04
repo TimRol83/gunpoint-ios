@@ -1,1 +1,1 @@
-global.cur_halign = argument0;
+global.cur_halign = argument[0];
