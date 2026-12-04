@@ -54,11 +54,15 @@ AcceptLeft=0
 
 scr_set_font(global.fTutorial)
 draw_set_alpha(0.5)
-draw_set_color(c_black) //Bubble
+var _slot = 0;
+with (oMission) { if (visible &amp;&amp; Completed == 0) { if (id == other.id) break; _slot += 1; } }
+y = 405 + _slot * 108;
+if (y &gt; 740) exit;
+draw_set_color(c_black)
 draw_rectangle(oMenu.x-oMenu.MissionLeft-64,y,oMenu.MissionRight,y+oMenu.MissionHeight,false)
 MissionBubble(oMenu.x-oMenu.MissionLeft-34,y+5,oMenu.MissionRight,y+oMenu.MissionHeight,MissionTitle)
 
-scr_set_font(global.fMissionText)
+scr_set_font(global.fChoiceText)
 draw_set_alpha(0)
 MissionBubble(oMenu.x-oMenu.MissionLeft-34,y+5,oMenu.MissionRight,y+oMenu.MissionHeight,MissionText)
 
