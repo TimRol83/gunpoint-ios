@@ -1,6 +1,7 @@
 if (!variable_instance_exists(id, "MyArrow")) MyArrow = noone;
 if MyArrow=noone {
     MyArrow=instance_create(x,y,oOffScreenArrow)
+MyArrow.Direction=""
     Inset=3
 } else {
     MyArrow.visible=false
