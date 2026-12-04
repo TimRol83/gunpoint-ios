@@ -1,5 +1,12 @@
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>-1</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// screen base(view_wview and view_hview)
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>draw_clea = 0;
+draw_set_blend_mod = 0;
+draw_set_blend_mode_ex = 0;
+draw_surface_stretche = 0;
+screen_refres = 0;
+surface_reset_targe = 0;
+surface_set_targe = 0;
+// screen base(view_wview and view_hview)
 screen_x = 0;
 screen_y = 0;
 screen_w = 680;

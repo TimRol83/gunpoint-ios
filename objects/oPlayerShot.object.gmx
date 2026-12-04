@@ -1,5 +1,32 @@
 <object><spriteName>sPlayerShot</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CorpseCollision = 0;
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Debu = 0;
+DebugText = 0;
+FallingSprite = 0;
+GlassBrokenB = 0;
+GlassCollision = 0;
+LessOldX = 0;
+LessOldY = 0;
+NearestFreeSpotHorizonta = 0;
+NearestFreeSpotVertica = 0;
+NearestFreeSpotVerticalDesperat = 0;
+OldDebugText = 0;
+OldX = 0;
+OldY = 0;
+PreserveBotto = 0;
+PreserveLef = 0;
+PreserveRigh = 0;
+RestoreBotto = 0;
+RestoreLef = 0;
+RestoreRigh = 0;
+RollingDebugText = 0;
+instance_exist = 0;
+instance_plac = 0;
+move_contact_soli = 0;
+place_meetin = 0;
+roun = 0;
+sound_pla = 0;
+strin = 0;
+CorpseCollision = 0;
 //MyDot=instance_create(x,y,oTestDot)
 
 if instance_exists(oStairArrive) { with oStairArrive {instance_destroy()} }

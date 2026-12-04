@@ -16,7 +16,26 @@
             ImportantTutorial("Main objectives complete. Head to the subway on the right when you're ready.",420,5)
         }
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
+BossDesk = 0;
+CrosslinkSprit = 0;
+DrawSpriteDarkInCrosslin = 0;
+ImportantTutoria = 0;
+MyCrosslinkSprite = 0;
+MyDescriber = 0;
+MySoundPlayed = 0;
+ObjectiveHighligh = 0;
+OffScreenArro = 0;
+OffSprite = 0;
+OnSprite = 0;
+UseTi = 0;
+fo = 0;
+i = 0;
+instance_exist = 0;
+instance_fin = 0;
+instance_numbe = 0;
+sound_pla = 0;
+;
 ;
 // Set up outlines
 SetupOutlines()

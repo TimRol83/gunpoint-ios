@@ -1,5 +1,48 @@
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-999999</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>instance_create(0,0,oPlayer)
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>AutosaveLeve = 0;
+Border = 0;
+BottommostCategory = 0;
+CategoriesXOffset = 0;
+CategoriesYOffset = 0;
+CursorObject = 0;
+CursorOffsetX = 0;
+CursorOffsetY = 0;
+DeleteObjec = 0;
+DescriptionBubbl = 0;
+DrawCategoryButto = 0;
+DrawEditorButton = 0;
+DrawPlayButto = 0;
+DrawSaveButto = 0;
+GoToRoo = 0;
+GridSize = 0;
+IconHover = 0;
+LastSelectedObject = 0;
+LevelNameValid = 0;
+Margin = 0;
+NameToShow = 0;
+Outlin = 0;
+PreviousLevelName = 0;
+RightmostButton = 0;
+SaveAsTypedNam = 0;
+SaveLeve = 0;
+SelectObjec = 0;
+StoreObjectPositio = 0;
+SwitchToPlayMod = 0;
+UnnamedLevelText = 0;
+YOffset = 0;
+draw_rectangl = 0;
+draw_set_alph = 0;
+draw_set_colo = 0;
+draw_tex = 0;
+file_exist = 0;
+instance_exist = 0;
+mouse_check_butto = 0;
+o = 0;
+roun = 0;
+sound_pla = 0;
+strin = 0;
+string_lowe = 0;
+instance_create(0,0,oPlayer)
 oPlayer.visible=false
 MouseControls=false
 KeyControls=false

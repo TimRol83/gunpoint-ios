@@ -11,7 +11,18 @@ if instance_exists(SoundZone) {
 </string></argument></arguments></action></event>
     <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
+ActivateTarge = 0;
+CrosslinkHighligh = 0;
+Descriptio = 0;
+FloorHeight = 0;
+NextFloorNoise = 0;
+Reset = 0;
+ZoneDown = 0;
+ZoneUp = 0;
+instance_exist = 0;
+instance_plac = 0;
+;
 ;
 InitialiseElectronics()
 image_speed=0

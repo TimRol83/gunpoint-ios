@@ -1,5 +1,31 @@
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Bottom = 0;
+GoToRoo = 0;
+GoToSho = 0;
+HideOtherMenu = 0;
+ItemDiff = 0;
+JumpStrengthMax = 0;
+Left = 0;
+MenuTa = 0;
+MissionInterfaceButto = 0;
+MissionsAvailable = 0;
+Right = 0;
+ShowPauseMen = 0;
+TabAlpha = 0;
+TabNot = 0;
+Top = 0;
+UpgradeItemTex = 0;
+draw_set_colo = 0;
+draw_tex = 0;
+instance_creat = 0;
+instance_destro = 0;
+instance_exist = 0;
+instance_numbe = 0;
+mouse_check_button_release = 0;
+roun = 0;
+strin = 0;
+wit = 0;
+;
 ;
 ;
 ShopRight=0

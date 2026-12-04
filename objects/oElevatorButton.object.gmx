@@ -55,7 +55,29 @@ sound_loop(aElevatorLoop)
 
 }
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Don't cycle through image frames
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>event_inherited();
+Achiev = 0;
+Activate = 0;
+CrosslinkHighligh = 0;
+LinkTarget = 0;
+MyDescriber = 0;
+NearestDoors = 0;
+ThisButtonsFloor = 0;
+UseTi = 0;
+instance_creat = 0;
+instance_destro = 0;
+instance_exist = 0;
+instance_neares = 0;
+keyboard_chec = 0;
+keyboard_check_presse = 0;
+keyboard_check_release = 0;
+mouse_check_button_presse = 0;
+move_contact_soli = 0;
+place_meetin = 0;
+sound_loo = 0;
+sound_pla = 0;
+wit = 0;
+// Don't cycle through image frames
 InitialiseElectronics()
 Name="an elevator button"
 ConnectFromText="When the lift arrives, this button will activate"

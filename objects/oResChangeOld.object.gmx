@@ -1,7 +1,23 @@
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-5000</depth><persistent>0</persistent><parentName>oResolutionOld</parentName><maskName>&lt;undefined&gt;</maskName><events>
     <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Text="Press a number key to choose a display mode. You can bring this menu back with Backspace if it doesn't look right.
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>event_inherited();
+GoToRoo = 0;
+Margin = 0;
+OptionHeight = 0;
+OptionLeft = 0;
+OptionRight = 0;
+OptionTop = 0;
+PauseX = 0;
+PauseY = 0;
+ResOptio = 0;
+Spacer = 0;
+draw_set_fon = 0;
+draw_sprit = 0;
+floo = 0;
+instance_destro = 0;
+keyboard_check_release = 0;
+Text="Press a number key to choose a display mode. You can bring this menu back with Backspace if it doesn't look right.
 
 1. 1024x600
 2. 1280x720 

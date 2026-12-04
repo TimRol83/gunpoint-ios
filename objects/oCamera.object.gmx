@@ -24,7 +24,25 @@ if instance_exists(LinkTarget) {
 </string></argument></arguments></action></event>
     <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>InitialiseElectronics()
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>event_inherited();
+Activate = 0;
+ActivateTarge = 0;
+AlarmDistance = 0;
+Broken = 0;
+CrosslinkHighligh = 0;
+LinkTarget = 0;
+ThisAlarm = 0;
+ThisDistance = 0;
+ab = 0;
+draw_tex = 0;
+fo = 0;
+i = 0;
+instance_exist = 0;
+instance_fin = 0;
+instance_numbe = 0;
+place_meetin = 0;
+strin = 0;
+InitialiseElectronics()
 Name="a security camera"
 ConnectFromText="This security camera will activate"
 image_speed=0

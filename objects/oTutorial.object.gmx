@@ -8,7 +8,40 @@ if !instance_exists(oSniper) {
     instance_create(oSubwaySign.x+20,oSubwaySign.y-5,oSniper) 
 } //Police snipers only show up if all the police snipers are dead
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>ClosestThing = 0;
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Countdown = 0;
+CountdownDrawX = 0;
+CountdownDrawY = 0;
+CountdownSprite = 0;
+CustomOutlin = 0;
+DescriptionBubbl = 0;
+DescriptionRang = 0;
+Margin = 0;
+MouseMoved = 0;
+MouseXDifference = 0;
+MouseYDifference = 0;
+Now = 0;
+ObjectiveHighligh = 0;
+OldUsableObject = 0;
+Outlin = 0;
+OutlineAlpha = 0;
+ShowUseTi = 0;
+TheseThingsAreClos = 0;
+TooltipShowing = 0;
+by = 0;
+draw_set_alph = 0;
+draw_set_colo = 0;
+draw_set_fon = 0;
+draw_set_halig = 0;
+draw_sprit = 0;
+draw_text_ex = 0;
+floo = 0;
+handled = 0;
+instance_creat = 0;
+instance_exist = 0;
+instance_neares = 0;
+mouse_check_butto = 0;
+strin = 0;
+ClosestThing = 0;
 CompulsoryOutline = 0;
 OutlineMargin = 0;
 Priority = 0;

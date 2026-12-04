@@ -33,7 +33,20 @@ gravity=theGravity*0.6
         
         instance_destroy()
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>NeverFuckingDoThisAgain = 0;
+PreserveBotto = 0;
+PreserveRigh = 0;
+RestoreBotto = 0;
+RestoreRigh = 0;
+instance_creat = 0;
+instance_destro = 0;
+instance_exist = 0;
+keyboard_check_release = 0;
+move_contact_soli = 0;
+place_meetin = 0;
+roun = 0;
+sound_pla = 0;
+;
 ;
 ;
 </string></argument></arguments></action></event>
