@@ -1,5 +1,22 @@
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-99999</depth><persistent>-1</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>alarm[0]=60
+    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>ClickedSomething = 0;
+FirstBoot = 0;
+FirstRatingsRun = 0;
+LaptopText = 0;
+Music = 0;
+NewMission = 0;
+NextMission = 0;
+NextRoom = 0;
+Noise = 0;
+OldSelection = 0;
+PunchMax = 0;
+ResCheck = 0;
+Skipped = 0;
+TimeBest = 0;
+Violence = 0;
+Witnesses = 0;
+alarm = 0;
+alarm[0]=60
 global.Time=global.Time+1
 </string></argument></arguments></action></event>
     <event eventtype="2" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
