@@ -18,7 +18,18 @@ if visible= false {
 </string></argument></arguments></action></event>
     <event eventtype="2" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>ClientPreference = 0;
+KnockoutViolence = 0;
+Laptops = 0;
+LaptopsFound = 0;
+LastMissionHadEnemies = 0;
+Noise = 0;
+PunchMax = 0;
+Time = 0;
+TimeBest = 0;
+Violence = 0;
+Witnesses = 0;
+;
 ;
 ;
 ;

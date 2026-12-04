@@ -8,7 +8,15 @@ if !instance_exists(oSniper) {
     instance_create(oSubwaySign.x+20,oSubwaySign.y-5,oSniper) 
 } //Police snipers only show up if all the police snipers are dead
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>ClosestThing = 0;
+CompulsoryOutline = 0;
+OutlineMargin = 0;
+Priority = 0;
+ResponseTime = 0;
+Text = 0;
+TextColour = 0;
+UseTipAlpha = 0;
+;
 ;
 ;
 ;

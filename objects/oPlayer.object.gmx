@@ -276,7 +276,38 @@ if Contact!="Pinned" {
     }
 }
 </string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Hide Crosslink stuff, set up parrallax camera
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>event_inherited();
+Attackable = 0;
+DesiredSpeed = 0;
+Facing = 0;
+GadgetTest = 0;
+HasGun = 0;
+InDark = 0;
+InLight = 0;
+LandingHardAnimationSpeed = 0;
+LightLevel = 0;
+SaveIndex = 0;
+SaveInterval = 0;
+ScriptFilename = 0;
+Seconds = 0;
+Speech = 0;
+StairClimb = 0;
+StairExit = 0;
+StairExitY = 0;
+TempBullets = 0;
+TempDeathfluke = 0;
+TempGatecrasher = 0;
+TempGun = 0;
+TempHushcracker = 0;
+TempLongshot = 0;
+TempNoisemaker = 0;
+TempPower = 0;
+TempPrankspasm = 0;
+TempTransfuser = 0;
+UsableObject = 0;
+UseTipColour = 0;
+UseTipText = 0;
+// Hide Crosslink stuff, set up parrallax camera
 DemoCheck()
 
 move_contact_solid(270,-1)
