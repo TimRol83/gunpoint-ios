@@ -3,7 +3,6 @@ Rotation = 0;
 OldDepth=depth
 LinkTarget=noone
 LinkSource=noone
-noone=noone
 Activate=false
 Broken=false
 if global.Editing=false {
