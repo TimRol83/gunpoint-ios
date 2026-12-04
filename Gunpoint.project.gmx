@@ -419,7 +419,6 @@
     <sprite>sprites\sObjectivePolice</sprite>
     <sprite>sprites\sObjectiveCorp</sprite>
     <sprite>sprites\sDotOutline</sprite>
-    <sprite>sprites\sPrankspasm</sprite>
     <sprite>sprites\sMasterLightPolice</sprite>
     <sprite>sprites\sMasterLightPoliceOff</sprite>
     <sprite>sprites\sMasterLightPoliceCrosslink</sprite>
@@ -545,7 +544,6 @@
     <sprite>sprites\sSilentAlarmActive</sprite>
     <sprite>sprites\sSilentAlarm</sprite>
     <sprite>sprites\sPrankspasmBelt</sprite>
-    <sprite>sprites\sElectricShock</sprite>
     <sprite>sprites\sEnforcerShock</sprite>
     <sprite>sprites\sProShock</sprite>
     <sprite>sprites\sNoisemaker</sprite>
@@ -639,7 +637,6 @@
     <sprite>sprites\sIntexWallWindow2</sprite>
     <sprite>sprites\sIntexWallWindow3</sprite>
     <sprite>sprites\sIntexWallCEO</sprite>
-    <sprite>sprites\sIntexWall</sprite>
     <sprite>sprites\sIntexDesks1</sprite>
     <sprite>sprites\sIntexDesks2</sprite>
     <sprite>sprites\sIntexTrees</sprite>
@@ -971,7 +968,6 @@
     <background>background\bRookeConferenceTableCrosslink</background>
     <background>background\bRookeServersCrosslink</background>
     <background>background\bRookeServers</background>
-    <background>background\bRookeBossOffice</background>
     <background>background\bTXConference</background>
     <background>background\bTXConferenceCrosslink</background>
     <background>background\bTXDesks1Crosslink</background>
@@ -1014,7 +1010,6 @@
     <background>background\bIntexWallWindow3</background>
     <background>background\bIntexWallCEO</background>
     <background>background\bIntexWallCEOCrosslink</background>
-    <background>background\bIntexWallCrosslink</background>
     <background>background\bIntexWall</background>
     <background>background\bIntexDesks1</background>
     <background>background\bIntexDesks1Crosslink</background>
@@ -1739,7 +1734,6 @@
     <object>objects\oShopLongshot</object>
     <object>objects\oTrapdoor</object>
     <object>objects\oTrapdoorClosed</object>
-    <object>objects\oDesk</object>
     <object>objects\oMissionActPolice5</object>
     <object>objects\oMulticircuitGuidance</object>
     <object>objects\o256</object>
@@ -1871,7 +1865,6 @@
     <object>objects\oBulkheadWall</object>
     <object>objects\oGuidanceElevators</object>
     <object>objects\oLoops</object>
-    <object>objects\oShopDropshot</object>
     <object>objects\oShopBattery</object>
     <object>objects\oIntexWallGreyCEO</object>
     <object>objects\oIntexWallGreyLogo</object>
@@ -1885,7 +1878,6 @@
     <object>objects\oIntexWallWindow2</object>
     <object>objects\oIntexWallWindow3</object>
     <object>objects\oIntexWallCEO</object>
-    <object>objects\oIntexWall</object>
     <object>objects\oIntexDesks1</object>
     <object>objects\oIntexDesks2</object>
     <object>objects\oIntexTrees</object>
