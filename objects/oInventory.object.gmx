@@ -251,6 +251,7 @@ if Paused=true {
     draw_sprite(sPhone,0,PauseX,PauseY)
 
 if (instance_exists(oPlayer)) {
+    view_enabled = true; view_visible[0] = true; view_wview[0] = 960; view_hview[0] = 540; view_wport[0] = 960; view_hport[0] = 540;
     var _vx = view_xview[0], _vy = view_yview[0];
     var _oa = draw_get_alpha(), _oc = draw_get_color();
     draw_set_alpha(0.38);
