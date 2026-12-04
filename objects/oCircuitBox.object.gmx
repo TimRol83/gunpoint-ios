@@ -14,6 +14,7 @@ image_speed=0;
 Scanned = false;
 MouseOver = false;
 FadeOut = 0;
+FadeIn = 0;
 ChangeTime = 15;
 ImageIndex = 0;
 Colour = c_white;
