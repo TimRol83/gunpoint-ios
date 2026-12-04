@@ -2508,8 +2508,8 @@ var _l = false, _r = false, _u = false, _d = false, _lnk = false, _use = false, 
 
 for (var _t = 0; _t &lt; 5; _t++) {
     if (device_mouse_check_button(_t, mb_left)) {
-        var _tx = device_mouse_x(_t) * (960.0 / max(1, room_width));
-        var _ty = device_mouse_y(_t) * (600.0 / max(1, room_height));
+        var _tx = device_mouse_x_to_gui(_t);
+        var _ty = device_mouse_y_to_gui(_t);
         if (_tx &gt;= 20) if (_tx &lt;= 95) if (_ty &gt;= 505) if (_ty &lt;= 580) _l = true;
         if (_tx &gt;= 105) if (_tx &lt;= 180) if (_ty &gt;= 505) if (_ty &lt;= 580) _r = true;
         if (_tx &gt;= 62) if (_tx &lt;= 138) if (_ty &gt;= 420) if (_ty &lt;= 495) _u = true;
@@ -2520,8 +2520,8 @@ for (var _t = 0; _t &lt; 5; _t++) {
     }
 }
 if (mouse_check_button(mb_left)) {
-    var _mx = mouse_x * (960.0 / max(1, room_width));
-    var _my = mouse_y * (600.0 / max(1, room_height));
+    var _mx = mouse_x;
+    var _my = mouse_y;
     if (_mx &gt;= 20) if (_mx &lt;= 95) if (_my &gt;= 505) if (_my &lt;= 580) _l = true;
     if (_mx &gt;= 105) if (_mx &lt;= 180) if (_my &gt;= 505) if (_my &lt;= 580) _r = true;
     if (_mx &gt;= 62) if (_mx &lt;= 138) if (_my &gt;= 420) if (_my &lt;= 495) _u = true;
@@ -2530,7 +2530,6 @@ if (mouse_check_button(mb_left)) {
     if (_mx &gt;= 815) if (_mx &lt;= 940) if (_my &gt;= 420) if (_my &lt;= 495) _use = true;
     if (_mx &gt;= 675) if (_mx &lt;= 800) if (_my &gt;= 505) if (_my &lt;= 580) _zm = true;
 }
-
 global._btn_l = _l;
 global._btn_r = _r;
 global._btn_u = _u;
@@ -2588,6 +2587,7 @@ scr_draw_text(227, 542, "v");
 scr_draw_text(877, 542, "LINK");
 scr_draw_text(877, 457, "USE");
 scr_draw_text(737, 542, "ZOOM");
+scr_draw_text(480, 28, "MX=" + string(round(mouse_x)) + " MY=" + string(round(mouse_y)) + " GX=" + string(round(device_mouse_x_to_gui(0))) + " GY=" + string(round(device_mouse_y_to_gui(0))));
 scr_set_halign(fa_left);
 scr_set_valign(fa_top);
 draw_set_color(_oc);
