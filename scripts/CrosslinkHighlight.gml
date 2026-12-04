@@ -1,4 +1,6 @@
 if (!variable_instance_exists(id, "Anchor")) { InitialiseElectronics(); }
+if (LinkTarget == 0) { LinkTarget = noone; }
+if (LinkSource == 0) { LinkSource = noone; }
 if global.CrosslinkHighlightEnabled=true && global.Editing=false {
 
 ConnectColour=c_white
