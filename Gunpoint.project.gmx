@@ -1483,7 +1483,19 @@
     <sprite>sprites\sRyanIke</sprite>
     <sprite>sprites\sRyanIkeTalking</sprite>
     <sprite>sprites\sRyanIkeProne</sprite>
-</sprites><backgrounds name="background">
+    <sprite>sprites\sFont_fArial10</sprite>
+      <sprite>sprites\sFont_fArial8</sprite>
+      <sprite>sprites\sFont_fChoiceText</sprite>
+      <sprite>sprites\sFont_fConsolas</sprite>
+      <sprite>sprites\sFont_fGeorgia</sprite>
+      <sprite>sprites\sFont_fGeorgia16</sprite>
+      <sprite>sprites\sFont_fLarge</sprite>
+      <sprite>sprites\sFont_fMissionText</sprite>
+      <sprite>sprites\sFont_fRatings</sprite>
+      <sprite>sprites\sFont_fTutorial</sprite>
+      <sprite>sprites\sFont_fTutorialBold</sprite>
+      <sprite>sprites\sFont_font10</sprite>
+  </sprites><backgrounds name="background">
     <background>background\bOfficeWall</background>
     <background>background\bDawn</background>
     <background>background\bVentHole</background>
@@ -2246,6 +2258,7 @@
     <script>scripts\wheel.gml</script>
     <script>scripts\window_get_fullscreen.gml</script>
     <script>scripts\window_set_fullscreen.gml</script>
+      <script>scripts\scr_init_sprite_fonts.gml</script>
   </scripts><fonts name="fonts">
     <font>fonts\fArial8</font>
     <font>fonts\fTutorial</font>
