@@ -28,7 +28,7 @@ if string(BubbleText)!="" {
         } else {
             OptionColour=make_color(100,100,100)
         }
-        if (mouse_check_button_pressed(mb_left) && !variable_instance_exists(id, "_tap_cd")) { _tap_cd = 6; 
+        if ((mouse_check_button(mb_left) || mouse_check_button_pressed(mb_left)) && _tap_cd <= 0) { _tap_cd = 15; 
               if BubbleText=EndCallText {  
                 ReallyFadeAllLoops(1)       
                 if room=ActTwo1Brief && global.Demo=true {
