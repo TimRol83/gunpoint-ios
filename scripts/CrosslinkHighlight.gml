@@ -3,6 +3,8 @@ if global.CrosslinkHighlightEnabled=true && global.Editing=false {
 ConnectColour=c_white
 DetectCircuit()
 MyFirstCircuit=FirstCircuitAvailable(self.id)
+if (MyFirstCircuit == noone || MyFirstCircuit == 0) { MyFirstCircuit = oCircuitBoxRed; }
+
 
 if instance_exists(LinkTarget) && LinkTarget!=NullTarget {
     if !instance_exists(LinkTarget.LinkSource) or LinkTarget.LinkSource=NullTarget { LinkTarget.LinkSource=self.id }
