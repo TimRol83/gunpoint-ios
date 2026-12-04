@@ -1480,7 +1480,6 @@
     <script>scripts\Pack.gml</script>
     <script>scripts\Play.gml</script>
     <script>scripts\Quit.gml</script>
-    <script>scripts\RAIN.gml</script>
     <script>scripts\Resolver.gml</script>
     <script>scripts\Save.gml</script>
     <script>scripts\Try.gml</script>
