@@ -5,7 +5,7 @@ BubbleY=argument2
 
 if string(BubbleText)!="" { 
     draw_set_halign(fa_left)
-    draw_set_font(fMissionText)
+    draw_set_font(global.fMissionText)
 
     Width=string_width_ext(BubbleText,18,BubbleWidth)
     Height=string_height_ext(BubbleText,18,BubbleWidth)

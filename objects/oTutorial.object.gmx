@@ -193,7 +193,7 @@ if CountdownSprite!=noone {
     
 if Countdown!="" &amp;&amp; global.ShowTutorials=true { //We only draw text if there's no sniper
     
-        draw_set_font(fLarge)
+        draw_set_font(global.fLarge)
         draw_set_halign(fa_center)    
         draw_set_alpha(1)
         draw_text_ext(CountdownDrawX,CountdownDrawY-18,Countdown,global.LineGap,view_wview) //We can only use CountdownDrawX etc because we know CountdownSprite!=noone - it always gets set if Countdown itself is set.

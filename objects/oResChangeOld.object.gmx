@@ -43,7 +43,7 @@ event_inherited();
     
     Margin=3
     
-    draw_set_font(fArial10)
+    draw_set_font(global.fArial10)
 
     Spacer=10
     

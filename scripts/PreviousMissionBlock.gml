@@ -32,7 +32,7 @@ draw_rectangle(OptionLeft,OptionTop,OptionRight,OptionBottom,false)
 draw_set_color(c_white)
 draw_set_alpha(1)
 draw_set_halign(fa_center)
-draw_set_font(fArial10)
+draw_set_font(global.fArial10)
 
 draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-7,Text)
 

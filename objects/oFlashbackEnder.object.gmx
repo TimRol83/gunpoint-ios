@@ -31,7 +31,7 @@ transition_kind = 0;
     draw_set_color(c_white)
     draw_sprite_ext(sBlackBig,0,view_xview[0],view_yview[0],1,1,0,c_white,1)
     draw_set_halign(fa_center) 
-    draw_set_font(fGeorgia)
+    draw_set_font(global.fGeorgia)
     draw_text(view_xview+view_wview/2,view_yview-100+view_hview/2,string(global.FirstMissionTime)+" SECONDS EARLIER") 
     draw_set_halign(fa_left) 
 }

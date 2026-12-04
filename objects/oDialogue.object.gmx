@@ -28,7 +28,7 @@ Speaker = 0;
 
 
 if Line[0]!="" &amp;&amp; Enabled=true &amp;&amp; instance_exists(Speaker[0]) {
-    draw_set_font(fMissionText)
+    draw_set_font(global.fMissionText)
     Width=string_width_ext(Line[0],-1,300)+10
     Height=string_height_ext(Line[0],-1,300)+10
     SpeakerY=Speaker[0].bbox_top-20-Height

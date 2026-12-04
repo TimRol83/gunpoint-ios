@@ -4,7 +4,7 @@ BubbleText=argument1
 //Width=argument2
 
 if string(BubbleText)!="" && global.ShowTutorials=true { 
-draw_set_font(fTutorial)
+draw_set_font(global.fTutorial)
 
 SpriteWidth=sprite_get_width(argument0)
 SpriteHeight=sprite_get_height(argument0)

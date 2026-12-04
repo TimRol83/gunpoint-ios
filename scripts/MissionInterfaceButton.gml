@@ -22,7 +22,7 @@ draw_rectangle(Left,Top,Right,Bottom,false)
 draw_set_color(c_white)
 draw_set_alpha(1)
 draw_set_halign(fa_center)  
-draw_set_font(fMissionText)  
+draw_set_font(global.fMissionText)  
 draw_text_ext(Left+round(Width/2),round(Top+10),Text,global.LineGap,global.MaxTextWidth)
 draw_set_halign(fa_left)    
 

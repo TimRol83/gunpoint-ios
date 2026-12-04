@@ -9,7 +9,7 @@ if instance_exists(argument0) && oPlayer.visible=true && global.Dead=false && gl
 
     if string(BubbleText)!="" { 
     
-    draw_set_font(fTutorialBold)    
+    draw_set_font(global.fTutorialBold)    
     Width=string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
     Height=string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)
     Left=floor(BubbleX-Width/2)

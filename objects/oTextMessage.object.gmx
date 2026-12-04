@@ -199,7 +199,7 @@ TheirPortraitX=RightBoxX+round(BoxWidth/2)
 draw_sprite(sConwayPortrait,0,MyPortraitX,y-205)//x-388,y-165)
 draw_sprite(ClientPortrait,0,TheirPortraitX,y-205)//x+280,y-165)
 
-draw_set_font(fArial10)
+draw_set_font(global.fArial10)
 draw_set_color(c_white)
 draw_set_halign(fa_center)
 if room=Epilogue { 
@@ -213,7 +213,7 @@ CaseNotesHover=false
 
 if CaseNotes!="" {
     ChoiceBubble(MyPortraitX-46,y-70,"Case Notes") 
-    draw_set_font(fArial10)
+    draw_set_font(global.fArial10)
     draw_set_halign(fa_center)
     if Hover=true {
         CaseNotesHover=true

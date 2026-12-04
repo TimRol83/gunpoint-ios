@@ -2,7 +2,7 @@
 BubbleText=argument1
 
 if string(BubbleText)!="" { 
-    draw_set_font(fMissionText)
+    draw_set_font(global.fMissionText)
     
     Left=round(argument0)
     

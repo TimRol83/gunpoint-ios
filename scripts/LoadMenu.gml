@@ -3,7 +3,7 @@ BubbleText=argument0
 //Width=argument2
 
 if string(BubbleText)!="" { 
-draw_set_font(fTutorial)
+draw_set_font(global.fTutorial)
 
     Width=string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
     Height=string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)*1.1

@@ -6,7 +6,7 @@ TextColour=argument3
 
 if string(BubbleText)!="" { 
 
-    draw_set_font(fArial10)
+    draw_set_font(global.fArial10)
     draw_set_halign(fa_center)
     draw_set_color(TextColour)
     draw_set_alpha(1)

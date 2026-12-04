@@ -5,7 +5,7 @@ BubbleText=argument2
 
 if string(BubbleText)!="" { 
     draw_set_halign(fa_center)
-    draw_set_font(fChoiceText)
+    draw_set_font(global.fChoiceText)
 
     Width=string_width_ext(BubbleText,18,800)
     Height=string_height_ext(BubbleText,18,800)

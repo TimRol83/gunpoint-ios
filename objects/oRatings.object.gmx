@@ -149,7 +149,7 @@ draw_set_alpha(0.5)
 
 draw_rectangle(SideX-20,TopY-20,RightSide,TopY+430,false)
 
-draw_set_font(fRatings)
+draw_set_font(global.fRatings)
 draw_set_color(RatingsColour)
 draw_set_alpha(1)
 
@@ -160,7 +160,7 @@ if ClientPreference="Violence" { draw_set_color(ImportantColour) }
 LookForMouseBetween(ViolenceY,WitnessY,"Kills count for a lot. Gunshots, long falls, and 10+ punches kill. Knockouts and electric shocks don't.")
 
 draw_set_halign(fa_right)
-draw_set_font(fTutorial)
+draw_set_font(global.fTutorial)
 draw_text(TextX,ViolenceY+3,"VIOLENCE")
 draw_set_halign(fa_left)
 //draw_text(SideX,ViolenceY+20,string(Violence))
@@ -330,7 +330,7 @@ if oInventory.NewMission=true {
 
     LookForMouseBetween(MoneyY-27,MoneyY+BarDifference,"Your pay isn't affected by your ratings.")
 
-    draw_set_font(fRatings)
+    draw_set_font(global.fRatings)
 
     draw_text(MyCenter-45,MoneyY-27,"PAY: $" + string(global.Pay))
 

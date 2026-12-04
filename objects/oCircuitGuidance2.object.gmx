@@ -24,7 +24,7 @@ BubbleY=y
 BubbleText="Move the mouse over a circuit box in Crosslink mode to see what it will give you access to."
 
 if string(BubbleText)!="" { 
-draw_set_font(fTutorial)
+draw_set_font(global.fTutorial)
 
     Width=string_width_ext(BubbleText,global.LineGap,600)+global.TextMargin
     Height=string_height_ext(BubbleText,global.LineGap,600)

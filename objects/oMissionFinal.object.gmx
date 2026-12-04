@@ -23,13 +23,13 @@ event_inherited();
 </string></argument></arguments></action></event>
     <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if room!=MissionInterface or visible=false {exit}
 
-draw_set_font(fTutorial)
+draw_set_font(global.fTutorial)
 draw_set_alpha(0.5)
 draw_set_color(c_black) //Bubble
 draw_rectangle(oMenu.x-oMenu.MissionLeft-64,y,oMenu.MissionRight,y+oMenu.MissionHeight,false)
 MissionBubble(oMenu.x-oMenu.MissionLeft-34,y+5,oMenu.MissionRight,y+oMenu.MissionHeight,MissionTitle)
 
-draw_set_font(fMissionText)
+draw_set_font(global.fMissionText)
 draw_set_alpha(0)
 MissionBubble(oMenu.x-oMenu.MissionLeft-34,y+5,oMenu.MissionRight,y+oMenu.MissionHeight,MissionText)
 

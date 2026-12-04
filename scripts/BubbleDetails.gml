@@ -5,7 +5,7 @@ BubbleText=argument2;
 BubbleColour=argument3;
 
 if string(BubbleText)!="" { 
-draw_set_font(fMissionText)
+draw_set_font(global.fMissionText)
 
     Width=string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
     Height=string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)*1.1
