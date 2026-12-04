@@ -31,6 +31,7 @@ strin = 0;
 ;
 ;
 ;
+MissionLineGap=18;
 AcceptLeft=0
     AcceptRight=0
     AcceptTop=0
@@ -91,7 +92,8 @@ draw_sprite(ObjectivePic,0,oMenu.x-oMenu.MissionLeft,y+65)
     StartMission(MissionRoom,MissionTitle,MissionText)
 }
 </string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Completed!=0 or visible=false {
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (visible &amp;&amp; Completed==0 &amp;&amp; mouse_check_button_pressed(mb_left) &amp;&amp; AcceptX1 &lt; mouse_x &amp;&amp; mouse_x &lt; AcceptX2 &amp;&amp; AcceptY1 &lt; mouse_y &amp;&amp; mouse_y &lt; AcceptY2) { oInventory.ClickedSomething=true; global.Pay=Pay; global.CurrentMissionIndex=global.MissionsComplete; StartMission(MissionRoom,MissionTitle,MissionText); }
+if Completed!=0 or visible=false {
     AcceptX1=0
     AcceptX2=0
     AcceptY1=0
