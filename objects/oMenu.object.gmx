@@ -32,13 +32,13 @@ instance_numbe = 0;
 wit = 0;
 yOffset = 0;
 FirstMission = noone;
-InterfaceTop = 105;
-InterfaceBottom = 455;
+InterfaceTop = 415;
+InterfaceBottom = 815;
 LastMission = noone;
 MissionGap = 12;
 MissionHeight = 96;
-MissionLeft = 335;
-MissionRight = 770;
+MissionLeft = 450;
+MissionRight = 1230;
 MissionsShown = 0;
 ScrollAmount = 32;
 CenterOnScreen(self.id)
@@ -54,7 +54,7 @@ CenterOnScreen(self.id)
 ;
 </string></argument></arguments></action></event>
     <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>DrawABigBlackBox()
-draw_sprite(sPhone,0,x,y)
+draw_sprite(sPhone,0,x+420,y-270)
 </string></argument></arguments></action></event>
     <event eventtype="6" enumb="60"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if FirstMission.y &lt; InterfaceTop {
     for (i=0; i&lt;instance_number(oMission); i=i+1) {

@@ -30,12 +30,12 @@ wit = 0;
 ;
 ItemWidth=110;
 ItemHeight=28;
-MissionLeft=100; MissionRight=210; MissionTop=68; MissionBottom=96;
-ShopLeft=220; ShopRight=330; ShopTop=68; ShopBottom=96;
-UpgradeLeft=340; UpgradeRight=450; UpgradeTop=68; UpgradeBottom=96;
-PreviousLeft=460; PreviousRight=570; PreviousTop=68; PreviousBottom=96;
-CreditsLeft=580; CreditsRight=690; CreditsTop=68; CreditsBottom=96;
-QuitLeft=700; QuitRight=810; QuitTop=68; QuitBottom=96;
+MissionLeft=480; MissionRight=595; MissionTop=375; MissionBottom=403;
+ShopLeft=605; ShopRight=720; ShopTop=375; ShopBottom=403;
+UpgradeLeft=730; UpgradeRight=845; UpgradeTop=375; UpgradeBottom=403;
+PreviousLeft=855; PreviousRight=970; PreviousTop=375; PreviousBottom=403;
+CreditsLeft=980; CreditsRight=1095; CreditsTop=375; CreditsBottom=403;
+QuitLeft=1105; QuitRight=1220; QuitTop=375; QuitBottom=403;
 UpgradeTop=0
 CreditsRight=0
 CreditsLeft=0
