@@ -41,8 +41,6 @@ C5 = 0;
 CaseNotesHover = 0;
 CenterOnScree = 0;
 ChoiceBubbl = 0;
-ChoiceGap = 0;
-ChoiceY = 0;
 ChoicesTop = 0;
 ChooseOptio = 0;
 E1 = 0;
@@ -152,6 +150,11 @@ NextLineToBeSaid = 1;
 Line[0] = "";
 Line[2] = "";
 Line[3] = "0";
+if (x == 0 &amp;&amp; y == 0) { x = 480; y = 270; }
+AreaWidth = 600;
+ChoiceY = y + 160;
+ChoiceGap = 36;
+EndCallText = "Continue";
 ReadInScriptFile()
 
 if room=Epilogue { 

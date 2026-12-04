@@ -1,6 +1,7 @@
 oPlayer.ScriptFilename=argument0
 oInventory.NextMission=argument1
-instance_create(0,0,oTextMessage)
+with (oTextMessage) { instance_destroy(); }
+instance_create(480,270,oTextMessage)
 oTextMessage.ClientPortrait=argument2
 oTextMessage.ClientName=argument3
 oTextMessage.ClientBio=argument4
