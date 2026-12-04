@@ -7,8 +7,8 @@ MyFirstCircuit=FirstCircuitAvailable(self.id)
 if (MyFirstCircuit == noone || MyFirstCircuit == 0) { MyFirstCircuit = oCircuitBoxRed; }
 
 
-if instance_exists(LinkTarget) && LinkTarget!=NullTarget {
-    if !instance_exists(LinkTarget.LinkSource) or LinkTarget.LinkSource=NullTarget { LinkTarget.LinkSource=self.id }
+if instance_exists(LinkTarget) && LinkTarget!=noone {
+    if !instance_exists(LinkTarget.LinkSource) or LinkTarget.LinkSource=noone { LinkTarget.LinkSource=self.id }
 }
         
 if oInventory.Selection=2 {
@@ -99,9 +99,9 @@ if oInventory.Selection=2 {
                 global.UndoTarget=global.CurrentSource.LinkTarget
                 global.PowerRefund=0
                 if DeviceExists(LinkTarget) {
-                    LinkTarget.LinkSource=LinkTarget.NullTarget //Tell the thing I was connected to that it no longer has a connection
+                    LinkTarget.LinkSource=LinkTarget.noone //Tell the thing I was connected to that it no longer has a connection
                 }
-                LinkTarget=NullTarget
+                LinkTarget=noone
                 sound_play(aSnip)
             } else if (object_index!=oGunLink and global.CurrentSource.object_index!=oGunLink) or (global.Power>=global.LongshotCost && global.Longshot=true) {
                 //Woo, something's been linked to me!
@@ -110,7 +110,7 @@ if oInventory.Selection=2 {
                 global.PowerRefund=0
                 //Tell the thing it was connected to that it no longer has a connection
                 if DeviceExists(global.CurrentSource.LinkTarget) {
-                    global.CurrentSource.LinkTarget.LinkSource=global.CurrentSource.LinkTarget.NullTarget
+                    global.CurrentSource.LinkTarget.LinkSource=global.CurrentSource.LinkTarget.noone
                 }
                 global.CurrentSource.LinkTarget=self.id
                 LinkSource=global.CurrentSource
@@ -165,7 +165,7 @@ if oInventory.Selection=2 {
         draw_set_alpha(0.5)
         draw_line_width_color(x,y,mouse_x,mouse_y,2,c_white,c_white)
         
-    } else if DeviceExists(LinkTarget) { //My current connection - 'else' because I shouldn't draw it if I'm being rewired. NullTarget is what we set it to to show no connection
+    } else if DeviceExists(LinkTarget) { //My current connection - 'else' because I shouldn't draw it if I'm being rewired. noone is what we set it to to show no connection
         
             TempDepth=depth
             depth=-6000
@@ -252,8 +252,8 @@ if Activate=true {
 }
 
 if Tolerance<1 {
-                LinkTarget=NullTarget
-                LinkSource=NullTarget
+                LinkTarget=noone
+                LinkSource=noone
                 sound_play(aSnip)
                 Tolerance=5
                 Achieve("CrosslinkLoop")
