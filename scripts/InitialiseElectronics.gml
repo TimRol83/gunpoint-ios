@@ -1,3 +1,4 @@
+ChangeFirst=0; ChangeSecond=0; CommonCircuit=oCircuitBoxRed; ConnectAlpha=1; DisplayAlpha=1; DisplayColour=c_white; MyCircuit[0]=0; MyCircuit[1]=-1; MyFirstCircuit=oCircuitBoxRed; SecondAlpha=1; ShowFirst=0; ShowSecond=0; TargetCircuit=oCircuitBoxRed; TempDepth=0;
 Rotation = 0;
 NullTarget = noone;
 OldDepth=depth
