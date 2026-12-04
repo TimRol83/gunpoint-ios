@@ -1,0 +1,200 @@
+<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-50</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
+    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Bottom = 0;
+GoToRoo = 0;
+GoToSho = 0;
+HideOtherMenu = 0;
+ItemDiff = 0;
+JumpStrengthMax = 0;
+Left = 0;
+MenuTa = 0;
+MissionInterfaceButto = 0;
+MissionsAvailable = 0;
+Right = 0;
+ShowPauseMen = 0;
+TabAlpha = 0;
+TabNot = 0;
+Top = 0;
+UpgradeItemTex = 0;
+draw_set_colo = 0;
+draw_tex = 0;
+instance_creat = 0;
+instance_destro = 0;
+instance_exist = 0;
+instance_numbe = 0;
+mouse_check_button_release = 0;
+roun = 0;
+strin = 0;
+wit = 0;
+;
+;
+;
+ItemWidth=110;
+ItemHeight=28;
+MissionLeft=480; MissionRight=595; MissionTop=375; MissionBottom=403;
+ShopLeft=605; ShopRight=720; ShopTop=375; ShopBottom=403;
+UpgradeLeft=730; UpgradeRight=845; UpgradeTop=375; UpgradeBottom=403;
+PreviousLeft=855; PreviousRight=970; PreviousTop=375; PreviousBottom=403;
+CreditsLeft=980; CreditsRight=1095; CreditsTop=375; CreditsBottom=403;
+QuitLeft=1105; QuitRight=1220; QuitTop=375; QuitBottom=403;
+UpgradeTop=0
+CreditsRight=0
+CreditsLeft=0
+CreditsBottom=0
+CreditsTop=0
+QuitRight=0
+QuitLeft=0
+QuitBottom=0
+QuitTop=0
+
+
+/*
+BubbleGrey(x,y,"Missions")
+MissionLeft=Left
+MissionRight=Right
+MissionBottom=Bottom
+MissionTop=Top
+
+BubbleGrey(x, y+50,"Shop")
+ShopLeft=Left
+ShopRight=Right
+ShopBottom=Bottom
+ShopTop=Top
+
+*/
+;
+;
+;
+;
+</string></argument></arguments></action></event>
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>TabAlpha=0.5
+
+if instance_exists(oMission) &amp;&amp; instance_exists(oShopItem) &amp;&amp; instance_exists(oUpgradeItem) &amp;&amp; instance_exists(oCredits) {
+
+if oMission.visible=true { 
+    if global.MissionsComplete&gt;0 {
+        MissionInterfaceButton(oMenu.x-295,oMenu.LastMission.y+oMenu.MissionHeight+40,480,37,"Previous missions")
+        PreviousLeft=Left
+        PreviousRight=Right
+        PreviousTop=Top
+        PreviousBottom=Bottom
+    }
+    TabAlpha=1 
+}
+
+MenuTab(x,"Missions")
+MissionLeft=Left
+MissionRight=Right
+MissionBottom=Bottom
+MissionTop=Top
+
+MissionsAvailable=instance_number(oMission)
+TabNote(x,string(MissionsAvailable)+ " available")
+
+if oShopItem.visible=true { TabAlpha=1 } else { TabAlpha=0.5 }
+MenuTab(x+ItemDiff,"Shop")
+ShopLeft=Left
+ShopRight=Right
+ShopBottom=Bottom
+ShopTop=Top
+
+TabNote(x+ItemDiff,"Cash: $" + string(global.Money))
+
+if oUpgradeItem.visible=true { TabAlpha=1 } else { TabAlpha=0.5 }
+MenuTab(x+2*ItemDiff,"Upgrades")
+UpgradeLeft=Left
+UpgradeRight=Right
+UpgradeBottom=Bottom
+UpgradeTop=Top
+
+TabNote(x+2*ItemDiff,string(global.SpareUpgradePoints)+" available")
+
+if oCredits.visible=true { TabAlpha=1 } else { TabAlpha=0.5 }
+MenuTab(x+3*ItemDiff,"Credits")
+CreditsLeft=Left
+CreditsRight=Right
+CreditsBottom=Bottom
+CreditsTop=Top
+
+TabAlpha=0.5 
+MenuTab(x+4*ItemDiff,"Menu")
+QuitLeft=Left
+QuitRight=Right
+QuitBottom=Bottom
+QuitTop=Top
+
+}
+
+if global.SavesDisabled&gt;0 {
+    draw_set_color(c_red)
+    scr_draw_text(round(view_xview+view_wview/2),view_yview+100,"Auto-loading saves is disabled.")
+    global.SavesDisabled=global.SavesDisabled-1
+}
+
+
+
+
+exit //Useful debug/balance stuff
+UpgradeItemText(x, y+330,"JumpStrengthMax"+string(JumpStrengthMax),c_white)
+UpgradeItemText(x, y+150,"Cash:#$"+string(global.Money),c_white)
+UpgradeItemText(x, y+180,"Upgrade points:#"+string(global.SpareUpgradePoints),c_white)
+UpgradeItemText(x, y+250,"global.Transfuser"+string(global.Transfuser),c_white)
+UpgradeItemText(x, y+270,"global.Deathfluke"+string(global.Deathfluke),c_white)
+UpgradeItemText(x, y+290,"JumpChargeTime"+string(JumpChargeTime),c_white)
+UpgradeItemText(x, y+310,"global.Prankspasm"+string(global.Prankspasm),c_white)
+</string></argument></arguments></action></event>
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+;
+if global.StraightToShop=true {
+        GoToShop()
+        if instance_exists(oRatings) { with (oRatings) {instance_destroy()} }
+        global.StraightToShop=false
+}
+
+if !instance_exists(oMission) {
+    instance_create(x,y,oMissionFinal)
+    oMissionFinal.Completed=0
+    oMissionFinal.visible=true
+}
+
+
+  if (mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)) {
+    if mouse_x &lt; ShopRight &amp;&amp;
+    mouse_x &gt; ShopLeft &amp;&amp;
+    mouse_y &lt; ShopBottom &amp;&amp;
+    mouse_y &gt; ShopTop &amp;&amp; oInventory.ClickedSomething=false {
+        GoToShop() //INCLUDES HIDEOTHERMENUS
+    } else if mouse_x &lt; MissionRight &amp;&amp;
+    mouse_x &gt; MissionLeft &amp;&amp;
+    mouse_y &lt; MissionBottom &amp;&amp;
+    mouse_y &gt; MissionTop &amp;&amp; oInventory.ClickedSomething=false {
+        HideOtherMenus() //SETS  &amp;&amp; oInventory.ClickedSomething=TRUE
+        oMission.visible=true
+    } else if mouse_x &lt; PreviousRight &amp;&amp;
+    mouse_x &gt; PreviousLeft &amp;&amp;
+    mouse_y &lt; PreviousBottom &amp;&amp;
+    mouse_y &gt; PreviousTop &amp;&amp; oMission.visible=true &amp;&amp; oInventory.ClickedSomething=false {
+        HideOtherMenus()
+        oPreviousMissions.visible=true
+    } else if mouse_x &lt; UpgradeRight &amp;&amp;
+    mouse_x &gt; UpgradeLeft &amp;&amp;
+    mouse_y &lt; UpgradeBottom &amp;&amp;
+    mouse_y &gt; UpgradeTop &amp;&amp; oInventory.ClickedSomething=false {
+        HideOtherMenus()
+        oUpgradeItem.visible=true
+    } else if mouse_x &lt; CreditsRight &amp;&amp;
+    mouse_x &gt; CreditsLeft &amp;&amp;
+    mouse_y &lt; CreditsBottom &amp;&amp;
+    mouse_y &gt; CreditsTop &amp;&amp; oInventory.ClickedSomething=false {
+        HideOtherMenus()
+        GoToRoom(FullCredits)
+    } else if mouse_x &lt; QuitRight &amp;&amp;
+    mouse_x &gt; QuitLeft &amp;&amp;
+    mouse_y &lt; QuitBottom &amp;&amp;
+    mouse_y &gt; QuitTop &amp;&amp; oInventory.ClickedSomething=false {
+        oInventory.ClickedSomething=true
+        ShowPauseMenu()
+    }
+  
+  }
+</string></argument></arguments></action></event>
+</events></object>
