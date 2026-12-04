@@ -28,6 +28,8 @@ wit = 0;
 ;
 ;
 ;
+ItemWidth=110;
+ItemHeight=28;
 ShopRight=0
 ShopLeft=0
 ShopBottom=0
@@ -164,7 +166,7 @@ if !instance_exists(oMission) {
 }
 
 
-  if mouse_check_button_released(mb_left) {
+  if (mouse_check_button_pressed(mb_left) || mouse_check_button_released(mb_left)) {
     if mouse_x &lt; ShopRight &amp;&amp;
     mouse_x &gt; ShopLeft &amp;&amp;
     mouse_y &lt; ShopBottom &amp;&amp;
