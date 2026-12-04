@@ -31,12 +31,12 @@ draw_rectangle(OptionLeft,OptionTop,OptionRight,OptionBottom,false)
 
 draw_set_color(c_white)
 draw_set_alpha(1)
-draw_set_halign(fa_center)
-draw_set_font(global.fArial10)
+scr_set_halign(fa_center)
+scr_set_font(global.fArial10)
 
-draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-7,Text)
+scr_draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-7,Text)
 
-draw_set_halign(fa_left)
+scr_set_halign(fa_left)
 
 
 if Alpha=1 && Header=false {

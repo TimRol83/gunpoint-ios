@@ -19,9 +19,9 @@ draw_rectangle(Left,Top,Right,Bottom,false)
 
 draw_set_color(c_white)
 draw_set_alpha(1)
-draw_set_halign(fa_left)
+scr_set_halign(fa_left)
 
-draw_text_ext(Left+Margin,Top+Margin,oInventory.LaptopText,-1,Right-Left-(Margin*2))
+scr_draw_text_ext(Left+Margin,Top+Margin,oInventory.LaptopText,-1,Right-Left-(Margin*2))
 
         
 if MenuOptionChosen("Copy and close") or mouse_check_button_released(mb_left) or keyboard_check_released(vk_space) or keyboard_check_released(vk_enter) or keyboard_check_released(vk_escape) {

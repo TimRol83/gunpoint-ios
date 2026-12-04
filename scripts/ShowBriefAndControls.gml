@@ -87,30 +87,30 @@ draw_rectangle(BriefLeft,BriefBottom+Margin,BriefRight,Bottom,false)
 
 draw_set_color(c_white)
 draw_set_alpha(1)
-draw_set_halign(fa_left)
+scr_set_halign(fa_left)
 
 //Brief
-draw_text_ext(BriefLeft+Margin,Top-8,ThisBrief,-1,BriefRight-BriefLeft-2*Margin)
+scr_draw_text_ext(BriefLeft+Margin,Top-8,ThisBrief,-1,BriefRight-BriefLeft-2*Margin)
 
 //Stats
 if Violence!=-1 && ThisBrief!="" {
 
         draw_set_color(c_gray)
-    draw_set_halign(fa_left)
-    draw_text_ext(BriefLeft+Margin,BriefBottom-44,"Kills: " + string(Violence/PunchMax) + "
+    scr_set_halign(fa_left)
+    scr_draw_text_ext(BriefLeft+Margin,BriefBottom-44,"Kills: " + string(Violence/PunchMax) + "
 Noise: " + string(Noise),-1,BriefRight-BriefLeft-2*Margin)
 
-    draw_set_halign(fa_right)
-    draw_text_ext(BriefRight-Margin,BriefBottom-44,"Witnesses: " + string(Witnesses) +"
+    scr_set_halign(fa_right)
+    scr_draw_text_ext(BriefRight-Margin,BriefBottom-44,"Witnesses: " + string(Witnesses) +"
 Time/Par: " + string(Time) + "s / " + string(TimeBest) +"s",-1,BriefRight-BriefLeft-2*Margin)
 
 }
 
 //Controls
 draw_set_color(c_white)
-draw_set_halign(fa_left)
-draw_text_ext(BriefLeft+Margin,BriefBottom+Margin+Margin,ControlWords,-1,BriefRight-BriefLeft-2*Margin)
+scr_set_halign(fa_left)
+scr_draw_text_ext(BriefLeft+Margin,BriefBottom+Margin+Margin,ControlWords,-1,BriefRight-BriefLeft-2*Margin)
 
 draw_set_color(c_gray)
-draw_set_halign(fa_right)
-draw_text_ext(BriefRight-Margin,BriefBottom+Margin+Margin,ControlKeys,-1,BriefRight-BriefLeft-2*Margin)
+scr_set_halign(fa_right)
+scr_draw_text_ext(BriefRight-Margin,BriefBottom+Margin+Margin,ControlKeys,-1,BriefRight-BriefLeft-2*Margin)

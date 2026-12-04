@@ -4,11 +4,11 @@ SpeakerPrefix=argument1
 BubbleY=argument2
 
 if string(BubbleText)!="" { 
-    draw_set_halign(fa_left)
-    draw_set_font(global.fMissionText)
+    scr_set_halign(fa_left)
+    scr_set_font(global.fMissionText)
 
-    Width=string_width_ext(BubbleText,18,BubbleWidth)
-    Height=string_height_ext(BubbleText,18,BubbleWidth)
+    Width=scr_string_width_ext(BubbleText,18,BubbleWidth)
+    Height=scr_string_height_ext(BubbleText,18,BubbleWidth)
  
     if SpeakerPrefix="Me:" or room=Epilogue {    
         BubbleX=PlayerBubbleX
@@ -43,7 +43,7 @@ if string(BubbleText)!="" {
     
     draw_set_color(c_white) 
     draw_set_alpha(1)
-    draw_text_ext(Left+10,Top+5,BubbleText,18,BubbleWidth)
+    scr_draw_text_ext(Left+10,Top+5,BubbleText,18,BubbleWidth)
     Spacer=Height+40
    
 }

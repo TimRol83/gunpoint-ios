@@ -18,7 +18,7 @@ draw_rectangle(FillRight,OptionTop,OptionRight,OptionBottom,false)
 
 draw_set_color(c_white)
 draw_set_alpha(1)
-draw_set_halign(fa_center)
+scr_set_halign(fa_center)
 
 
 if global.MusicVolume<0.01 { 
@@ -28,9 +28,9 @@ if global.MusicVolume<0.01 {
     VolumeReadout=string(round(100*global.MusicVolume))+"%"
 }
 
-draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-10,"Music volume: "+VolumeReadout)
+scr_draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-10,"Music volume: "+VolumeReadout)
 
-draw_set_halign(fa_left)
+scr_set_halign(fa_left)
 
 OptionTop=OptionTop+OptionHeight+Margin
 

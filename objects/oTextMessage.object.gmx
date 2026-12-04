@@ -199,13 +199,13 @@ TheirPortraitX=RightBoxX+round(BoxWidth/2)
 draw_sprite(sConwayPortrait,0,MyPortraitX,y-205)//x-388,y-165)
 draw_sprite(ClientPortrait,0,TheirPortraitX,y-205)//x+280,y-165)
 
-draw_set_font(global.fArial10)
+scr_set_font(global.fArial10)
 draw_set_color(c_white)
-draw_set_halign(fa_center)
+scr_set_halign(fa_center)
 if room=Epilogue { 
-    draw_text(MyPortraitX,y-150,"Conway's Secret Blog")
+    scr_draw_text(MyPortraitX,y-150,"Conway's Secret Blog")
 } else {
-    draw_text(MyPortraitX,y-150,"Richard Conway
+    scr_draw_text(MyPortraitX,y-150,"Richard Conway
 Freelance Spy")
 }
 
@@ -213,17 +213,17 @@ CaseNotesHover=false
 
 if CaseNotes!="" {
     ChoiceBubble(MyPortraitX-46,y-70,"Case Notes") 
-    draw_set_font(global.fArial10)
-    draw_set_halign(fa_center)
+    scr_set_font(global.fArial10)
+    scr_set_halign(fa_center)
     if Hover=true {
         CaseNotesHover=true
         draw_set_alpha(0.5)
-        draw_text_ext(MyPortraitX,y-40,CaseNotes,-1,170)
+        scr_draw_text_ext(MyPortraitX,y-40,CaseNotes,-1,170)
         draw_set_alpha(1)
     }
 }
-draw_text(TheirPortraitX,y-150,ClientBio)
-draw_set_halign(fa_left)
+scr_draw_text(TheirPortraitX,y-150,ClientBio)
+scr_set_halign(fa_left)
 // Text bubbles
 if alarm[0]&gt;0 { Scrolling=false }
 

@@ -63,7 +63,7 @@ event_inherited();
 
 /*
 if instance_exists(LinkTarget) {
-    if LinkTarget.object_index=oAlarm { draw_text(x,bbox_top+35,"count " + string(LinkTarget.CameraCount)) }
+    if LinkTarget.object_index=oAlarm { scr_draw_text(x,bbox_top+35,"count " + string(LinkTarget.CameraCount)) }
 }
 
 */

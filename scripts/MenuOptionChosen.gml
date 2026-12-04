@@ -13,12 +13,12 @@ draw_rectangle(OptionLeft,OptionTop,OptionRight,OptionBottom,false)
 
 draw_set_color(c_white)
 draw_set_alpha(1)
-draw_set_halign(fa_center)
-draw_set_font(global.fTutorial)
+scr_set_halign(fa_center)
+scr_set_font(global.fTutorial)
 
-draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-10,argument0)
+scr_draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-10,argument0)
 
-draw_set_halign(fa_left)
+scr_set_halign(fa_left)
 
 OptionTop=OptionTop+OptionHeight+Margin
 

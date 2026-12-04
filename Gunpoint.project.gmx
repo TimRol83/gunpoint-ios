@@ -834,7 +834,21 @@
     <sound>sound\aHeavyLand</sound>
     <sound>sound\aHightowerCharge</sound>
     <sound>sound\mFiveFloorGoodbye</sound>
-</sounds><sprites name="sprites">
+    <sound>sound\snd_ColdHalls</sound>
+      <sound>sound\snd_ColdHallsCrosslink</sound>
+      <sound>sound\snd_FiveFloorGoodbye</sound>
+      <sound>sound\snd_FiveFloorGoodbyeCrosslink</sound>
+      <sound>sound\snd_Leviathan</sound>
+      <sound>sound\snd_LeviathanCrosslink</sound>
+      <sound>sound\snd_LeviathanLowKey</sound>
+      <sound>sound\snd_LeviathanLowKeyCrosslink</sound>
+      <sound>sound\snd_Security</sound>
+      <sound>sound\snd_SecurityCrosslink</sound>
+      <sound>sound\snd_Shop</sound>
+      <sound>sound\snd_SubterfugeShuffle</sound>
+      <sound>sound\snd_SubterfugeShuffleCrosslink</sound>
+      <sound>sound\snd_Theme</sound>
+  </sounds><sprites name="sprites">
     <sprite>sprites\sBlock</sprite>
     <sprite>sprites\sGunman</sprite>
     <sprite>sprites\sPlayerPounceGunman</sprite>
@@ -2259,6 +2273,19 @@
     <script>scripts\window_get_fullscreen.gml</script>
     <script>scripts\window_set_fullscreen.gml</script>
       <script>scripts\scr_init_sprite_fonts.gml</script>
+      <script>scripts\scr_set_font.gml</script>
+      <script>scripts\scr_set_halign.gml</script>
+      <script>scripts\scr_set_valign.gml</script>
+      <script>scripts\scr_char_w.gml</script>
+      <script>scripts\scr_string_width_ext.gml</script>
+      <script>scripts\scr_string_height_ext.gml</script>
+      <script>scripts\scr_string_width.gml</script>
+      <script>scripts\scr_string_height.gml</script>
+      <script>scripts\scr_draw_text_ext.gml</script>
+      <script>scripts\scr_draw_text.gml</script>
+      <script>scripts\scr_draw_text_color.gml</script>
+      <script>scripts\scr_draw_text_ext_color.gml</script>
+      <script>scripts\scr_draw_text_transformed.gml</script>
   </scripts><fonts name="fonts">
     <font>fonts\fArial8</font>
     <font>fonts\fTutorial</font>

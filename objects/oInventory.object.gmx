@@ -232,7 +232,7 @@ left click mid-air
 ;
 ;
 </string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>draw_set_font(global.fTutorial)
+    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>scr_set_font(global.fTutorial)
 
 EscapePressed=false
 if keyboard_check_released(vk_escape) {EscapePressed=true}
@@ -615,22 +615,22 @@ if BlackOut=true {
     if cursor_sprite=sNull { cursor_sprite=sCursorWhite }
 }
 
-draw_set_font(global.fMissionText)
-draw_set_halign(fa_center)
+scr_set_font(global.fMissionText)
+scr_set_halign(fa_center)
 draw_set_alpha(0.4)
 draw_set_color(c_white)
-if global.Press=false &amp;&amp; global.Demo=false { draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+5),"Beta version of Gunpoint: www.gunpointgame.com") }//Disabled for press
-draw_set_halign(fa_left)
+if global.Press=false &amp;&amp; global.Demo=false { scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+5),"Beta version of Gunpoint: www.gunpointgame.com") }//Disabled for press
+scr_set_halign(fa_left)
     /*
-draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+20),"global.WindowWidth: "+string(global.WindowWidth))
-draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+40),"global.WindowHeight: "+string(global.WindowHeight))
-draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+60),"global.screenWidth: "+string(global.screenWidth))
-draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+80),"global.screenHeight: "+string(global.screenHeight))
-draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+100),"global.NativeWidth: " +string(global.NativeWidth))
-draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+120),"global.NativeHeight: "+string(global.NativeHeight))
-draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+140),"view_xview[0]: " +string(view_xview[0]))
-draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+160),"view_yview[0]: "+string(view_yview[0]))
-draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+180),"room: "+string(room))
+scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+20),"global.WindowWidth: "+string(global.WindowWidth))
+scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+40),"global.WindowHeight: "+string(global.WindowHeight))
+scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+60),"global.screenWidth: "+string(global.screenWidth))
+scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+80),"global.screenHeight: "+string(global.screenHeight))
+scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+100),"global.NativeWidth: " +string(global.NativeWidth))
+scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+120),"global.NativeHeight: "+string(global.NativeHeight))
+scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+140),"view_xview[0]: " +string(view_xview[0]))
+scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+160),"view_yview[0]: "+string(view_yview[0]))
+scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+180),"room: "+string(room))
 
 */
 // Power readout
@@ -674,7 +674,7 @@ if Selection=2 {
 
     if global.Bullets&gt;0 {
         draw_set_color(c_white)
-        draw_text(view_xview+20, view_yview+20,"Bullets: ")
+        scr_draw_text(view_xview+20, view_yview+20,"Bullets: ")
     
         for (i=1; i&lt;=global.Bullets; i=i+1) {
             draw_sprite(sPipFilled,0,view_xview+93+(20*i),view_yview+27)

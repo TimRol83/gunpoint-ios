@@ -26,10 +26,10 @@ BubbleText="1. Hold right mouse to draw your gun, left click to fire.#
 3. If you shoot, a police sniper will guard the exit in 20 seconds."
 
 if string(BubbleText)!="" { 
-draw_set_font(global.fTutorial)
+scr_set_font(global.fTutorial)
 
-    Width=string_width_ext(BubbleText,global.LineGap,600)+global.TextMargin
-    Height=string_height_ext(BubbleText,global.LineGap,600)
+    Width=scr_string_width_ext(BubbleText,global.LineGap,600)+global.TextMargin
+    Height=scr_string_height_ext(BubbleText,global.LineGap,600)
     Left=floor(BubbleX-Width/2)
     Right=floor(BubbleX+Width/2)
     Bottom=floor(BubbleY+Height/2)
@@ -41,7 +41,7 @@ draw_set_font(global.fTutorial)
     draw_set_alpha(1)
    //draw_roundrect(Left,Top,Right,Bottom,true);//Border
     //Text
-   draw_text_ext(Left+10,Top,BubbleText,global.LineGap,global.MaxTextWidth);
+   scr_draw_text_ext(Left+10,Top,BubbleText,global.LineGap,global.MaxTextWidth);
    
 }
 

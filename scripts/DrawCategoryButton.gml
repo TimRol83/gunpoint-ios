@@ -1,12 +1,12 @@
 
-    if CategoriesXOffset+string_width(argument0)>view_xview[0]+view_wview[0] { //If this button is gonna clip off the edge
+    if CategoriesXOffset+scr_string_width(argument0)>view_xview[0]+view_wview[0] { //If this button is gonna clip off the edge
         CategoriesXOffset=TextX+TextWidth+Margin //Original value
-        CategoriesYOffset=CategoriesYOffset+string_height(argument0)+Margin
+        CategoriesYOffset=CategoriesYOffset+scr_string_height(argument0)+Margin
     }
     Left=CategoriesXOffset
-    Right=Left+string_width(argument0)+CategoryMargin*4
+    Right=Left+scr_string_width(argument0)+CategoryMargin*4
     Top=view_yview[0]+Border+CategoriesYOffset
-    Bottom=Top+string_height(argument0)+CategoryMargin*2
+    Bottom=Top+scr_string_height(argument0)+CategoryMargin*2
     BottommostCategory=Bottom
     
     CategoriesXOffset=Right+CategoryMargin*2
@@ -30,5 +30,5 @@
     draw_rectangle(Left,Top,Right,Bottom,false)
     draw_set_alpha(1)
     draw_set_color(c_white)
-    draw_text(Left+CategoryMargin*2,Top+CategoryMargin+1,argument0)
+    scr_draw_text(Left+CategoryMargin*2,Top+CategoryMargin+1,argument0)
     

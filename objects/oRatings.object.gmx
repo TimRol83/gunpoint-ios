@@ -149,22 +149,22 @@ draw_set_alpha(0.5)
 
 draw_rectangle(SideX-20,TopY-20,RightSide,TopY+430,false)
 
-draw_set_font(global.fRatings)
+scr_set_font(global.fRatings)
 draw_set_color(RatingsColour)
 draw_set_alpha(1)
 
-draw_text(MyCenter-106,TopY,"CONTRACT COMPLETE")
+scr_draw_text(MyCenter-106,TopY,"CONTRACT COMPLETE")
 
 //Violence
 if ClientPreference="Violence" { draw_set_color(ImportantColour) }
 LookForMouseBetween(ViolenceY,WitnessY,"Kills count for a lot. Gunshots, long falls, and 10+ punches kill. Knockouts and electric shocks don't.")
 
-draw_set_halign(fa_right)
-draw_set_font(global.fTutorial)
-draw_text(TextX,ViolenceY+3,"VIOLENCE")
-draw_set_halign(fa_left)
-//draw_text(SideX,ViolenceY+20,string(Violence))
-//draw_text(SideX,ViolenceY+40,string(ViolenceMax))
+scr_set_halign(fa_right)
+scr_set_font(global.fTutorial)
+scr_draw_text(TextX,ViolenceY+3,"VIOLENCE")
+scr_set_halign(fa_left)
+//scr_draw_text(SideX,ViolenceY+20,string(Violence))
+//scr_draw_text(SideX,ViolenceY+40,string(ViolenceMax))
 
 if Violence&gt;ViolenceMax { Violence=ViolenceMax }
 
@@ -197,11 +197,11 @@ LookForMouseBetween(WitnessY,NoiseY,"Anyone who might have seen you, including a
 
 
 
-draw_set_halign(fa_right)
-draw_text(TextX,WitnessY+3,"WITNESSES")
-draw_set_halign(fa_left)
-//draw_text(SideX,WitnessY+20,string(Witnesses))
-//draw_text(SideX,WitnessY+40,string(WitnessesMax))
+scr_set_halign(fa_right)
+scr_draw_text(TextX,WitnessY+3,"WITNESSES")
+scr_set_halign(fa_left)
+//scr_draw_text(SideX,WitnessY+20,string(Witnesses))
+//scr_draw_text(SideX,WitnessY+40,string(WitnessesMax))
 
 if WitnessesMax=0 { WitnessBar=0 } else { WitnessBar=Witnesses/WitnessesMax }
 
@@ -221,9 +221,9 @@ draw_set_color(RatingsColour)
 if ClientPreference="Noise" { draw_set_color(ImportantColour) }
 LookForMouseBetween(NoiseY,TimeY,"Noises neighbours could have heard: smashing glass and gunshots.")
 
-draw_set_halign(fa_right)
-draw_text(TextX,NoiseY+3,"NOISE")
-draw_set_halign(fa_left)
+scr_set_halign(fa_right)
+scr_draw_text(TextX,NoiseY+3,"NOISE")
+scr_set_halign(fa_left)
 
 if Noise&gt;NoiseMax {Noise=NoiseMax}
 
@@ -243,9 +243,9 @@ draw_set_color(RatingsColour)
 if ClientPreference="Time" { draw_set_color(ImportantColour) }
 LookForMouseBetween(TimeY,LaptopY,"An empty bar is the fastest time thought possible. A full bar is double that.")
 
-draw_set_halign(fa_right)
-draw_text(TextX,TimeY+3,"TIME")
-draw_set_halign(fa_left)
+scr_set_halign(fa_right)
+scr_draw_text(TextX,TimeY+3,"TIME")
+scr_set_halign(fa_left)
 
 Overtime=Time-TimeBest
 
@@ -278,10 +278,10 @@ LookForMouseBetween(LaptopY,ClientY,"There's no reward for hacking laptops, exce
 
 if Laptops&gt;0 {
     LaptopBar=LaptopsFound/Laptops
-    draw_set_halign(fa_right)
-    draw_text(TextX,LaptopY+3,"LAPTOPS")
-    draw_set_halign(fa_left)
-    draw_text(BarX+10,LaptopY+3,string(LaptopsFound)+" / "+string(Laptops))
+    scr_set_halign(fa_right)
+    scr_draw_text(TextX,LaptopY+3,"LAPTOPS")
+    scr_set_halign(fa_left)
+    scr_draw_text(BarX+10,LaptopY+3,string(LaptopsFound)+" / "+string(Laptops))
 }
 
 //Client
@@ -299,9 +299,9 @@ if ClientPreference="Time" { ClientBar=0.25+(1-TimeBar)*0.75 }
 if ClientPreference="Laptops" { ClientBar=0.25+LaptopBar*0.75 }
 if ClientRuleObeyed=false { ClientBar=0.25 }
 
-draw_set_halign(fa_right)
-draw_text(TextX,ClientY+3,"CLIENT RATING")
-draw_set_halign(fa_left)
+scr_set_halign(fa_right)
+scr_draw_text(TextX,ClientY+3,"CLIENT RATING")
+scr_set_halign(fa_left)
 
 draw_rectangle(BarX-2,ClientY-2,BarX+BarWidth+2,ClientY+BarHeight+2,true) //Outline
 draw_rectangle(BarX,ClientY,BarX+BarWidth*ClientBar,ClientY+BarHeight,false) //Fill bar
@@ -330,9 +330,9 @@ if oInventory.NewMission=true {
 
     LookForMouseBetween(MoneyY-27,MoneyY+BarDifference,"Your pay isn't affected by your ratings.")
 
-    draw_set_font(global.fRatings)
+    scr_set_font(global.fRatings)
 
-    draw_text(MyCenter-45,MoneyY-27,"PAY: $" + string(global.Pay))
+    scr_draw_text(MyCenter-45,MoneyY-27,"PAY: $" + string(global.Pay))
 
     MoneyBar=(BarGrowTime-alarm[2])/BarGrowTime    
 
@@ -353,14 +353,14 @@ if oInventory.NewMission=true {
     draw_set_alpha(1)
     draw_rectangle(OldMoneyExtent,MoneyY,OldMoneyExtent+NewMoneyExtent,MoneyY+BarHeight,false) //New money
 
-    draw_text(OldMoneyExtent+NewMoneyExtent-10,MoneyY+30,"$"+string(floor(global.Money-(global.Pay*(1-MoneyBar)))))
+    scr_draw_text(OldMoneyExtent+NewMoneyExtent-10,MoneyY+30,"$"+string(floor(global.Money-(global.Pay*(1-MoneyBar)))))
     
     draw_set_color(RatingsColour)
 
     LookForMouseBetween(UpgradeY,UpgradeY+BarDifference,"The agency gives you one equipment upgrade for each mission you complete.")
 
 
-    draw_text(MyCenter-90,UpgradeY,"+1 UPGRADE POINT")
+    scr_draw_text(MyCenter-90,UpgradeY,"+1 UPGRADE POINT")
 
     DebugX=SideX-150
     

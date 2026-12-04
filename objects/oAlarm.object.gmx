@@ -69,27 +69,27 @@ if DrawCountdown=true {
     draw_set_color(c_red)
     draw_set_alpha(1)
     draw_rectangle(bbox_left-20,bbox_bottom+20,bbox_left-20 + Width*(alarm[1]/TamperTimer),bbox_bottom+15,false)
-    draw_set_halign(fa_center)
-    if CameraCount&lt;1 { draw_text(x,bbox_bottom+35,"Camera feed lost!") }
-    draw_set_halign(fa_left)
+    scr_set_halign(fa_center)
+    if CameraCount&lt;1 { scr_draw_text(x,bbox_bottom+35,"Camera feed lost!") }
+    scr_set_halign(fa_left)
 }
 
 
 
 
-draw_text(x,bbox_bottom+35,"reset " + string(Reset))
-draw_text(x,bbox_bottom+25,"Problem " + Problem)
+scr_draw_text(x,bbox_bottom+35,"reset " + string(Reset))
+scr_draw_text(x,bbox_bottom+25,"Problem " + Problem)
 
 
 
 
-//    draw_text(x,bbox_bottom+10,string(floor(alarm[1]*room_speed)/100))
-    draw_text(x,bbox_bottom+20,string(CameraCount))
+//    scr_draw_text(x,bbox_bottom+10,string(floor(alarm[1]*room_speed)/100))
+    scr_draw_text(x,bbox_bottom+20,string(CameraCount))
     if instance_exists(global.CurrentSource) {
         if instance_exists(global.CurrentSource.LinkTarget) {
-            draw_text(x,bbox_bottom+30,string(global.CurrentSource.LinkTarget.object_index))
-            draw_text(x,bbox_bottom+40,string(object_index))
-            draw_text(x,bbox_bottom+50,string(global.CurrentSource.object_index))
+            scr_draw_text(x,bbox_bottom+30,string(global.CurrentSource.LinkTarget.object_index))
+            scr_draw_text(x,bbox_bottom+40,string(object_index))
+            scr_draw_text(x,bbox_bottom+50,string(global.CurrentSource.object_index))
         }
     }*/
 </string></argument></arguments></action></event>

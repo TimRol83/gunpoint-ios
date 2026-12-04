@@ -133,7 +133,7 @@ QuitTop=Top
 
 if global.SavesDisabled&gt;0 {
     draw_set_color(c_red)
-    draw_text(round(view_xview+view_wview/2),view_yview+100,"Auto-loading saves is disabled.")
+    scr_draw_text(round(view_xview+view_wview/2),view_yview+100,"Auto-loading saves is disabled.")
     global.SavesDisabled=global.SavesDisabled-1
 }
 

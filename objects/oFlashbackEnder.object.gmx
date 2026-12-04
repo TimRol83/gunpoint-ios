@@ -30,10 +30,10 @@ transition_kind = 0;
     draw_set_alpha(1)
     draw_set_color(c_white)
     draw_sprite_ext(sBlackBig,0,view_xview[0],view_yview[0],1,1,0,c_white,1)
-    draw_set_halign(fa_center) 
-    draw_set_font(global.fGeorgia)
-    draw_text(view_xview+view_wview/2,view_yview-100+view_hview/2,string(global.FirstMissionTime)+" SECONDS EARLIER") 
-    draw_set_halign(fa_left) 
+    scr_set_halign(fa_center) 
+    scr_set_font(global.fGeorgia)
+    scr_draw_text(view_xview+view_wview/2,view_yview-100+view_hview/2,string(global.FirstMissionTime)+" SECONDS EARLIER") 
+    scr_set_halign(fa_left) 
 }
 if alarm[1]&gt;-1 {draw_sprite_ext(sBlackBig,0,view_xview[0],view_yview[0],1,1,0,c_white,alarm[1]/FadeTime) }
 if alarm[3]&gt;-1 {draw_sprite_ext(sBlackBig,0,view_xview[0],view_yview[0],1,1,0,c_white,1-(alarm[3]/FadeTime)) }

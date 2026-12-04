@@ -258,10 +258,10 @@ if LevelName=UnnamedLevelText or LevelName="" or LevelName="Blanjipan" {
 
 if LevelNameValid=false { draw_set_color(c_red) }
 
-draw_text(TextX+10,TextY+8,NameToShow)
+scr_draw_text(TextX+10,TextY+8,NameToShow)
 
 
-//draw_text(TextX+10,TextY+38,string(global.LevelAutosaves)) 
+//scr_draw_text(TextX+10,TextY+38,string(global.LevelAutosaves)) 
 
 DrawSaveButton("Save (F5)")
 DrawPlayButton("Play (Enter)")

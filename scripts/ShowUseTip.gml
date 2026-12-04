@@ -9,9 +9,9 @@ if instance_exists(argument0) && oPlayer.visible=true && global.Dead=false && gl
 
     if string(BubbleText)!="" { 
     
-    draw_set_font(global.fTutorialBold)    
-    Width=string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
-    Height=string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)
+    scr_set_font(global.fTutorialBold)    
+    Width=scr_string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
+    Height=scr_string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)
     Left=floor(BubbleX-Width/2)
     Right=floor(BubbleX+Width/2)
     Top=floor(oPlayer.bbox_bottom+10)
@@ -24,7 +24,7 @@ if instance_exists(argument0) && oPlayer.visible=true && global.Dead=false && gl
     draw_set_color(oPlayer.UseTipColour)
     //draw_rectangle(Left,Top-4,Right-10,Bottom,true)
     draw_set_alpha(oTutorial.UseTipAlpha)
-    draw_text_ext(Left+5,Top,BubbleText,global.LineGap,global.MaxTextWidth)
+    scr_draw_text_ext(Left+5,Top,BubbleText,global.LineGap,global.MaxTextWidth)
     //draw_rectangle(argument0.bbox_left-Margin,argument0.bbox_top-Margin,argument0.bbox_right+Margin,argument0.bbox_bottom+Margin,true)        
 
     }

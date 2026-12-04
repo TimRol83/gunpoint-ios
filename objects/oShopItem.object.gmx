@@ -113,10 +113,10 @@ draw_rectangle(Left,Top,Right,Bottom,false)
 
 draw_set_alpha(1) //Text is never faint
 draw_set_color(c_white)
-draw_set_font(global.fRatings)
-draw_text(Left+Half+MyMargin,Top+MyMargin-3,Name) //Name
-draw_set_font(global.fArial10)
-draw_text(Left+Half+MyMargin,Top+MyMargin+20,Slug) //Slug
+scr_set_font(global.fRatings)
+scr_draw_text(Left+Half+MyMargin,Top+MyMargin-3,Name) //Name
+scr_set_font(global.fArial10)
+scr_draw_text(Left+Half+MyMargin,Top+MyMargin+20,Slug) //Slug
 
 //if ShopAlpha&lt;1 {SpriteAlpha=ShopAlpha/2 } else { SpriteAlpha=ShopAlpha } - Nah, sprite is never faint
 draw_sprite_ext(Pic,0,x,y,1,1,0,c_white,1) //Sprite
@@ -130,10 +130,10 @@ if TryRoom!=noone &amp;&amp; TryAlpha!=0 {
 
     draw_set_alpha(1)
     draw_set_color(c_white)
-    draw_set_font(global.fArial10)
-    draw_set_halign(fa_center)
-    draw_text(TryLeft+round(TryButtonWidth/2),Bottom-27,"Try it out") //Try text
-    draw_set_halign(fa_left)
+    scr_set_font(global.fArial10)
+    scr_set_halign(fa_center)
+    scr_draw_text(TryLeft+round(TryButtonWidth/2),Bottom-27,"Try it out") //Try text
+    scr_set_halign(fa_left)
     
 }
 
@@ -144,10 +144,10 @@ draw_rectangle(BuyLeft,Top+MyMargin+40,BuyLeft+BuyButtonWidth,Bottom-MyMargin,fa
 
 draw_set_alpha(1)
 draw_set_color(c_white)
-draw_set_font(global.fArial10)
-draw_set_halign(fa_center)
-draw_text(BuyLeft+round(BuyButtonWidth/2),Bottom-27,BuyText) //Buy text
-draw_set_halign(fa_left)
+scr_set_font(global.fArial10)
+scr_set_halign(fa_center)
+scr_draw_text(BuyLeft+round(BuyButtonWidth/2),Bottom-27,BuyText) //Buy text
+scr_set_halign(fa_left)
 
 TryButtonHover=mouse_x&gt;TryLeft &amp;&amp; mouse_x&lt;(TryLeft+TryButtonWidth) &amp;&amp; mouse_y&gt;(Top+MyMargin+40) &amp;&amp; mouse_y&lt;(Bottom-MyMargin)
 

@@ -1,6 +1,6 @@
 
     Left=Right+Margin//Inherited from SAveButton
-    Right=Left+string_width(argument0)+Margin*2
+    Right=Left+scr_string_width(argument0)+Margin*2
     
     
     draw_set_color(c_black)
@@ -19,5 +19,5 @@
     draw_set_alpha(1)
     draw_rectangle(Left,Top,Right,Bottom,true)
     draw_set_color(c_white)
-    draw_text(Left+Margin,Top+round(Margin/2),argument0)
+    scr_draw_text(Left+Margin,Top+round(Margin/2),argument0)
     
