@@ -250,39 +250,6 @@ if Paused=true {
     DrawABigBlackBox()    
     draw_sprite(sPhone,0,PauseX,PauseY)
 
-if (instance_exists(oPlayer)) {
-    view_enabled = true; view_visible[0] = true; view_wview[0] = 960; view_hview[0] = 540; view_wport[0] = 960; view_hport[0] = 540;
-    var _vx = view_xview[0], _vy = view_yview[0];
-    var _oa = draw_get_alpha(), _oc = draw_get_color();
-    draw_set_alpha(0.38);
-    draw_set_color(c_black);
-    draw_rectangle(_vx+16, _vy+444, _vx+92, _vy+520, false);
-    draw_rectangle(_vx+104, _vy+444, _vx+180, _vy+520, false);
-    draw_rectangle(_vx+60, _vy+360, _vx+136, _vy+434, false);
-    draw_rectangle(_vx+192, _vy+444, _vx+268, _vy+520, false);
-    draw_rectangle(_vx+820, _vy+444, _vx+944, _vy+520, false);
-    draw_set_alpha(0.85);
-    draw_set_color(c_lime);
-    draw_rectangle(_vx+16, _vy+444, _vx+92, _vy+520, true);
-    draw_rectangle(_vx+104, _vy+444, _vx+180, _vy+520, true);
-    draw_rectangle(_vx+60, _vy+360, _vx+136, _vy+434, true);
-    draw_rectangle(_vx+192, _vy+444, _vx+268, _vy+520, true);
-    draw_rectangle(_vx+820, _vy+444, _vx+944, _vy+520, true);
-    scr_set_font(global.fChoiceText);
-    scr_set_halign(fa_center);
-    scr_set_valign(fa_middle);
-    scr_draw_text(_vx+54, _vy+482, "&lt;");
-    scr_draw_text(_vx+142, _vy+482, "&gt;");
-    scr_draw_text(_vx+98, _vy+397, "^");
-    scr_draw_text(_vx+230, _vy+482, "v");
-    scr_draw_text(_vx+882, _vy+482, "LINK");
-    scr_set_halign(fa_left);
-    scr_set_valign(fa_top);
-    draw_set_color(_oc);
-    draw_set_alpha(_oa);
-}
-
-
   if LaptopText!="" {
   
         ShowLaptopText()
@@ -716,30 +683,7 @@ if Selection=2 {
 
 }
 </string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>
-if (instance_exists(oPlayer)) {
-    var _vx = view_xview[0], _vy = view_yview[0];
-    var _l = false, _r = false, _u = false, _d = false, _lnk = false;
-    for (var _t = 0; _t &lt; 5; _t++) {
-        if (device_mouse_check_button(_t, mb_left)) {
-            var _tx = device_mouse_x(_t) - _vx;
-            var _ty = device_mouse_y(_t) - _vy;
-            if (_tx &gt;= 16 &amp;&amp; _tx &lt;= 92 &amp;&amp; _ty &gt;= 444 &amp;&amp; _ty &lt;= 520) _l = true;
-            if (_tx &gt;= 104 &amp;&amp; _tx &lt;= 180 &amp;&amp; _ty &gt;= 444 &amp;&amp; _ty &lt;= 520) _r = true;
-            if (_tx &gt;= 60 &amp;&amp; _tx &lt;= 136 &amp;&amp; _ty &gt;= 360 &amp;&amp; _ty &lt;= 434) _u = true;
-            if (_tx &gt;= 192 &amp;&amp; _tx &lt;= 268 &amp;&amp; _ty &gt;= 444 &amp;&amp; _ty &lt;= 520) _d = true;
-            if (_tx &gt;= 820 &amp;&amp; _tx &lt;= 944 &amp;&amp; _ty &gt;= 444 &amp;&amp; _ty &lt;= 520) _lnk = true;
-        }
-    }
-    if (_l) keyboard_key_press(ord("A")); else keyboard_key_release(ord("A"));
-    if (_r) keyboard_key_press(ord("D")); else keyboard_key_release(ord("D"));
-    if (_u) keyboard_key_press(ord("W")); else keyboard_key_release(ord("W"));
-    if (_d) keyboard_key_press(ord("S")); else keyboard_key_release(ord("S"));
-    if (_lnk &amp;&amp; !variable_instance_exists(id, "_lnk_held")) { _lnk_held = true; with (oPlayer) SwitchToGun(); }
-    if (!_lnk &amp;&amp; variable_instance_exists(id, "_lnk_held")) { if (_lnk_held) _lnk_held = false; }
-    if (_lnk &amp;&amp; !_lnk_held) { _lnk_held = true; with (oPlayer) SwitchToGun(); }
-}
-if keyboard_check(vk_alt) &amp;&amp; keyboard_check_pressed(vk_enter) {
+    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if keyboard_check(vk_alt) &amp;&amp; keyboard_check_pressed(vk_enter) {
     if window_get_fullscreen() { 
         global.Fullscreen=0
         window_set_fullscreen(0) 

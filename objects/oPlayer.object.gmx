@@ -2416,7 +2416,37 @@ if Contact="Tackled" {
     } 
 }
 </string></argument></arguments></action></event>
-    <event eventtype="3" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// FPS
+    <event eventtype="3" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>
+view_enabled = true;
+view_visible[0] = true;
+view_wview[0] = 960;
+view_hview[0] = 540;
+view_wport[0] = 960;
+view_hport[0] = 540;
+view_xview[0] = clamp(round(x - 480), 0, max(0, room_width - 960));
+view_yview[0] = clamp(round(y - 270), 0, max(0, room_height - 540));
+
+var _vx = view_xview[0], _vy = view_yview[0];
+var _l = false, _r = false, _u = false, _d = false, _lnk = false;
+for (var _t = 0; _t &lt; 5; _t++) {
+    if (device_mouse_check_button(_t, mb_left)) {
+        var _tx = device_mouse_x(_t) - _vx;
+        var _ty = device_mouse_y(_t) - _vy;
+        if (_tx &gt;= 16 &amp;&amp; _tx &lt;= 92 &amp;&amp; _ty &gt;= 444 &amp;&amp; _ty &lt;= 520) _l = true;
+        if (_tx &gt;= 104 &amp;&amp; _tx &lt;= 180 &amp;&amp; _ty &gt;= 444 &amp;&amp; _ty &lt;= 520) _r = true;
+        if (_tx &gt;= 60 &amp;&amp; _tx &lt;= 136 &amp;&amp; _ty &gt;= 360 &amp;&amp; _ty &lt;= 434) _u = true;
+        if (_tx &gt;= 192 &amp;&amp; _tx &lt;= 268 &amp;&amp; _ty &gt;= 444 &amp;&amp; _ty &lt;= 520) _d = true;
+        if (_tx &gt;= 820 &amp;&amp; _tx &lt;= 944 &amp;&amp; _ty &gt;= 444 &amp;&amp; _ty &lt;= 520) _lnk = true;
+    }
+}
+if (_l) keyboard_key_press(ord("A")); else keyboard_key_release(ord("A"));
+if (_r) keyboard_key_press(ord("D")); else keyboard_key_release(ord("D"));
+if (_u) keyboard_key_press(ord("W")); else keyboard_key_release(ord("W"));
+if (_d) keyboard_key_press(ord("S")); else keyboard_key_release(ord("S"));
+if (!variable_instance_exists(id, "_lnk_held")) _lnk_held = false;
+if (_lnk &amp;&amp; !_lnk_held) { _lnk_held = true; SwitchToGun(); }
+if (!_lnk) _lnk_held = false;
+// FPS
 /*
 if FPSCheck&lt;10 { 
     
