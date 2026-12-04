@@ -1467,14 +1467,10 @@
     <script>scripts\Steam_UserStats_SetStatInt.gml</script>
     <script>scripts\screen_refresh.gml</script>
       <script>scripts\Cancel.gml</script>
-    <script>scripts\Crosslink.gml</script>
     <script>scripts\CustomDescription.gml</script>
     <script>scripts\Delgado.gml</script>
     <script>scripts\Department.gml</script>
     <script>scripts\FMODUpdate3dPositions.gml</script>
-    <script>scripts\Fullscreen.gml</script>
-    <script>scripts\Gunpoint.gml</script>
-    <script>scripts\Hushcracker.gml</script>
     <script>scripts\Jackson.gml</script>
     <script>scripts\List.gml</script>
     <script>scripts\Pack.gml</script>
