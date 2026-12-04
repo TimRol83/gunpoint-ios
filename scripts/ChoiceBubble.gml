@@ -17,7 +17,7 @@ if string(BubbleText)!="" {
     
     Hover=false
  
-    if mouse_x > Left && mouse_x < Right && mouse_y > Top && mouse_y < Bottom { Hover=true }//Cursor over option 
+    if mouse_x > Left && mouse_x < Right && mouse_y > (Top - 6) && mouse_y < (Bottom + 6) { Hover=true }//Cursor over option 
     
     if Hover=true {
         
@@ -28,7 +28,7 @@ if string(BubbleText)!="" {
         } else {
             OptionColour=make_color(100,100,100)
         }
-        if mouse_check_button_released(mb_left) { 
+        if (mouse_check_button_pressed(mb_left) && !variable_instance_exists(id, "_tap_cd")) { _tap_cd = 6; 
               if BubbleText=EndCallText {  
                 ReallyFadeAllLoops(1)       
                 if room=ActTwo1Brief && global.Demo=true {
