@@ -92,6 +92,8 @@ MouseControls=false
 oInventory.ViewFixed=true
 
 CenterOnScreen(self.id)
+view_enabled = true; view_visible[0] = true; view_wview[0] = 960; view_hview[0] = 540; view_wport[0] = 960; view_hport[0] = 540; view_xview[0] = x - 480; view_yview[0] = y - 270;
+
 
 if oInventory.NextMission=MissionInterface {//Opposite way around to what's intuitive, because this hasn't been changed at the time this gets created.
     EndCallText="End call"
@@ -187,6 +189,8 @@ if Line[1]="Them:" { //Start it off with what they say
 </string></argument></arguments></action></event>
     <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Phone background
 CenterOnScreen(self.id)
+view_enabled = true; view_visible[0] = true; view_wview[0] = 960; view_hview[0] = 540; view_wport[0] = 960; view_hport[0] = 540; view_xview[0] = x - 480; view_yview[0] = y - 270;
+
 
 if (_tap_cd > 0) _tap_cd -= 1;
 draw_sprite(sPhone,0,x,y)
@@ -289,6 +293,8 @@ if keyboard_check_released(ord('1')) &amp;&amp; Options&gt;0 { //Player picks op
 }
 
 CenterOnScreen(self.id)
+view_enabled = true; view_visible[0] = true; view_wview[0] = 960; view_hview[0] = 540; view_wport[0] = 960; view_hport[0] = 540; view_xview[0] = x - 480; view_yview[0] = y - 270;
+
 ;
 ;
 ;
