@@ -156,6 +156,7 @@ ChoiceY = y + 160;
 ChoiceGap = 36;
 EndCallText = "Continue";
 PlayerBubbleX = x - 195;
+ChoiceX = x - 195;
 OtherBubbleX = x - 225;
 BubbleWidth = 390;
 Bubblewidth = 390;
