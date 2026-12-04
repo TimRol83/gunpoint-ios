@@ -1,4 +1,5 @@
-<room><caption></caption><width>1024</width><height>600</height><vsnap>16</vsnap><hsnap>16</hsnap><isometric>0</isometric><speed>60</speed><persistent>0</persistent><colour>7296068</colour><showcolour>-1</showcolour><code>for (var tc=0; tc&lt;10; tc+=1) { global.TheCircuits[tc] = noone; }
+<room><caption></caption><width>1024</width><height>600</height><vsnap>16</vsnap><hsnap>16</hsnap><isometric>0</isometric><speed>60</speed><persistent>0</persistent><colour>7296068</colour><showcolour>-1</showcolour><code>NullTarget = noone;
+for (var tc=0; tc&lt;10; tc+=1) { global.TheCircuits[tc] = noone; }
 global.Tile=bOfficeTile;
 global.CrosslinkTile=bOfficeTileCrosslink;
 Contact = 0;

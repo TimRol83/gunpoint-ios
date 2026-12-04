@@ -1,3 +1,4 @@
+NullTarget = noone;
 OldDepth=depth
 LinkTarget=noone
 LinkSource=noone
