@@ -19,7 +19,7 @@ if x-oPlayer.x&lt;200 {
 
     global.LevelComplete=true
 
-    for (i=0; i&lt;instance_number(oBossDesk) i=i+1) {
+    for (i=0; i&lt;instance_number(oBossDesk); i=i+1) {
         BossDesk=instance_find(oBossDesk,i)
         if BossDesk.sprite_index=BossDesk.OnSprite { global.LevelComplete=false } //If any boss desks remain unused, level is not complete
     }
