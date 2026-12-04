@@ -16,6 +16,7 @@ MouseOver = false;
 FadeOut = 0;
 FadeIn = 0;
 ChangeTime = 15;
+DisplayTime = 15;
 ImageIndex = 0;
 Colour = c_white;
 ColourCode = 0;
