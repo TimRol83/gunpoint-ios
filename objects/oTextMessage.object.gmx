@@ -155,6 +155,13 @@ AreaWidth = 600;
 ChoiceY = y + 160;
 ChoiceGap = 36;
 EndCallText = "Continue";
+PlayerBubbleX = x - 195;
+OtherBubbleX = x - 225;
+BubbleWidth = 390;
+Bubblewidth = 390;
+LineYMax = y + 150;
+BackgroundAlpha = 0.85;
+ClientColour = c_white;
 ReadInScriptFile()
 
 if room=Epilogue { 
