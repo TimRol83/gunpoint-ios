@@ -11,6 +11,7 @@ position_meetin = 0;
 sound_pla = 0;
 ;
 image_speed=0;
+OldDepth = depth;
 Scanned = false;
 MouseOver = false;
 FadeOut = 0;
