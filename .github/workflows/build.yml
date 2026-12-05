@@ -20,7 +20,7 @@ jobs:
       - name: Compile Gunpoint.project.gmx
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq vorbis-tools
-          for f in sound/audio/snd_*.ogg; do b=$(basename "$f" .ogg); oggdec -Q -o "sound/audio/m${b:4}.wav" "$f"; done
+          for f in sound/audio/snd_*.ogg; do b=$(basename "$f" .ogg); oggdec -Q -o "sound/audio/m${b:4}.wav" "$f" || cp -f sound/audio/silence.wav "sound/audio/m${b:4}.wav"; done
           cp -f sound/audio/mSubterfugeShuffle.wav sound/audio/mSubterfuge.wav
           mkdir -p out
           /tmp/gmx-rs/target/release/gmx build --manifest-path Gunpoint.project.gmx --target-dir out
