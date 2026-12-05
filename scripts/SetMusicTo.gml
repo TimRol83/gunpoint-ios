@@ -5,10 +5,10 @@ if (instance_exists(oLoops)) {
         if (oLoops.Music != noone) sound_stop(oLoops.Music);
         oLoops.Music1 = _trk;
         oLoops.Music = _trk;
-        if (_trk != noone) sound_loop(_trk);
+        if (_trk != noone) sound_volume(_trk, 1); sound_loop(_trk);
     }
     oLoops.Reset = true;
     oInventory.BlackOut = true;
 } else if (_trk != noone) {
-    sound_loop(_trk);
+    sound_volume(_trk, 1); sound_loop(_trk);
 }
