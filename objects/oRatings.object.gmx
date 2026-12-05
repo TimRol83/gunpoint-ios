@@ -347,7 +347,7 @@ if oInventory.NewMission=true {
     NewMoneyExtent=round(MoneyBar*((BarX+BarWidth)-OldMoneyExtent))
 
 
-    draw_rectangle(SideX-2,MoneyY-2,SideX+600+2,MoneyY+BarHeight+2,true) //Outline
+    draw_rectangle(SideX-2,MoneyY-2,SideX+330+2,MoneyY+BarHeight+2,true) //Outline
     draw_set_alpha(0.7)
     draw_rectangle(SideX,MoneyY,OldMoneyExtent,MoneyY+BarHeight,false) //Previous money
     draw_set_alpha(1)
