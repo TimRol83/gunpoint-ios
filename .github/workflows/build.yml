@@ -20,8 +20,8 @@ jobs:
       - name: Compile Gunpoint.project.gmx
         run: |
         for f in sound/audio/snd_*.ogg; do b=$(basename "$f" .ogg); ffmpeg -y -i "$f" -ar 22050 -ac 1 "sound/audio/m${b:4}.wav" -v 0; done
-      cp -f sound/audio/mSubterfugeShuffle.wav sound/audio/mSubterfuge.wav
-      mkdir -p out
+        cp -f sound/audio/mSubterfugeShuffle.wav sound/audio/mSubterfuge.wav
+        mkdir -p out
           /tmp/gmx-rs/target/release/gmx build --manifest-path Gunpoint.project.gmx --target-dir out
           cp out/data.win ./game.ios
           ls -lh game.ios
