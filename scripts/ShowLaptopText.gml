@@ -1,3 +1,4 @@
+scr_set_font(global.fChoiceText);
 
     Top=PauseY-240
     Bottom=Top+490

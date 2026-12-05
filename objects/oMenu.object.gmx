@@ -2,7 +2,6 @@
     <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>MissionsShown=0
 FirstMission=noone
 LastMission=noone
-if (global.OneCompleted == 0) { room_goto(ActOne1Brief); exit; }
 CenterOnScreen(self.id)
 
 with(oMission) {
@@ -80,4 +79,72 @@ draw_sprite(sPhone,0,x+420,y-270)
 ;
 ;
 </string></argument></arguments></action></event>
-</events></object>
+    <event eventtype="8" enumb="64">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>var _oa = draw_get_alpha(), _oc = draw_get_color();
+scr_set_font(global.fChoiceText);
+var _slot = 0;
+var _tap = false, _tx = -1, _ty = -1;
+for (var _t = 0; _t &lt; 5; _t++) {
+    if (device_mouse_check_button_pressed(_t, mb_left)) {
+        _tap = true;
+        _tx = device_mouse_x_to_gui(_t);
+        _ty = device_mouse_y_to_gui(_t);
+    }
+}
+with (oMission) {
+    if (visible &amp;&amp; Completed == 0 &amp;&amp; _slot &lt; 3) {
+        var _y1 = 155 + _slot * 118;
+        var _y2 = _y1 + 106;
+        draw_set_alpha(0.85);
+        draw_set_color(c_black);
+        draw_rectangle(235, _y1, 710, _y2, false);
+        draw_set_alpha(1.0);
+        draw_set_color(c_lime);
+        draw_rectangle(235, _y1, 710, _y2, true);
+        scr_set_halign(fa_left);
+        scr_set_valign(fa_top);
+        var _ttl = string(MissionTitle);
+        if (_ttl == "" || _ttl == "0") _ttl = "Mission " + string(_slot + 1);
+        scr_draw_text(248, _y1 + 10, _ttl + "  ($" + string(Pay) + ")");
+        draw_set_color(c_white);
+        var _dsc = string(MissionText);
+        if (_dsc == "" || _dsc == "0") _dsc = "Tap ACCEPT to begin briefing and infiltrate the target.";
+        scr_draw_text_ext(248, _y1 + 36, _dsc, 18, 345);
+        draw_set_color(c_lime);
+        draw_rectangle(605, _y1 + 24, 698, _y2 - 24, false);
+        draw_set_color(c_black);
+        scr_set_halign(fa_center);
+        scr_set_valign(fa_middle);
+        scr_draw_text(651, (_y1 + _y2) / 2, "ACCEPT");
+        if (_tap &amp;&amp; _tx &gt;= 605 &amp;&amp; _tx &lt;= 698 &amp;&amp; _ty &gt;= _y1 + 24 &amp;&amp; _ty &lt;= _y2 - 24) {
+            StartMission(MissionRoom, MissionTitle, MissionText);
+        }
+        _slot += 1;
+    }
+}
+scr_set_halign(fa_left);
+scr_set_valign(fa_top);
+draw_set_color(_oc);
+draw_set_alpha(_oa);
+</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+  </events></object>
