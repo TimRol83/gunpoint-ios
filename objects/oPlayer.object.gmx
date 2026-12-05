@@ -2557,7 +2557,7 @@ if (_zoomed) {
     var _cy = max(_vh * 0.5, room_height - _vh * 0.5);
     view_enabled = true; view_visible[0] = true; view_object[0] = noone;
     view_wview[0] = _vw; view_hview[0] = _vh;
-    view_wport[0] = 2700; view_hport[0] = 1200;
+    view_wport[0] = 1334; view_hport[0] = 750;
     view_xview[0] = round(_cx - _vw * 0.5); view_yview[0] = round(_cy - _vh * 0.5);
 } else { view_enabled = false; }
 
