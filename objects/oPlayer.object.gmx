@@ -2551,7 +2551,7 @@ global._btn_dn_p = (_d &amp;&amp; !_pd);
 
 if (_use) keyboard_key_press(ord("E")); else keyboard_key_release(ord("E"));
 
-view_enabled = false;
+view_enabled = false; view_visible[0] = false;
 
 var _oa = draw_get_alpha(), _oc = draw_get_color();
 draw_set_color(c_black);
