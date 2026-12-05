@@ -1,7 +1,7 @@
 <Config>
   <Options>
     <option_fullscreen>0</option_fullscreen>
-    <option_interpolate>0</option_interpolate>
+    <option_interpolate>-1</option_interpolate>
     <option_noborder>0</option_noborder>
     <option_showcursor>-1</option_showcursor>
     <option_scale>-1</option_scale>
