@@ -4,7 +4,6 @@ if (!variable_instance_exists(id, "Row")) { Row = 0; }
 if (!variable_instance_exists(id, "Column")) { Column = 0; }
 if (!variable_instance_exists(id, "UpgradeMax")) { UpgradeMax = 0; }
 if (!variable_instance_exists(id, "UpgradePoints")) { UpgradePoints = 0; }
-if (!variable_instance_exists(id, "Description")) { Description = 0; }
 if (!variable_instance_exists(id, "Pic")) { Pic = 0; }
 if (!variable_instance_exists(id, "Owned")) { Owned = 0; }
 if (!variable_instance_exists(id, "MinusX")) { MinusX = 0; }
