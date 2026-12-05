@@ -19,7 +19,8 @@ jobs:
           python3 -c "open('/tmp/gmx-rs/target/release/Runner.exe','wb').write(b'MZ'+b'\x00'*58+b'\x40\x00\x00\x00PE\x00\x00'+b'\x00'*24)"
       - name: Compile Gunpoint.project.gmx
         run: |
-          for f in sound/audio/snd_*.ogg; do b=$(basename "$f" .ogg); ffmpeg -y -i "$f" -ar 22050 -ac 1 "sound/audio/m${b:4}.wav" -v 0; done
+          sudo apt-get update -qq && sudo apt-get install -y -qq vorbis-tools
+          for f in sound/audio/snd_*.ogg; do b=$(basename "$f" .ogg); oggdec -Q -o "sound/audio/m${b:4}.wav" "$f"; done
           cp -f sound/audio/mSubterfugeShuffle.wav sound/audio/mSubterfuge.wav
           mkdir -p out
           /tmp/gmx-rs/target/release/gmx build --manifest-path Gunpoint.project.gmx --target-dir out
