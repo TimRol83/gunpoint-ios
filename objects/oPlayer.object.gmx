@@ -25,7 +25,7 @@ Attackable=true
 </string></argument></arguments></action></event>
     <event eventtype="2" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Just clicked?
 JustClicked=false
-if mouse_check_button(mb_left) {
+if (mouse_check_button(mb_left) &amp;&amp; !global._hud_touch) {
     StartChargingJump()
 }
 </string></argument></arguments></action></event>
@@ -52,7 +52,7 @@ if Contact="Down" &amp;&amp; !place_meeting(x,y+1,oSolid)  { //No ground beneath
       exit
 }
 
-if !mouse_check_button(mb_left) or MouseControls=false {exit}
+if !(mouse_check_button(mb_left) &amp;&amp; !global._hud_touch) or MouseControls=false {exit}
 
 if JumpCancel=true {
     exit
@@ -279,6 +279,7 @@ if Contact!="Pinned" {
     <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>global._btn_l = false; global._btn_r = false; global._btn_u = false; global._btn_d = false; global._btn_use = false;
 global._btn_up_p = false; global._btn_dn_p = false; global._btn_lt_p = false; global._btn_rt_p = false;
 TimeFactor = 1;
+global._hud_touch = false;
 FallFactor = 0.5;
 LeapFactor = 1.5;
 LeapLimit = 12;
@@ -1242,7 +1243,7 @@ if Contact="Pinned" { //If we're pinning an opponent, let us get off him
 //Camera Panning
 PanSpeed=15
 //if oInventory.Selection=1 {
-    if ((keyboard_check(key_left) || global._btn_l) or (keyboard_check(key_up) || global._btn_u) or (keyboard_check(key_down) || global._btn_d) or (keyboard_check(key_right) || global._btn_r))or speed&gt;0 or mouse_check_button(mb_right) {//or mouse_check_button(mb_left)   { //
+    if ((keyboard_check(key_left) || global._btn_l) or (keyboard_check(key_up) || global._btn_u) or (keyboard_check(key_down) || global._btn_d) or (keyboard_check(key_right) || global._btn_r))or speed&gt;0 or mouse_check_button(mb_right) {//or (mouse_check_button(mb_left) &amp;&amp; !global._hud_touch)   { //
         if oInventory.x=oPlayer.x and oInventory.y=oPlayer.y {
              CameraFollow(oPlayer)
         }
@@ -1704,7 +1705,7 @@ if global.Dead=true {
 
 if mouse_check_button(mb_right) or keyboard_check(global.GunKey) { SwitchToGun() } else //This function checks we're in a position to do so
 if mouse_check_button_released(mb_right) or keyboard_check_released(global.GunKey) { HolsterGunOrCancelJump() }
-if !mouse_check_button_released(mb_left) &amp;&amp; !mouse_check_button(mb_left) &amp;&amp; sprite_index=sPlayerCrouch { //Charging, but not pressing anything
+if !(mouse_check_button_released(mb_left) &amp;&amp; !global._hud_touch) &amp;&amp; !(mouse_check_button(mb_left) &amp;&amp; !global._hud_touch) &amp;&amp; sprite_index=sPlayerCrouch { //Charging, but not pressing anything
     CancelThisJump()
 }
 
@@ -1712,7 +1713,7 @@ if Contact="Tackled" or PlayerCollision=false { exit }
 
 if Contact="Struggling" {
 
-    if mouse_check_button_released(mb_left) {
+    if (mouse_check_button_released(mb_left) &amp;&amp; !global._hud_touch) {
         image_index=1
         image_speed=0.3
         if oHightowerFinale.Punches&gt;oHightowerFinale.PunchLimit-4 &amp;&amp; oHightowerFinale.sprite_index!=sNull { //Knock that mother out
@@ -1745,7 +1746,7 @@ if Contact="Struggling" {
     
 }
 
-if mouse_check_button(mb_left) &amp;&amp; MouseControls=true {
+if (mouse_check_button(mb_left) &amp;&amp; !global._hud_touch) &amp;&amp; MouseControls=true {
 
         if WaitingToCharge=true {
             StartChargingJump()
@@ -1960,7 +1961,7 @@ if sprite_index=sPlayerGatecrash {
 }  
 
 if Contact="None" &amp;&amp; global.Hushcracker=true { //Check we're not totally vertical, or this'll look silly &amp;&amp; sprite_index!=sPlayerFall &amp;&amp; sprite_index!=sPlayerJumpUp 
-    if mouse_check_button(mb_left) { sprite_index=sPlayerHushcracker }
+    if (mouse_check_button(mb_left) &amp;&amp; !global._hud_touch) { sprite_index=sPlayerHushcracker }
 }
 // Stuck
 //Help help I jumped too hard and now I'm stuck in the scenery!
@@ -2507,36 +2508,37 @@ if RemainderY&gt;=1 {
           <argument>
             <kind>1</kind>
             <string>if (!variable_instance_exists(id, "_zoomed")) _zoomed = false;
-if (!variable_instance_exists(id, "_zoom_held")) _zoom_held = false;
-if (!variable_instance_exists(id, "_lnk_held")) _lnk_held = false;
+if (!variable_instance_exists(id, "_zoom_t")) _zoom_t = 0.0;
 
 var _pl = global._btn_l, _pr = global._btn_r, _pu = global._btn_u, _pd = global._btn_d;
-var _l = false, _r = false, _u = false, _d = false, _lnk = false, _use = false, _zm = false;
+var _l = false, _r = false, _u = false, _d = false, _use = false;
 
 for (var _t = 0; _t &lt; 5; _t++) {
+    var _tx = device_mouse_x_to_gui(_t);
+    var _ty = device_mouse_y_to_gui(_t);
     if (device_mouse_check_button(_t, mb_left)) {
-        var _tx = device_mouse_x_to_gui(_t);
-        var _ty = device_mouse_y_to_gui(_t);
         if (_tx &gt;= 20) if (_tx &lt;= 95) if (_ty &gt;= 505) if (_ty &lt;= 580) _l = true;
         if (_tx &gt;= 105) if (_tx &lt;= 180) if (_ty &gt;= 505) if (_ty &lt;= 580) _r = true;
         if (_tx &gt;= 62) if (_tx &lt;= 138) if (_ty &gt;= 420) if (_ty &lt;= 495) _u = true;
         if (_tx &gt;= 190) if (_tx &lt;= 265) if (_ty &gt;= 505) if (_ty &lt;= 580) _d = true;
-        if (_tx &gt;= 815) if (_tx &lt;= 940) if (_ty &gt;= 505) if (_ty &lt;= 580) _lnk = true;
         if (_tx &gt;= 815) if (_tx &lt;= 940) if (_ty &gt;= 420) if (_ty &lt;= 495) _use = true;
-        if (_tx &gt;= 675) if (_tx &lt;= 800) if (_ty &gt;= 505) if (_ty &lt;= 580) _zm = true;
+    }
+    if (device_mouse_check_button_pressed(_t, mb_left)) {
+        if (_tx &gt;= 815) if (_tx &lt;= 940) if (_ty &gt;= 505) if (_ty &lt;= 580) { SwitchToGun(); }
+        if (_tx &gt;= 675) if (_tx &lt;= 800) if (_ty &gt;= 505) if (_ty &lt;= 580) { _zoomed = !_zoomed; }
     }
 }
-if (mouse_check_button(mb_left)) {
-    var _mx = mouse_x;
-    var _my = mouse_y;
-    if (_mx &gt;= 20) if (_mx &lt;= 95) if (_my &gt;= 505) if (_my &lt;= 580) _l = true;
-    if (_mx &gt;= 105) if (_mx &lt;= 180) if (_my &gt;= 505) if (_my &lt;= 580) _r = true;
-    if (_mx &gt;= 62) if (_mx &lt;= 138) if (_my &gt;= 420) if (_my &lt;= 495) _u = true;
-    if (_mx &gt;= 190) if (_mx &lt;= 265) if (_my &gt;= 505) if (_my &lt;= 580) _d = true;
-    if (_mx &gt;= 815) if (_mx &lt;= 940) if (_my &gt;= 505) if (_my &lt;= 580) _lnk = true;
-    if (_mx &gt;= 815) if (_mx &lt;= 940) if (_my &gt;= 420) if (_my &lt;= 495) _use = true;
-    if (_mx &gt;= 675) if (_mx &lt;= 800) if (_my &gt;= 505) if (_my &lt;= 580) _zm = true;
+
+var _any_hud = (_l || _r || _u || _d || _use);
+for (var _t = 0; _t &lt; 5; _t++) {
+    if (device_mouse_check_button(_t, mb_left)) {
+        var _hx = device_mouse_x_to_gui(_t);
+        var _hy = device_mouse_y_to_gui(_t);
+        if (_hx &gt;= 675) if (_hx &lt;= 940) if (_hy &gt;= 420) if (_hy &lt;= 580) _any_hud = true;
+    }
 }
+global._hud_touch = _any_hud;
+
 global._btn_l = _l;
 global._btn_r = _r;
 global._btn_u = _u;
@@ -2548,18 +2550,26 @@ global._btn_up_p = (_u &amp;&amp; !_pu);
 global._btn_dn_p = (_d &amp;&amp; !_pd);
 
 if (_use) keyboard_key_press(ord("E")); else keyboard_key_release(ord("E"));
-if (_lnk) { if (!_lnk_held) { _lnk_held = true; SwitchToGun(); } } else { _lnk_held = false; }
-if (_zm) { if (!_zoom_held) { _zoom_held = true; _zoomed = !_zoomed; } } else { _zoom_held = false; }
 
-if (_zoomed) {
+var _target_z = 0.0;
+if (_zoomed) _target_z = 1.0;
+_zoom_t = lerp(_zoom_t, _target_z, 0.14);
+
+if (_zoom_t &gt; 0.005) {
+    var _vw = round(lerp(room_width, 1350, _zoom_t));
+    var _vh = round(lerp(room_height, 600, _zoom_t));
     view_enabled = true;
     view_visible[0] = true;
-    view_wview[0] = 1350;
-    view_hview[0] = 600;
+    view_wview[0] = _vw;
+    view_hview[0] = _vh;
     view_wport[0] = 2700;
     view_hport[0] = 1200;
-    var _zx = round(x - 675); if (_zx &lt; 0) _zx = 0; if (_zx &gt; room_width - 1350) _zx = max(0, room_width - 1350);
-    var _zy = round(y - 260); if (_zy &lt; 0) _zy = 0; if (_zy &gt; room_height - 600) _zy = max(0, room_height - 600);
+    var _zx = round(x - _vw * 0.5);
+    if (_zx &lt; 0) _zx = 0;
+    if (_zx &gt; room_width - _vw) _zx = max(0, room_width - _vw);
+    var _zy = round(y - _vh * 0.45);
+    if (_zy &lt; 0) _zy = 0;
+    if (_zy &gt; room_height - _vh) _zy = max(0, room_height - _vh);
     view_xview[0] = _zx;
     view_yview[0] = _zy;
 } else {
@@ -2572,7 +2582,7 @@ draw_set_alpha(_l ? 0.9 : 0.55); draw_rectangle(20, 505, 95, 580, false);
 draw_set_alpha(_r ? 0.9 : 0.55); draw_rectangle(105, 505, 180, 580, false);
 draw_set_alpha(_u ? 0.9 : 0.55); draw_rectangle(62, 420, 138, 495, false);
 draw_set_alpha(_d ? 0.9 : 0.55); draw_rectangle(190, 505, 265, 580, false);
-draw_set_alpha(_lnk ? 0.9 : 0.55); draw_rectangle(815, 505, 940, 580, false);
+draw_set_alpha(0.55); draw_rectangle(815, 505, 940, 580, false);
 draw_set_alpha(_use ? 0.9 : 0.55); draw_rectangle(815, 420, 940, 495, false);
 draw_set_alpha(_zoomed ? 0.9 : 0.55); draw_rectangle(675, 505, 800, 580, false);
 
@@ -2596,7 +2606,6 @@ scr_draw_text(227, 542, "v");
 scr_draw_text(877, 542, "LINK");
 scr_draw_text(877, 457, "USE");
 scr_draw_text(737, 542, "ZOOM");
-scr_draw_text(480, 28, "MX=" + string(round(mouse_x)) + " MY=" + string(round(mouse_y)) + " GX=" + string(round(device_mouse_x_to_gui(0))) + " GY=" + string(round(device_mouse_y_to_gui(0))));
 scr_set_halign(fa_left);
 scr_set_valign(fa_top);
 draw_set_color(_oc);
