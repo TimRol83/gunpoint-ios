@@ -2551,30 +2551,43 @@ global._btn_dn_p = (_d &amp;&amp; !_pd);
 
 if (_use) keyboard_key_press(ord("E")); else keyboard_key_release(ord("E"));
 
-var _target_z = 0.0;
-if (_zoomed) _target_z = 1.0;
-_zoom_t = lerp(_zoom_t, _target_z, 0.14);
-
-if (_zoom_t &gt; 0.005) {
-    var _vw = round(lerp(room_width, 1350, _zoom_t));
-    var _vh = round(lerp(room_height, 600, _zoom_t));
-    view_enabled = true;
-    view_visible[0] = true;
-    view_wview[0] = _vw;
-    view_hview[0] = _vh;
-    view_wport[0] = 2700;
-    view_hport[0] = 1200;
-    var _zx = round(x - _vw * 0.25);
-    if (_zx &lt; 0) _zx = 0;
-    if (_zx &gt; room_width - _vw) _zx = max(0, room_width - _vw);
-    var _zy = round(y - 60 - _vh * 0.5);
-    if (_zy &lt; 0) _zy = 0;
-    if (_zy &gt; room_height - _vh) _zy = max(0, room_height - _vh);
-    view_xview[0] = _zx;
-    view_yview[0] = _zy;
-} else {
-    view_enabled = false;
+if (!variable_instance_exists(id, "_cam_w")) {
+    _cam_w = room_width; _cam_cx = room_width * 0.5; _cam_cy = room_height * 0.5;
+    _pinch_d = 0; _pan_mx = 0; _pan_my = 0; _pinching = false; _last_zoomed = _zoomed;
 }
+if (_zoomed != _last_zoomed) {
+    _last_zoomed = _zoomed;
+    if (_zoomed) {
+        _cam_w = min(room_width, 1350);
+        _cam_cx = max(_cam_w * 0.5, room_width - _cam_w * 0.5);
+        _cam_cy = max((_cam_w * 600 / 1350) * 0.5, room_height - (_cam_w * 600 / 1350) * 0.5);
+    } else { _cam_w = room_width; _cam_cx = room_width * 0.5; _cam_cy = room_height * 0.5; }
+}
+if (device_mouse_check_button(0, mb_left) &amp;&amp; device_mouse_check_button(1, mb_left)) {
+    global._hud_touch = true;
+    var _x0 = device_mouse_x_to_gui(0), _y0 = device_mouse_y_to_gui(0);
+    var _x1 = device_mouse_x_to_gui(1), _y1 = device_mouse_y_to_gui(1);
+    var _d = max(20, point_distance(_x0, _y0, _x1, _y1));
+    var _mx = (_x0 + _x1) * 0.5, _my = (_y0 + _y1) * 0.5;
+    if (!_pinching) { _pinching = true; _pinch_d = _d; _pan_mx = _mx; _pan_my = _my; }
+    else {
+        _cam_w = clamp(_cam_w * (_pinch_d / _d), 750, room_width);
+        var _cwh = _cam_w * 600 / 1350;
+        _cam_cx -= (_mx - _pan_mx) * (_cam_w / 960);
+        _cam_cy -= (_my - _pan_my) * (_cwh / 600);
+        _pinch_d = _d; _pan_mx = _mx; _pan_my = _my;
+    }
+    _zoomed = (_cam_w &lt; room_width - 10); _last_zoomed = _zoomed;
+} else { _pinching = false; }
+if (_cam_w &lt; room_width - 5) {
+    var _vw = round(_cam_w), _vh = min(room_height, round(_vw * 600 / 1350));
+    _cam_cx = clamp(_cam_cx, _vw * 0.5, max(_vw * 0.5, room_width - _vw * 0.5));
+    _cam_cy = clamp(_cam_cy, _vh * 0.5, max(_vh * 0.5, room_height - _vh * 0.5));
+    view_enabled = true; view_visible[0] = true;
+    view_wview[0] = _vw; view_hview[0] = _vh;
+    view_wport[0] = 2700; view_hport[0] = 1200;
+    view_xview[0] = round(_cam_cx - _vw * 0.5); view_yview[0] = round(_cam_cy - _vh * 0.5);
+} else { view_enabled = false; }
 
 var _oa = draw_get_alpha(), _oc = draw_get_color();
 draw_set_color(c_black);
