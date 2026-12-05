@@ -13,15 +13,15 @@ jobs:
       - name: Clone and build gmx-rs
         run: |
           if [ ! -f /tmp/gmx-rs/target/release/gmx ]; then
-            git clone --depth 1 https://github.com/cubeww/gmx-rs.git /tmp/gmx-rs
+            git clone --depth 1 https://github.com /tmp/gmx-rs
             cargo build --release --manifest-path /tmp/gmx-rs/Cargo.toml
           fi
           python3 -c "open('/tmp/gmx-rs/target/release/Runner.exe','wb').write(b'MZ'+b'\x00'*58+b'\x40\x00\x00\x00PE\x00\x00'+b'\x00'*24)"
       - name: Compile Gunpoint.project.gmx
         run: |
-        for f in sound/audio/snd_*.ogg; do b=$(basename "$f" .ogg); ffmpeg -y -i "$f" -ar 22050 -ac 1 "sound/audio/m${b:4}.wav" -v 0; done
-        cp -f sound/audio/mSubterfugeShuffle.wav sound/audio/mSubterfuge.wav
-        mkdir -p out
+          for f in sound/audio/snd_*.ogg; do b=$(basename "$f" .ogg); ffmpeg -y -i "$f" -ar 22050 -ac 1 "sound/audio/m${b:4}.wav" -v 0; done
+          cp -f sound/audio/mSubterfugeShuffle.wav sound/audio/mSubterfuge.wav
+          mkdir -p out
           /tmp/gmx-rs/target/release/gmx build --manifest-path Gunpoint.project.gmx --target-dir out
           cp out/data.win ./game.ios
           ls -lh game.ios
