@@ -20,7 +20,8 @@ mouse_check_button_release = 0;
 sound_pla = 0;
 ;
 ;
-if UpgradePoints&lt;0 { UpgradePoints=0 }
+if (!variable_instance_exists(id, "UpgradePoints")) { UpgradePoints = 0; }
+if (UpgradePoints &lt; 0) { UpgradePoints = 0; }
 ;
 ;
 </string></argument></arguments></action></event>
