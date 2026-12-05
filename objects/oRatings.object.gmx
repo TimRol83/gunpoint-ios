@@ -134,6 +134,7 @@ MyCenter=round((SideX+RightSide)/2)
 TextX=SideX+150
 BarDifference=BarHeight+11
 
+BarDifference=36;
 ViolenceY=TopY+50
 WitnessY=ViolenceY+BarDifference
 NoiseY=WitnessY+BarDifference
