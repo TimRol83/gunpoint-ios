@@ -1,12 +1,14 @@
+var _trk = argument0;
+if (_trk == noone && instance_exists(oPlayer)) _trk = mSubterfuge;
 if (instance_exists(oLoops)) {
-    if (oLoops.Music != argument0) {
+    if (oLoops.Music != _trk) {
         if (oLoops.Music != noone) sound_stop(oLoops.Music);
-        oLoops.Music1 = argument0;
-        oLoops.Music = argument0;
-        if (argument0 != noone) sound_loop(argument0);
+        oLoops.Music1 = _trk;
+        oLoops.Music = _trk;
+        if (_trk != noone) sound_loop(_trk);
     }
     oLoops.Reset = true;
     oInventory.BlackOut = true;
-} else if (argument0 != noone) {
-    sound_loop(argument0);
+} else if (_trk != noone) {
+    sound_loop(_trk);
 }
