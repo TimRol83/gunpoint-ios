@@ -19,8 +19,7 @@ jobs:
           python3 -c "open('/tmp/gmx-rs/target/release/Runner.exe','wb').write(b'MZ'+b'\x00'*58+b'\x40\x00\x00\x00PE\x00\x00'+b'\x00'*24)"
       - name: Compile Gunpoint.project.gmx
         run: |
-          cp -f sound/audio/mSubterfugeShuffle.wav sound/audio/mSubterfuge.wav
-          cp -f sound/audio/mSubterfugeShuffleCrosslink.wav sound/audio/mSubterfugeCrosslink.wav
+          for f in sound/m*.sound.gmx; do b=$(basename "$f" .sound.gmx); [ -f "sound/audio/$b.wav" ] || cp -f sound/audio/silence.wav "sound/audio/$b.wav"; done
           mkdir -p out
           /tmp/gmx-rs/target/release/gmx build --manifest-path Gunpoint.project.gmx --target-dir out
           cp out/data.win ./game.ios
