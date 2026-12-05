@@ -1,3 +1,4 @@
+texture_set_interpolation(true);
 var _lsc = 1.0;
 var _x0=argument0,_y0=argument1,_s=string(argument2),_sep=argument3,_maxw=argument4;
 if (_s == "0" && _y0 > 490) exit;
