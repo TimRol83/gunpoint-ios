@@ -131,4 +131,4 @@ global.font_adv[12] = "" + "" + "" + "	" + "	" + "" + "" + "" + "" + "" 
 " + "" + "" + "" + "" + "" + "" + "	" + "" + "" + "" + "" + "	" + "	" + "" + "" + "" + "" + "	" + "" + "	" + "	" + "" + "	" + "	" + "" + "	" + "" + "" + "" + "" + "" + "
 " + "" + "	" + "	" + "	" + "" + "" + "" + "" + "" + "" + "" + "" + "" + "" + "" + "" + "	";
 
-for (var _fi=1; _fi<=12; _fi++) { if (_fi==1||_fi==2||_fi==8||_fi==9||_fi==10||_fi==11) { global.font_spr[_fi]=global.font_spr[12]; global.font_lh[_fi]=global.font_lh[12]; global.font_adv[_fi]=global.font_adv[12]; } }
+for (var _fi=1; _fi<=12; _fi++) { if (_fi==1||_fi==2||_fi==8||_fi==9||_fi==10||_fi==11||_fi==10||_fi==11) { global.font_spr[_fi]=global.font_spr[12]; global.font_lh[_fi]=global.font_lh[12]; global.font_adv[_fi]=global.font_adv[12]; } }
