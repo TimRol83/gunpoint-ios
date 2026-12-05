@@ -2555,8 +2555,8 @@ var _target_z = 0.0;
 if (_zoomed) _target_z = 1.0;
 _zoom_t = lerp(_zoom_t, _target_z, 0.14);
 
-var _vw = round(lerp(1334, room_width, _zoom_t));
-var _vh = round(lerp(750, room_height, _zoom_t));
+var _vw = round(lerp(1600, 1120, _zoom_t));
+var _vh = round(lerp(900, 630, _zoom_t));
 view_enabled = true;
 view_visible[0] = true;
 view_wview[0] = _vw;
