@@ -13,5 +13,5 @@ if(_maxw>0&&_curw>0&&_curw+_wordw>_maxw){_lines[_lc]=_cur;_lc+=1;_lines[_lc]=_wo
 for(var _l=0;_l<_lc;_l++){var _ln=_lines[_l],_xx=_x0,_lw=scr_string_width(_ln);
 if(global.cur_halign==fa_center)_xx-=_lw*0.5; else if(global.cur_halign==fa_right)_xx-=_lw;
 for(var _k=1;_k<=string_length(_ln);_k++){var _cc=ord(string_char_at(_ln,_k));
-if(_cc>=32&&_cc<=126){draw_sprite_ext(_spr,_cc-32,_xx,_yy,1,1,0,_col,_alp);_xx+=scr_char_w(_fid,_cc);}}
+if(_cc>=32&&_cc<=126){draw_sprite_ext(_spr,_cc-32,_xx,_yy,_lsc,_lsc,0,_col,_alp);_xx+=scr_char_w(_fid,_cc);}}
 _yy+=_lh*_lsc;}
