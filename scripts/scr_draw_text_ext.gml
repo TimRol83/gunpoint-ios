@@ -1,3 +1,4 @@
+var _lsc = 1.0; if (room == MissionInterface || (instance_exists(oInventory) && oInventory.LaptopText != "")) _lsc = 1.75;
 var _x0=argument0,_y0=argument1,_s=string(argument2),_sep=argument3,_maxw=argument4;
 if (_s == "0" && _y0 > 490) exit;
 var _fid=global.cur_font,_spr=global.font_spr[_fid],_lh=(_sep>0)?_sep:global.font_lh[_fid],_col=draw_get_color(),_alp=draw_get_alpha();
@@ -13,5 +14,4 @@ for(var _l=0;_l<_lc;_l++){var _ln=_lines[_l],_xx=_x0,_lw=scr_string_width(_ln);
 if(global.cur_halign==fa_center)_xx-=_lw*0.5; else if(global.cur_halign==fa_right)_xx-=_lw;
 for(var _k=1;_k<=string_length(_ln);_k++){var _cc=ord(string_char_at(_ln,_k));
 if(_cc>=32&&_cc<=126){draw_sprite_ext(_spr,_cc-32,_xx,_yy,1,1,0,_col,_alp);_xx+=scr_char_w(_fid,_cc);}}
-var _lsc = 1.0; if (room == MissionInterface || oInventory.LaptopText != "") _lsc = 1.75;
 _yy+=_lh*_lsc;}
