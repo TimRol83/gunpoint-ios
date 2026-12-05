@@ -1,19 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>oMission</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>SetInGameBrie = 0;
-action_inherited();
+    <event enumb="0" eventtype="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
 ;
 ;
 // Brief
 MissionTitle="Collins: intex"
-MissionText="
-hey, its katie again. i think we need to get hold of jacksons incriminating recording - let me know if youre up for it. thanks! - katie"
+MissionText=" hey, its katie again. i think we need to get hold of jacksons incriminating recording - let me know if youre up for it. thanks! - katie"
 ;
 ;
 ;
 
-event_inherited();
 </string></argument></arguments></action></event>
-    <event eventtype="6" enumb="56"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>SetInGameBrief("
+    <event enumb="56" eventtype="6"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>SetInGameBrief("
 Break into the Intex facility and reach the terminal to see if it has an incriminating recording of Jackson.
 
 Optional objective: minimal violence.")

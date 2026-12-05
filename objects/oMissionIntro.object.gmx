@@ -1,23 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>oMission</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>GoToRoo = 0;
-Pay = 0;
-action_inherited();
+    <event enumb="0" eventtype="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
 ;
 ;
 ;
 ;
 // Brief
 MissionTitle="Welcome to an unfinished test build of Gunpoint!"
-MissionText="
-Still to come: most of the music, some art and polish, and a few mission objectives: 'stealing a prototype' really means 'hack another computer' right now. Other than that, it's nearly ready. Info and news at gunpointgame.com"
+MissionText=" Still to come: most of the music, some art and polish, and a few mission objectives: 'stealing a prototype' really means 'hack another computer' right now. Other than that, it's nearly ready. Info and news at gunpointgame.com"
 /*
-MissionText="THIS IS AN EARLY BUILD OF GUNPOINT
-It has no plot, it's missing a bunch of levels, and you get more money so you can unlock gadgets quicker. It should give you an idea of what it's like to play, though. Stop by gunpointgame.com some time and tell me what you think."
+MissionText="THIS IS AN EARLY BUILD OF GUNPOINT It has no plot, it's missing a bunch of levels, and you get more money so you can unlock gadgets quicker. It should give you an idea of what it's like to play, though. Stop by gunpointgame.com some time and tell me what you think."
 */
 
-event_inherited();
 </string></argument></arguments></action></event>
-    <event eventtype="6" enumb="56"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=true 
+    <event enumb="56" eventtype="6"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=true 
 &amp;&amp; AcceptX1 &lt; mouse_x 
 &amp;&amp; mouse_x &lt; AcceptX2
 &amp;&amp; AcceptY1 &lt; mouse_y 

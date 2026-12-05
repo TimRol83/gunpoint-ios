@@ -1,27 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>oMission</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>GoToRoo = 0;
-MissionBubbl = 0;
-MissionTitle = 0;
-ObjectivePic = 0;
-Pay = 0;
-draw_rectangl = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_fon = 0;
-draw_sprit = 0;
-action_inherited();
+    <event enumb="0" eventtype="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
 ;
 // Brief
 if global.ActThree2Completed=1 { Completed=0 } else { Completed=-1 }
 
-MissionText="You're done!
-Thanks for playing! If you need anything, drop me a mail at pentadact@gmail.com."
+MissionText="You're done! Thanks for playing! If you need anything, drop me a mail at pentadact@gmail.com."
 ;
 ;
 
-event_inherited();
 </string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if room!=MissionInterface or visible=false {exit}
+    <event enumb="0" eventtype="8"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if room!=MissionInterface or visible=false {exit}
 
 scr_set_font(global.fTutorial)
 draw_set_alpha(0.5)
@@ -35,7 +24,7 @@ MissionBubble(oMenu.x-oMenu.MissionLeft-34,y+5,oMenu.MissionRight,y+oMenu.Missio
 
 draw_sprite(ObjectivePic,0,oMenu.x-oMenu.MissionLeft,y+65)
 </string></argument></arguments></action></event>
-    <event eventtype="6" enumb="56"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=true 
+    <event enumb="56" eventtype="6"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=true 
 &amp;&amp; AcceptX1 &lt; mouse_x 
 &amp;&amp; mouse_x &lt; AcceptX2
 &amp;&amp; AcceptY1 &lt; mouse_y 
