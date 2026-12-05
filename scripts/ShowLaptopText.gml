@@ -1,4 +1,4 @@
-scr_set_font(global.fChoiceText);
+scr_set_font(global.fConsolas);
 
     Top=PauseY-240
     Bottom=Top+490
@@ -13,7 +13,7 @@ scr_set_font(global.fChoiceText);
     OptionLeft=Left+185
     OptionRight=Right-185
     
-draw_set_color(c_black)
+draw_set_color(c_white)
 draw_set_alpha(0.5)
 
 draw_rectangle(Left,Top,Right,Bottom,false)

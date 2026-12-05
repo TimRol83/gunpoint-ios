@@ -2564,7 +2564,7 @@ if (_zoom_t &gt; 0.005) {
     view_hview[0] = _vh;
     view_wport[0] = 2700;
     view_hport[0] = 1200;
-    var _zx = round(x + 260 - _vw * 0.5);
+    var _zx = round(x - _vw * 0.25);
     if (_zx &lt; 0) _zx = 0;
     if (_zx &gt; room_width - _vw) _zx = max(0, room_width - _vw);
     var _zy = round(y - 60 - _vh * 0.5);
