@@ -2554,10 +2554,12 @@ if (_use) keyboard_key_press(ord("E")); else keyboard_key_release(ord("E"));
 if (_zoomed) {
     var _vw = min(room_width, 1068), _vh = min(room_height, 600);
     view_wview[0] = _vw; view_hview[0] = _vh;
+  view_wport[0] = 1334; view_hport[0] = 750;
     view_xview[0] = clamp(round(x - _vw * 0.5), 0, max(0, room_width - _vw));
     view_yview[0] = clamp(round(y - _vh * 0.5), 0, max(0, room_height - _vh));
 } else {
     view_wview[0] = room_width; view_hview[0] = room_height;
+  view_wport[0] = room_width; view_hport[0] = room_height;
     view_xview[0] = 0; view_yview[0] = 0;
 }
 

@@ -834,20 +834,6 @@
     <sound>sound\aHeavyLand</sound>
     <sound>sound\aHightowerCharge</sound>
     <sound>sound\mFiveFloorGoodbye</sound>
-    <sound>sound\snd_ColdHalls</sound>
-      <sound>sound\snd_ColdHallsCrosslink</sound>
-      <sound>sound\snd_FiveFloorGoodbye</sound>
-      <sound>sound\snd_FiveFloorGoodbyeCrosslink</sound>
-      <sound>sound\snd_Leviathan</sound>
-      <sound>sound\snd_LeviathanCrosslink</sound>
-      <sound>sound\snd_LeviathanLowKey</sound>
-      <sound>sound\snd_LeviathanLowKeyCrosslink</sound>
-      <sound>sound\snd_Security</sound>
-      <sound>sound\snd_SecurityCrosslink</sound>
-      <sound>sound\snd_Shop</sound>
-      <sound>sound\snd_SubterfugeShuffle</sound>
-      <sound>sound\snd_SubterfugeShuffleCrosslink</sound>
-      <sound>sound\snd_Theme</sound>
   </sounds><sprites name="sprites">
     <sprite>sprites\sBlock</sprite>
     <sprite>sprites\sGunman</sprite>
