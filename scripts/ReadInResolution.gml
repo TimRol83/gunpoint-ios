@@ -25,8 +25,8 @@ if file_exists(global.Documents+"Settings\Resolution.txt")=true {
         global.screenWidth=global.NativeWidth 
         global.screenHeight=global.NativeHeight
         //Safe starting settings
-        global.WindowWidth=1280
-        global.WindowHeight=720
+        global.WindowWidth=1334
+        global.WindowHeight=750
         
         with oInventory {
             Menu="Resolution"

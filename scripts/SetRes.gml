@@ -1,3 +1,4 @@
+texture_set_interpolation(false);
 
 display_set_all(global.screenWidth,global.screenHeight,-1,-1) 
     

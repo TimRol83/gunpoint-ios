@@ -12,7 +12,7 @@ oPlayer.visible=false
 oPlayer.gravity=0
 oPlayer.vspeed=0
 
-oInventory.ViewFixed=true
+oInventory.ViewFixed=false
 
 if oInventory.ChangingRes=true {
     oInventory.ChangingRes=false
