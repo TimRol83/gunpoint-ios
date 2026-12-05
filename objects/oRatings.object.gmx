@@ -32,7 +32,7 @@ ClientRuleObeyed = 0;
 ClientY = 0;
 CloseY = 0;
 DebugX = 0;
-ImportantColour = 0;
+ImportantColour = c_lime;
 InvisibleLastFrame = 0;
 LaptopBar = 0;
 LaptopY = 0;
@@ -51,7 +51,7 @@ OldMoneyRatio = 0;
 Overtime = 0;
 RatingBadg = 0;
 RatingsClos = 0;
-RatingsColour = 0;
+RatingsColour = c_white;
 RightSide = 0;
 SideX = 0;
 TextX = 0;
@@ -150,13 +150,13 @@ draw_set_alpha(0.5)
 draw_rectangle(SideX-20,TopY-20,RightSide,TopY+430,false)
 
 scr_set_font(global.fRatings)
-draw_set_color(RatingsColour)
+draw_set_color(c_white)
 draw_set_alpha(1)
 
 scr_draw_text(MyCenter-106,TopY,"CONTRACT COMPLETE")
 
 //Violence
-if ClientPreference="Violence" { draw_set_color(ImportantColour) }
+if ClientPreference="Violence" { draw_set_color(c_lime) }
 LookForMouseBetween(ViolenceY,WitnessY,"Kills count for a lot. Gunshots, long falls, and 10+ punches kill. Knockouts and electric shocks don't.")
 
 scr_set_halign(fa_right)
@@ -188,11 +188,11 @@ if ViolenceBar&gt;0 {
     if LastMissionHadEnemies=true &amp;&amp; oInventory.Skipped=false { Achieve("Gentleman") }
 }
 
-draw_set_color(RatingsColour)
+draw_set_color(c_white)
 
 
 //Witnesses
-if ClientPreference="Witnesses" { draw_set_color(ImportantColour) }
+if ClientPreference="Witnesses" { draw_set_color(c_lime) }
 LookForMouseBetween(WitnessY,NoiseY,"Anyone who might have seen you, including anyone you pounced on but didn't kill.")
 
 
@@ -213,12 +213,12 @@ if WitnessBar&gt;0 {
     if LastMissionHadEnemies=true &amp;&amp; oInventory.Skipped=false { Achieve("Ghost") }
 }
 
-draw_set_color(RatingsColour)
+draw_set_color(c_white)
 
 
 
 //Noise
-if ClientPreference="Noise" { draw_set_color(ImportantColour) }
+if ClientPreference="Noise" { draw_set_color(c_lime) }
 LookForMouseBetween(NoiseY,TimeY,"Noises neighbours could have heard: smashing glass and gunshots.")
 
 scr_set_halign(fa_right)
@@ -237,10 +237,10 @@ if NoiseBar&gt;0 {
     if ViolenceBar=0 &amp;&amp; WitnessBar=0 &amp;&amp; LastMissionHadEnemies &amp;&amp; oInventory.Skipped=false { Achieve("PerfectGentleman") }
 }
 
-draw_set_color(RatingsColour)
+draw_set_color(c_white)
 
 //Time
-if ClientPreference="Time" { draw_set_color(ImportantColour) }
+if ClientPreference="Time" { draw_set_color(c_lime) }
 LookForMouseBetween(TimeY,LaptopY,"An empty bar is the fastest time thought possible. A full bar is double that.")
 
 scr_set_halign(fa_right)
@@ -270,10 +270,10 @@ if TimeBar&gt;0 {
     if oInventory.Skipped=false { Achieve("Faster") }
 }
 
-draw_set_color(RatingsColour)
+draw_set_color(c_white)
 
 //Laptops
-if ClientPreference="Laptops" { draw_set_color(ImportantColour) }
+if ClientPreference="Laptops" { draw_set_color(c_lime) }
 LookForMouseBetween(LaptopY,ClientY,"There's no reward for hacking laptops, except knowing you hacked every hackable thing.")
 
 if Laptops&gt;0 {
@@ -285,7 +285,7 @@ if Laptops&gt;0 {
 }
 
 //Client
-draw_set_color(ImportantColour)
+draw_set_color(c_lime)
 LookForMouseBetween(ClientY,ClientY+BarDifference,"The client rates you on how well you fulfilled optional objectives, if there were any.")
 
 
@@ -315,7 +315,7 @@ draw_rectangle(BarX,ClientY,BarX+BarWidth*ClientBar,ClientY+BarHeight,false) //F
         RatingBadge(ClientY,"C")
     }
 
-draw_set_color(RatingsColour)
+draw_set_color(c_white)
 
 if visible=true &amp;&amp; InvisibleLastFrame=true {
     alarm[2]=BarGrowTime
@@ -355,7 +355,7 @@ if oInventory.NewMission=true {
 
     scr_draw_text(OldMoneyExtent+NewMoneyExtent-10,MoneyY+30,"$"+string(floor(global.Money-(global.Pay*(1-MoneyBar)))))
     
-    draw_set_color(RatingsColour)
+    draw_set_color(c_white)
 
     LookForMouseBetween(UpgradeY,UpgradeY+BarDifference,"The agency gives you one equipment upgrade for each mission you complete.")
 
