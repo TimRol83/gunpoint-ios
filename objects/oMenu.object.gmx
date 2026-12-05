@@ -2,6 +2,7 @@
     <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>MissionsShown=0
 FirstMission=noone
 LastMission=noone
+if (global.OneCompleted == 0) { room_goto(ActOne1Brief); exit; }
 CenterOnScreen(self.id)
 
 with(oMission) {
@@ -79,97 +80,4 @@ draw_sprite(sPhone,0,x+420,y-270)
 ;
 ;
 </string></argument></arguments></action></event>
-    <event eventtype="8" enumb="64">
-      <action>
-        <libid>1</libid>
-        <id>603</id>
-        <kind>7</kind>
-        <userelative>0</userelative>
-        <isquestion>0</isquestion>
-        <useapplyto>-1</useapplyto>
-        <exetype>2</exetype>
-        <functionname></functionname>
-        <codestring></codestring>
-        <whoName>self</whoName>
-        <relative>0</relative>
-        <isnot>0</isnot>
-        <arguments>
-          <argument>
-            <kind>1</kind>
-            <string>with (oMission) { visible = false; }
-
-var _oa = draw_get_alpha(), _oc = draw_get_color();
-scr_set_font(global.fChoiceText);
-
-var _tap = false, _tx = -1, _ty = -1;
-if (mouse_check_button_released(mb_left)) {
-    _tap = true;
-    _tx = mouse_x * (960.0 / max(1, room_width));
-    _ty = mouse_y * (600.0 / max(1, room_height));
-}
-for (var _t = 0; _t &lt; 5; _t++) {
-    if (device_mouse_check_button_released(_t, mb_left)) {
-        _tap = true;
-        _tx = device_mouse_x(_t) * (960.0 / max(1, room_width));
-        _ty = device_mouse_y(_t) * (600.0 / max(1, room_height));
-    }
-}
-
-var _titles, _descs, _rooms;
-_titles[0] = "1. Caught on Camera ($250)";
-_descs[0]  = "Wipe the security footage from DataSec HQ.";
-_rooms[0]  = ActOne1Brief;
-
-_titles[1] = "2. Intruders ($400)";
-_descs[1]  = "Infiltrate the tower and hack the main server.";
-_rooms[1]  = ActOne2Brief;
-
-_titles[2] = "3. High Security ($600)";
-_descs[2]  = "Bypass laser grids and extract the drive.";
-_rooms[2]  = ActOne3Brief;
-
-for (var _s = 0; _s &lt; 3; _s++) {
-    var _y1 = 188 + _s * 85;
-    var _y2 = _y1 + 77;
-    draw_set_alpha(0.88);
-    draw_set_color(c_black);
-    draw_rectangle(225, _y1, 650, _y2, false);
-    draw_set_alpha(1.0);
-    draw_set_color(c_lime);
-    draw_rectangle(225, _y1, 650, _y2, true);
-
-    scr_set_halign(fa_left);
-    scr_set_valign(fa_top);
-    scr_draw_text(235, _y1 + 8, _titles[_s]);
-    draw_set_color(c_white);
-    scr_draw_text_ext(235, _y1 + 32, _descs[_s], 16, 305);
-
-    draw_set_color(c_lime);
-    draw_rectangle(552, _y1 + 16, 642, _y2 - 16, false);
-    draw_set_color(c_black);
-    scr_set_halign(fa_center);
-    scr_set_valign(fa_middle);
-    scr_draw_text(597, (_y1 + _y2) / 2, "ACCEPT");
-
-    if (_tap) {
-        if (_tx &gt;= 545) if (_tx &lt;= 650) if (_ty &gt;= _y1 + 8) if (_ty &lt;= _y2 - 8) {
-            var _rm = _rooms[_s];
-            if (room_exists(_rm)) {
-                room_goto(_rm);
-            } else {
-                room_goto(ActOne1Brief);
-            }
-        }
-    }
-}
-
-scr_set_halign(fa_left);
-scr_set_valign(fa_top);
-draw_set_color(_oc);
-draw_set_alpha(_oa);
-</string>
-          </argument>
-        </arguments>
-      </action>
-    </event>
-  </events></object>
+</events></object>
