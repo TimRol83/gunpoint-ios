@@ -248,7 +248,7 @@ if Paused=true {
     PauseX=round(view_xview[0]+(view_wview[0]/2))
     PauseY=round(view_yview[0]+(view_hview[0]/2))
     DrawABigBlackBox()    
-    draw_sprite(sPhone,0,PauseX,PauseY)
+    if (room != Ratings &amp;&amp; room != MissionInterface) draw_sprite(sPhone,0,PauseX,PauseY)
 
   if LaptopText!="" {
   
