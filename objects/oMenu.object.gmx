@@ -33,13 +33,13 @@ instance_numbe = 0;
 wit = 0;
 yOffset = 0;
 FirstMission = noone;
-InterfaceTop = 415;
-InterfaceBottom = 815;
+InterfaceTop = 305;
+InterfaceBottom = 845;
 LastMission = noone;
 MissionGap = 10;
 MissionHeight = 132;
-MissionLeft = 365;
-MissionRight = 1230;
+MissionLeft = 361;
+MissionRight = 1245;
 MissionsShown = 0;
 ScrollAmount = 32;
 CenterOnScreen(self.id)
