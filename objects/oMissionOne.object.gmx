@@ -17,5 +17,7 @@ MissionText=" The footage of you at the murder scene has been automatically back
 MissionText="THIS IS AN EARLY BUILD OF GUNPOINT It has no plot, it's missing a bunch of levels, and you get more money so you can unlock gadgets quicker. It should give you an idea of what it's like to play, though. Stop by gunpointgame.com some time and tell me what you think."
 */
 
+
+event_inherited();
 </string></argument></arguments></action></event>
 </events></object>

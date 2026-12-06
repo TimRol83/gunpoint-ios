@@ -14,6 +14,8 @@ MissionText=" Conway, this is Rooke. I need your expertise. It's regarding my em
 ;
 ;
 
+
+event_inherited();
 </string></argument></arguments></action></event>
     <event enumb="56" eventtype="6"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>SetInGameBrief("
 Break into the police station to plant the recording of Jackson on the terminal there.

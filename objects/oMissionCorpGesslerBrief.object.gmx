@@ -15,5 +15,7 @@ MissionText=" You fucking rockstar. Come here and let me ruin you with money."
 ;
 ;
 
+
+event_inherited();
 </string></argument></arguments></action></event>
 </events></object>

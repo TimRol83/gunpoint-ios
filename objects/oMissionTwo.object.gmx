@@ -13,5 +13,7 @@ action_inherited();
 MissionTitle="Rooke: Guarded"
 MissionText=" The second backup from the cameras that caught you at the murder scene is on Proudmore Drive. Get in, wipe the data, get out."
 
+
+event_inherited();
 </string></argument></arguments></action></event>
 </events></object>
