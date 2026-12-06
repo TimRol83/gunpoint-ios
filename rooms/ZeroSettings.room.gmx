@@ -231,16 +231,16 @@ PlayerCollision=true
 global.ClientPunchCount=0
 global.SmashNoise=aGlassSmash
 
-sBlueFadeOut=sprite_duplicate(sBlueFadeOut); sprite_set_alpha_from_sprite(sBlueFadeOut,sWireAlphaMaskLeft)
-sBlueFadeIn=sprite_duplicate(sBlueFadeIn); sprite_set_alpha_from_sprite(sBlueFadeIn,sWireAlphaMaskRight)
-sGreenFadeOut=sprite_duplicate(sGreenFadeOut); sprite_set_alpha_from_sprite(sGreenFadeOut,sWireAlphaMaskLeft)
-sGreenFadeIn=sprite_duplicate(sGreenFadeIn); sprite_set_alpha_from_sprite(sGreenFadeIn,sWireAlphaMaskRight)
-sRedFadeOut=sprite_duplicate(sRedFadeOut); sprite_set_alpha_from_sprite(sRedFadeOut,sWireAlphaMaskLeft)
-sRedFadeIn=sprite_duplicate(sRedFadeIn); sprite_set_alpha_from_sprite(sRedFadeIn,sWireAlphaMaskRight)
-sOrangeFadeOut=sprite_duplicate(sOrangeFadeOut); sprite_set_alpha_from_sprite(sOrangeFadeOut,sWireAlphaMaskLeft)
-sOrangeFadeIn=sprite_duplicate(sOrangeFadeIn); sprite_set_alpha_from_sprite(sOrangeFadeIn,sWireAlphaMaskRight)
-sPinkFadeOut=sprite_duplicate(sPinkFadeOut); sprite_set_alpha_from_sprite(sPinkFadeOut,sWireAlphaMaskLeft)
-sPinkFadeIn=sprite_duplicate(sPinkFadeIn); sprite_set_alpha_from_sprite(sPinkFadeIn,sWireAlphaMaskRight)
+var _d_sBlueFadeOut=sprite_duplicate(sBlueFadeOut); sprite_set_alpha_from_sprite(_d_sBlueFadeOut,sWireAlphaMaskLeft)
+var _d_sBlueFadeIn=sprite_duplicate(sBlueFadeIn); sprite_set_alpha_from_sprite(_d_sBlueFadeIn,sWireAlphaMaskRight)
+var _d_sGreenFadeOut=sprite_duplicate(sGreenFadeOut); sprite_set_alpha_from_sprite(_d_sGreenFadeOut,sWireAlphaMaskLeft)
+var _d_sGreenFadeIn=sprite_duplicate(sGreenFadeIn); sprite_set_alpha_from_sprite(_d_sGreenFadeIn,sWireAlphaMaskRight)
+var _d_sRedFadeOut=sprite_duplicate(sRedFadeOut); sprite_set_alpha_from_sprite(_d_sRedFadeOut,sWireAlphaMaskLeft)
+var _d_sRedFadeIn=sprite_duplicate(sRedFadeIn); sprite_set_alpha_from_sprite(_d_sRedFadeIn,sWireAlphaMaskRight)
+var _d_sOrangeFadeOut=sprite_duplicate(sOrangeFadeOut); sprite_set_alpha_from_sprite(_d_sOrangeFadeOut,sWireAlphaMaskLeft)
+var _d_sOrangeFadeIn=sprite_duplicate(sOrangeFadeIn); sprite_set_alpha_from_sprite(_d_sOrangeFadeIn,sWireAlphaMaskRight)
+var _d_sPinkFadeOut=sprite_duplicate(sPinkFadeOut); sprite_set_alpha_from_sprite(_d_sPinkFadeOut,sWireAlphaMaskLeft)
+var _d_sPinkFadeIn=sprite_duplicate(sPinkFadeIn); sprite_set_alpha_from_sprite(_d_sPinkFadeIn,sWireAlphaMaskRight)
 
 
 global.Editing=false //Set this before creating the player, since he needs to know its value
