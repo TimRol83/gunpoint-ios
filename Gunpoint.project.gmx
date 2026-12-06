@@ -1428,6 +1428,19 @@
     <script>scripts\BreakAnyGlassBetween.gml</script>
     <script>scripts\DemoCheck.gml</script>
     <script>scripts\scr_init_fonts.gml</script>
+    <script>scripts\Steam_API_Initialise.gml</script>
+    <script>scripts\Steam_API_PostInitialise.gml</script>
+    <script>scripts\Steam_API_RunCallbacks.gml</script>
+    <script>scripts\Steam_API_Shutdown.gml</script>
+    <script>scripts\Steam_UserStats_RequestCurrentStats.gml</script>
+    <script>scripts\Steam_UserStats_SetAchievement.gml</script>
+    <script>scripts\Steam_UserStats_GetAchievement.gml</script>
+    <script>scripts\Steam_UserStats_ClearAchievement.gml</script>
+    <script>scripts\Steam_UserStats_SetStatInt.gml</script>
+    <script>scripts\Steam_UserStats_GetStatInt.gml</script>
+    <script>scripts\Steam_UserStats_StoreStats.gml</script>
+    <script>scripts\Steam_UserStats_ResetAllStatsAndAchievements.gml</script>
+    <script>scripts\screen_refresh.gml</script>
   </scripts>
   <fonts name="fonts"/>
   <objects name="objects">
