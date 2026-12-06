@@ -1,5 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>-50</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (!variable_instance_exists(id, "MissionTitle")) { MissionTitle = 0; }
+    <event enumb="0" eventtype="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (!variable_instance_exists(id, "Completed")) { Completed = 0; }
+if (!variable_instance_exists(id, "Equipment")) { Equipment = 0; }
+if (!variable_instance_exists(id, "HasEquipment")) { HasEquipment = 0; }
+if (!variable_instance_exists(id, "Pay")) { Pay = 0; }
+if (!variable_instance_exists(id, "ObjectivePic")) { ObjectivePic = 0; }
+if (!variable_instance_exists(id, "MissionTitle")) { MissionTitle = 0; }
 if (!variable_instance_exists(id, "MissionText")) { MissionText = 0; }
 if (!variable_instance_exists(id, "ObjectivePic")) { ObjectivePic = 0; }
 if (!variable_instance_exists(id, "Pay")) { Pay = 0; }
@@ -50,7 +56,7 @@ AcceptLeft=0
     
     yOffset=-oMenu.InterfaceTop-20
 </string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if room!=MissionInterface or visible=false {exit}
+    <event enumb="0" eventtype="8"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if room!=MissionInterface or visible=false {exit}
 
 scr_set_font(global.fTutorial)
 draw_set_alpha(0.5)
@@ -86,7 +92,7 @@ if HasEquipment=true {
 
 draw_sprite(ObjectivePic,0,oMenu.x-oMenu.MissionLeft,y+65)
 </string></argument></arguments></action></event>
-    <event eventtype="6" enumb="56"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=true 
+    <event enumb="56" eventtype="6"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=true 
 &amp;&amp; AcceptX1 &lt; mouse_x 
 &amp;&amp; mouse_x &lt; AcceptX2
 &amp;&amp; AcceptY1 &lt; mouse_y 
@@ -97,7 +103,7 @@ draw_sprite(ObjectivePic,0,oMenu.x-oMenu.MissionLeft,y+65)
     StartMission(MissionRoom,MissionTitle,MissionText)
 }
 </string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (visible &amp;&amp; Completed==0 &amp;&amp; mouse_check_button_released(mb_left) &amp;&amp; AcceptLeft &lt; mouse_x &amp;&amp; mouse_x &lt; AcceptRight &amp;&amp; AcceptTop &lt; mouse_y &amp;&amp; mouse_y &lt; AcceptBottom) { oInventory.ClickedSomething=true; global.Pay=Pay; global.CurrentMissionIndex=global.MissionsComplete; StartMission(MissionRoom,MissionTitle,MissionText); }
+    <event enumb="0" eventtype="3"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (visible &amp;&amp; Completed==0 &amp;&amp; mouse_check_button_released(mb_left) &amp;&amp; AcceptLeft &lt; mouse_x &amp;&amp; mouse_x &lt; AcceptRight &amp;&amp; AcceptTop &lt; mouse_y &amp;&amp; mouse_y &lt; AcceptBottom) { oInventory.ClickedSomething=true; global.Pay=Pay; global.CurrentMissionIndex=global.MissionsComplete; StartMission(MissionRoom,MissionTitle,MissionText); }
 if Completed!=0 or visible=false {
     AcceptX1=0
     AcceptX2=0

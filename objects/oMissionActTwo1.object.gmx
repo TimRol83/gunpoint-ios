@@ -1,6 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>oMission</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event enumb="0" eventtype="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+    <event enumb="0" eventtype="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (!variable_instance_exists(id, "Completed")) { Completed = 0; }
+if (!variable_instance_exists(id, "Equipment")) { Equipment = 0; }
+if (!variable_instance_exists(id, "HasEquipment")) { HasEquipment = 0; }
+if (!variable_instance_exists(id, "Pay")) { Pay = 0; }
+if (!variable_instance_exists(id, "ObjectivePic")) { ObjectivePic = 0; }
+action_inherited();
 ;
 ;
 // Brief

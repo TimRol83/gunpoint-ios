@@ -1,5 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
 <object><spriteName>sShopItem</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (!variable_instance_exists(id, "BuyText")) { BuyText = 0; }
+    <event enumb="0" eventtype="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (!variable_instance_exists(id, "Owned")) { Owned = 0; }
+if (!variable_instance_exists(id, "Refunds")) { Refunds = 0; }
+if (!variable_instance_exists(id, "DisableAllloop")) { DisableAllloop = 0; }
+if (!variable_instance_exists(id, "Cost")) { Cost = 0; }
+if (!variable_instance_exists(id, "Pic")) { Pic = 0; }
+if (!variable_instance_exists(id, "BuyText")) { BuyText = 0; }
+if (!variable_instance_exists(id, "BuyText")) { BuyText = 0; }
 if (!variable_instance_exists(id, "Column")) { Column = 0; }
 if (!variable_instance_exists(id, "Cost")) { Cost = 0; }
 if (!variable_instance_exists(id, "Name")) { Name = 0; }
@@ -65,7 +72,7 @@ OutlineRight=x
 OutlineBottom=y
 OutlineTop=y
 </string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Half=round(sprite_height/2)
+    <event enumb="0" eventtype="8"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Half=round(sprite_height/2)
 Left=x
 Right=Left+ShopTextWidth
 Top=y-Half
@@ -178,7 +185,7 @@ if mouse_check_button_released(mb_left) &amp;&amp; Highlighted=true &amp;&amp; S
     }
 }
 </string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//x=oMenu.MissionLeft-165+(sprite_width/2)+(165*Column)
+    <event enumb="0" eventtype="3"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//x=oMenu.MissionLeft-165+(sprite_width/2)+(165*Column)
 //y=oMenu.InterfaceTop+20+(sprite_height/2)+(165*Row)
 ItemWidth=round(ShopTextWidth+sprite_width/2+2*MyMargin)
 x=oMenu.x-oMenu.MissionLeft-25+(ItemWidth*Column)
