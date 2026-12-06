@@ -1,41 +1,75 @@
-<object><spriteName>sTutorialZone</spriteName><solid>0</solid><visible>-1</visible><depth>-99999</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+<object>
+  <spriteName>sTutorialZone</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-99999</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="2">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="3"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>sound_stop_all()
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="3">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>sound_stop_all()
 transition_kind=21        
 GoToRoom(MainTitle)
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oPlayer"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if alarm[0]=-1 { alarm[0]=60 }
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>FadeTime = 0;
-GoToRoo = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_fon = 0;
-draw_set_halig = 0;
-draw_sprite_ex = 0;
-draw_tex = 0;
-sound_stop_al = 0;
-strin = 0;
-transition_kind = 0;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oPlayer">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if alarm[0]=-1 { alarm[0]=60 }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
-;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if alarm[2]&gt;-1 { 
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if alarm[2]&gt;-1 { 
     draw_set_alpha(1)
     draw_set_color(c_white)
     draw_sprite_ext(sBlackBig,0,view_xview[0],view_yview[0],1,1,0,c_white,1)
-    scr_set_halign(fa_center) 
-    scr_set_font(global.fGeorgia)
-    scr_draw_text(view_xview+view_wview/2,view_yview-100+view_hview/2,string(global.FirstMissionTime)+" SECONDS EARLIER") 
-    scr_set_halign(fa_left) 
+    draw_set_halign(fa_center) 
+    draw_set_font(fGeorgia)
+    draw_text(view_xview+view_wview/2,view_yview-100+view_hview/2,string(global.FirstMissionTime)+&quot; SECONDS EARLIER&quot;) 
+    draw_set_halign(fa_left) 
 }
 if alarm[1]&gt;-1 {draw_sprite_ext(sBlackBig,0,view_xview[0],view_yview[0],1,1,0,c_white,alarm[1]/FadeTime) }
 if alarm[3]&gt;-1 {draw_sprite_ext(sBlackBig,0,view_xview[0],view_yview[0],1,1,0,c_white,1-(alarm[3]/FadeTime)) }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

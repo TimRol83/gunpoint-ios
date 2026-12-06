@@ -1,36 +1,51 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-999999</depth><persistent>-1</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>DrawDebug = 0;
-FallingSprite = 0;
-State = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_fon = 0;
-draw_tex = 0;
-instance_exist = 0;
-strin = 0;
-DebugText = 0;
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-999999</depth>
+  <persistent>-1</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
 ;
-;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if DrawDebug=false {exit}
-scr_set_font(global.fArial8)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if DrawDebug=false {exit}
+draw_set_font(fArial8)
 draw_set_color(c_white)
 draw_set_alpha(1)
 
-scr_draw_text(oPlayer.x,oPlayer.y+50,"global.BreakSpeed: "+string(global.BreakSpeed))
+draw_text(oPlayer.x,oPlayer.y+50,&quot;global.BreakSpeed: &quot;+string(global.BreakSpeed))
 
 
 exit
 
 if instance_exists(oGunman) {
     with oGunman {
-        scr_draw_text(x,y-20,"hspeed: " + string(hspeed))
-        scr_draw_text(x,y-30,"State: " + string(State))
-        scr_draw_text(x,y-40,"sprite_index=FallingSprite: " + string(sprite_index=FallingSprite))
+        draw_text(x,y-20,&quot;hspeed: &quot; + string(hspeed))
+        draw_text(x,y-30,&quot;State: &quot; + string(State))
+        draw_text(x,y-40,&quot;sprite_index=FallingSprite: &quot; + string(sprite_index=FallingSprite))
     }
 }
-</string></argument></arguments></action></event>
-    <event eventtype="10" enumb="71"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Hotkeys=true &amp;&amp; global.CheatsEnabled=true { if DrawDebug=false {DrawDebug=true} else {DrawDebug=false} }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="10" enumb="71">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Hotkeys=true &amp;&amp; global.CheatsEnabled=true { if DrawDebug=false {DrawDebug=true} else {DrawDebug=false} }
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

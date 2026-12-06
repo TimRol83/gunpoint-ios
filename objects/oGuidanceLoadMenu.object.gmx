@@ -1,46 +1,70 @@
-<object><spriteName>sNull</spriteName><solid>0</solid><visible>-1</visible><depth>-999999</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>GuidanceAlpha = 0;
-LoadGam = 0;
-LoadMen = 0;
-file_exist = 0;
-keyboard_check_release = 0;
-strin = 0;
+<object>
+  <spriteName>sNull</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-999999</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
-;
-Text="Load a saved game:##"
+Text=&quot;Load a saved game:##&quot;
 
-if file_exists(global.Documents+"Savegames\Save "+string(oPlayer.SaveIndex)+".gun") { Text=Text+"1. Autosaved " + string(oPlayer.Seconds)+ " seconds ago.##" } else { Text=Text+"##" }
-if file_exists(global.Documents+"Savegames\Save "+string(oPlayer.SaveIndex-1)+".gun") { Text=Text+"2. Autosaved " + string(oPlayer.Seconds+oPlayer.SaveInterval*(oPlayer.SaveIndex-(oPlayer.SaveIndex-1))) + " seconds ago.##" } else { Text=Text+"##" }
-if file_exists(global.Documents+"Savegames\Save "+string(oPlayer.SaveIndex-2)+".gun") { Text=Text+"3. Autosaved " + string(oPlayer.Seconds+oPlayer.SaveInterval*(oPlayer.SaveIndex-(oPlayer.SaveIndex-2))) + " seconds ago.##" } else { Text=Text+"##" }
-if file_exists(global.Documents+"Savegames\Manual save.gun") { Text=Text+"4. Last manual save.##" }
-if file_exists(global.Documents+"Savegames\Restart.gun") { Text=Text+"R. Restart this mission.##" } else { Text=Text+"##" }
-Text=Text+"Esc. Back"
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>LoadMenu(Text)
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=true &amp;&amp; GuidanceAlpha&gt;0 &amp;&amp; global.Editing=false {
+if file_exists(global.Documents+&quot;Savegames\Save &quot;+string(oPlayer.SaveIndex)+&quot;.gun&quot;) { Text=Text+&quot;1. Autosaved &quot; + string(oPlayer.Seconds)+ &quot; seconds ago.##&quot; } else { Text=Text+&quot;##&quot; }
+if file_exists(global.Documents+&quot;Savegames\Save &quot;+string(oPlayer.SaveIndex-1)+&quot;.gun&quot;) { Text=Text+&quot;2. Autosaved &quot; + string(oPlayer.Seconds+oPlayer.SaveInterval*(oPlayer.SaveIndex-(oPlayer.SaveIndex-1))) + &quot; seconds ago.##&quot; } else { Text=Text+&quot;##&quot; }
+if file_exists(global.Documents+&quot;Savegames\Save &quot;+string(oPlayer.SaveIndex-2)+&quot;.gun&quot;) { Text=Text+&quot;3. Autosaved &quot; + string(oPlayer.Seconds+oPlayer.SaveInterval*(oPlayer.SaveIndex-(oPlayer.SaveIndex-2))) + &quot; seconds ago.##&quot; } else { Text=Text+&quot;##&quot; }
+if file_exists(global.Documents+&quot;Savegames\Manual save.gun&quot;) { Text=Text+&quot;4. Last manual save.##&quot; }
+if file_exists(global.Documents+&quot;Savegames\Restart.gun&quot;) { Text=Text+&quot;R. Restart this mission.##&quot; } else { Text=Text+&quot;##&quot; }
+Text=Text+&quot;Esc. Back&quot;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>LoadMenu(Text)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if visible=true &amp;&amp; GuidanceAlpha&gt;0 &amp;&amp; global.Editing=false {
 
-if keyboard_check_released(ord('1')) { if file_exists("Savegames\Save "+string(oPlayer.SaveIndex)+".gun") { 
-    LoadGame(global.Documents+"Savegames\Save "+string(oPlayer.SaveIndex)+".gun") } 
+if keyboard_check_released(ord(&#x27;1&#x27;)) { if file_exists(&quot;Savegames\Save &quot;+string(oPlayer.SaveIndex)+&quot;.gun&quot;) { 
+    LoadGame(global.Documents+&quot;Savegames\Save &quot;+string(oPlayer.SaveIndex)+&quot;.gun&quot;) } 
 }
-if keyboard_check_released(ord('2')) { if file_exists("Savegames\Save "+string(oPlayer.SaveIndex-1)+".gun") { 
-    LoadGame(global.Documents+"Savegames\Save "+string(oPlayer.SaveIndex-1)+".gun") } 
+if keyboard_check_released(ord(&#x27;2&#x27;)) { if file_exists(&quot;Savegames\Save &quot;+string(oPlayer.SaveIndex-1)+&quot;.gun&quot;) { 
+    LoadGame(global.Documents+&quot;Savegames\Save &quot;+string(oPlayer.SaveIndex-1)+&quot;.gun&quot;) } 
 }
-if keyboard_check_released(ord('3')) { if file_exists("Savegames\Save "+string(oPlayer.SaveIndex-2)+".gun") { 
-    LoadGame(global.Documents+"Savegames\Save "+string(oPlayer.SaveIndex-2)+".gun") } 
+if keyboard_check_released(ord(&#x27;3&#x27;)) { if file_exists(&quot;Savegames\Save &quot;+string(oPlayer.SaveIndex-2)+&quot;.gun&quot;) { 
+    LoadGame(global.Documents+&quot;Savegames\Save &quot;+string(oPlayer.SaveIndex-2)+&quot;.gun&quot;) } 
 }
-if keyboard_check_released(ord('4')) { if file_exists("Savegames\Manual save.gun") { 
+if keyboard_check_released(ord(&#x27;4&#x27;)) { if file_exists(&quot;Savegames\Manual save.gun&quot;) { 
     //UnloadAllLoops() //Maybe not necessary, it was only failing because something else was broken
-    LoadGame(global.Documents+"Savegames\Manual save.gun") } 
+    LoadGame(global.Documents+&quot;Savegames\Manual save.gun&quot;) } 
 }
-if keyboard_check_released(ord('R')) { if file_exists("Savegames\Restart.gun") { 
-    LoadGame(global.Documents+"Savegames\Restart.gun") } 
+if keyboard_check_released(ord(&#x27;R&#x27;)) { if file_exists(&quot;Savegames\Restart.gun&quot;) { 
+    LoadGame(global.Documents+&quot;Savegames\Restart.gun&quot;) } 
 }
 
 }
 
 if GuidanceAlpha&lt;1 &amp;&amp; visible=true &amp;&amp; alarm[1]=-1 { GuidanceAlpha=GuidanceAlpha+1/60 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

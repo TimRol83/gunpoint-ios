@@ -1,9 +1,9 @@
 
     Left=TextX
-    Right=Left+scr_string_width(argument0)+Margin*2
+    Right=Left+string_width(argument0)+Margin*2
     Top=TextY+TextHeight+Margin
-    Bottom=Top+scr_string_height(argument0)+Margin
-    YOffset=YOffset+scr_string_height(argument0)+Margin*2
+    Bottom=Top+string_height(argument0)+Margin
+    YOffset=YOffset+string_height(argument0)+Margin*2
     
 
     
@@ -23,5 +23,5 @@
     draw_set_alpha(SaveAlpha)
     draw_rectangle(Left,Top,Right,Bottom,true)
     draw_set_color(c_white)
-    scr_draw_text(Left+Margin,Top+round(Margin/2),argument0)
+    draw_text(Left+Margin,Top+round(Margin/2),argument0)
     

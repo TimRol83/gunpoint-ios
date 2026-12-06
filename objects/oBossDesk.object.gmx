@@ -1,66 +1,78 @@
-<object><spriteName>sBossDesk</spriteName><solid>0</solid><visible>-1</visible><depth>128</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>sprite_index=OffSprite 
+<object>
+  <spriteName>sBossDesk</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>128</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>sprite_index=OffSprite 
         oPlayer.sprite_index=sPlayer
         oPlayer.image_speed=0
         KeyControls=true
         MouseControls=true
         global.LevelComplete=true
-        for (i=0; i&lt;instance_number(oBossDesk); i=i+1) {
+        for (i=0; i&lt;instance_number(oBossDesk) i=i+1) {
             BossDesk=instance_find(oBossDesk,i)
             if BossDesk.sprite_index=BossDesk.OnSprite { global.LevelComplete=false } //If any boss desks remain unused, level is not complete
         }
         if global.LevelComplete=true {
             //sound_play(aBorat)
-            ImportantTutorial("Main objectives complete. Head to the subway on the right when you're ready.",420,5)
+            ImportantTutorial(&quot;Main objectives complete. Head to the subway on the right when you&#x27;re ready.&quot;,420,5)
         }
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
-BossDesk = 0;
-CrosslinkSprit = 0;
-DrawSpriteDarkInCrosslin = 0;
-ImportantTutoria = 0;
-MyCrosslinkSprite = 0;
-MyDescriber = 0;
-MySoundPlayed = 0;
-ObjectiveHighligh = 0;
-OffScreenArro = 0;
-OffSprite = 0;
-OnSprite = 0;
-UseTi = 0;
-fo = 0;
-i = 0;
-instance_exist = 0;
-instance_fin = 0;
-instance_numbe = 0;
-sound_pla = 0;
-;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
 // Set up outlines
 SetupOutlines()
-OutlineBottom=bbox_bottom-3 //So it doesn't get lost in the floor
-CreateDescriber("This is your objective: a secure terminal with sensitive information.")
+OutlineBottom=bbox_bottom-3 //So it doesn&#x27;t get lost in the floor
+CreateDescriber(&quot;This is your objective: a secure terminal with sensitive information.&quot;)
 ;
 ;
 ;
 ;
 ;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if sprite_index=OnSprite { 
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if sprite_index=OnSprite { 
         CrosslinkSprite(MyCrosslinkSprite)
         ObjectiveHighlight(self.id)
     } else {
         DrawSpriteDarkInCrosslink()
     }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>OffScreenArrow()
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>OffScreenArrow()
 
 if sprite_index=OffSprite {
-    MyDescriber.MyDescription="You've got what you need from this terminal."
-    UseTip("")
+    MyDescriber.MyDescription=&quot;You&#x27;ve got what you need from this terminal.&quot;
+    UseTip(&quot;&quot;)
 } else {
-    UseTip("W: Hack")
+    UseTip(&quot;W: Hack&quot;)
 }
 
 if instance_exists(oTutorial) {
@@ -86,7 +98,7 @@ if Activate=true {
         oPlayer.gravity=0
         oPlayer.x=x-1
         oPlayer.y=y+6
-        oPlayer.Contact="Hacking"
+        oPlayer.Contact=&quot;Hacking&quot;
         KeyControls=false
         MouseControls=false
     }
@@ -105,5 +117,9 @@ if oPlayer.sprite_index=sPlayerHack { //Dont over-animate
         sound_play(aDataSteal)
         MySoundPlayed=true
     }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

@@ -1,26 +1,36 @@
-<object><spriteName>sNoisemaker</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
-CrosslinkHighligh = 0;
-Descriptio = 0;
-Shard = 0;
-UseTi = 0;
-fo = 0;
-i = 0;
-instance_creat = 0;
-instance_destro = 0;
-rando = 0;
-sound_pla = 0;
-InitialiseElectronics()
+<object>
+  <spriteName>sNoisemaker</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>InitialiseElectronics()
 ;
 // Set up outlines
 OutlineLeft=bbox_left
 OutlineRight=bbox_right
 OutlineBottom=bbox_bottom
 OutlineTop=bbox_top
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkHighlight(sNoisemaker)
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Activate=true { //We've not been used yet
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>CrosslinkHighlight(sNoisemaker)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if Activate=true { //We&#x27;ve not been used yet
 
     instance_create(x,y-5,oSuspiciousSound)
     sound_play(aGlassSmash)
@@ -37,7 +47,11 @@ OutlineTop=bbox_top
     
 }
 
-UseTip("Hold W: Pick up")
-Description("Link something to this, then activate it to make a loud noise.")
-</string></argument></arguments></action></event>
-</events></object>
+UseTip(&quot;Hold W: Pick up&quot;)
+Description(&quot;Link something to this, then activate it to make a loud noise.&quot;)
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

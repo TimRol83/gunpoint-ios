@@ -1,4 +1,4 @@
-for (i=0; i<instance_number(oGunman); i=i+1) {
+for (i=0; i<instance_number(oGunman) i=i+1) {
 
     Gunman=instance_find(oGunman,i)
     if Gunman.State="Guarding" && abs(Gunman.y-argument1)<64 && Gunman.Type!="Sniper" { //We only care about guards on the same floor

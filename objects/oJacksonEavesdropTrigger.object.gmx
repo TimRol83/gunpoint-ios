@@ -1,5 +1,16 @@
-<object><spriteName>sDoorOpenLeftIntex</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>oUncompletedObjective</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="4" ename="oPlayer"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>oPlayer.sprite_index=sPlayerEavesdrop
+<object>
+  <spriteName>sDoorOpenLeftIntex</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>oUncompletedObjective</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="4" enumb="0" ename="oPlayer">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>oPlayer.sprite_index=sPlayerEavesdrop
 oPlayer.image_index=0
 oPlayer.image_speed=0.3
 oPlayer.Facing=-1
@@ -7,7 +18,7 @@ with oPlayer {
     move_contact_solid(270,-1)
 }
 oPlayer.x=oPlayer.x+(bbox_left-oPlayer.bbox_left)+4
-Contact="Eavesdropping"
+Contact=&quot;Eavesdropping&quot;
 MouseControls=false
 KeyControls=false
 PlayerCollision=false
@@ -15,24 +26,31 @@ oPlayer.speed=0
 oPlayer.gravity=0
 instance_create(x,y,oDialogueJackson)
 instance_destroy()
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>OffScreenArro = 0;
-instance_creat = 0;
-instance_destro = 0;
-instance_exist = 0;
-move_contact_soli = 0;
-;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 SetupOutlines()
 OutlineBottom=bbox_bottom-3
-CreateDescriber("Get here to listen in on Jackson's conversation.")
+CreateDescriber(&quot;Get here to listen in on Jackson&#x27;s conversation.&quot;)
 Examined=false
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>OffScreenArrow()
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>OffScreenArrow()
 
 if instance_exists(oTutorial) {
     oTutorial.CompulsoryOutline=self.id
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

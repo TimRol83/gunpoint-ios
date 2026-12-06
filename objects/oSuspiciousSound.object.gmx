@@ -1,23 +1,20 @@
-<object><spriteName>sLaserSight</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CheckNearestGuar = 0;
-Floor = 0;
-FloorHeight = 0;
-NearestGuard = 0;
-Zone = 0;
-ZoneDown = 0;
-ZoneUp = 0;
-collision_lin = 0;
-fo = 0;
-instance_exist = 0;
-instance_fin = 0;
-instance_numbe = 0;
-instance_plac = 0;
-place_meetin = 0;
-;
+<object>
+  <spriteName>sLaserSight</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 for (i=0;i&lt;instance_number(oGunman);i=i+1) { //Make everyone turn to face it
         ThisGuard=instance_find(oGunman,i)
         if instance_exists(ThisGuard) {
-            if ThisGuard.State="Guarding" { //Only if they're not busy and nearby
+            if ThisGuard.State=&quot;Guarding&quot; { //Only if they&#x27;re not busy and nearby
                if x&lt;ThisGuard.x {ThisGuard.image_xscale=-1} else {ThisGuard.image_xscale=1}
             }
         }
@@ -33,8 +30,13 @@ for (i=0;i&lt;instance_number(oNoiseDetector);i=i+1) { //Make everyone turn to f
 if instance_exists(oRatings) {
     oRatings.Noise=oRatings.Noise+1
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Floor!=0 {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if Floor!=0 {exit}
 
 Zone=instance_place(x,y,oSoundZone)
 
@@ -44,7 +46,7 @@ if instance_exists(Zone) {
     ZoneDown=instance_place(Zone.x,Zone.y+FloorHeight,oSoundZone)
     Floor=Zone.y
     y=Zone.bbox_bottom-5 //Put myself high enough off the ground that guards can see how to get to me.
-    Zone.SoundHeard="Suspicious"
+    Zone.SoundHeard=&quot;Suspicious&quot;
 } else { exit }
 
 //Are there any guards at all?
@@ -54,12 +56,12 @@ if instance_exists(oGunman) {
     for (i=0;i&lt;instance_number(oGunman);i=i+1) { //Check every guard in the room
         ThisGuard=instance_find(oGunman,i)
         if instance_exists(ThisGuard) {
-            if place_meeting(ThisGuard.x,ThisGuard.y,oSoundZone) { //He's indoors
-                if ThisGuard.State="Guarding" or ThisGuard.State="Patrol" or ThisGuard.State="Switching" {
+            if place_meeting(ThisGuard.x,ThisGuard.y,oSoundZone) { //He&#x27;s indoors
+                if ThisGuard.State=&quot;Guarding&quot; or ThisGuard.State=&quot;Patrol&quot; or ThisGuard.State=&quot;Switching&quot; {
                     if (ThisGuard.Zone=Zone) { //Should probably check he has a clear route to it here
                         CheckNearestGuard()
                     } else if Zone.Stairs!=1 { //Or this floor has stairs
-                        //And he's on the floor above and can get to the stairs
+                        //And he&#x27;s on the floor above and can get to the stairs
                         if ZoneUp!=noone {
                             if ThisGuard.Zone=ZoneUp &amp;&amp; ZoneUp.Stairs!=1 {
                                 if !collision_line(ThisGuard.x,ThisGuard.y,ZoneUp.Stairs,ThisGuard.y,oBlockRoutes,false,true) {
@@ -68,7 +70,7 @@ if instance_exists(oGunman) {
                             }
                         } 
                         
-                        if ZoneDown!=noone { //Or he's on the floor below and can get to the stairs
+                        if ZoneDown!=noone { //Or he&#x27;s on the floor below and can get to the stairs
                              if ThisGuard.Zone=ZoneDown &amp;&amp; ZoneDown.Stairs!=1 {
                                 if !collision_line(ThisGuard.x,ThisGuard.y,ZoneDown.Stairs,ThisGuard.y,oBlockRoutes,false,true) {
                                     CheckNearestGuard()
@@ -84,8 +86,8 @@ if instance_exists(oGunman) {
     }
     
     if NearestGuard!=noone { 
-      if NearestGuard.Zone!=Zone or !collision_line(x,NearestGuard.y,NearestGuard.x,NearestGuard.y,oBlockRoutes,true,true) { //Don't do anything if we're ont he same floor but can't get there.
-        NearestGuard.SoundHeard="Suspicious" 
+      if NearestGuard.Zone!=Zone or !collision_line(x,NearestGuard.y,NearestGuard.x,NearestGuard.y,oBlockRoutes,true,true) { //Don&#x27;t do anything if we&#x27;re ont he same floor but can&#x27;t get there.
+        NearestGuard.SoundHeard=&quot;Suspicious&quot; 
 
         if NearestGuard.Floor=Floor {
             NearestGuard.DestinationX=x
@@ -94,9 +96,13 @@ if instance_exists(oGunman) {
         }
         NearestGuard.FinalDestination=self.id
         NearestGuard.DestinationY=Floor
-        NearestGuard.DestinationType="Sound"
+        NearestGuard.DestinationType=&quot;Sound&quot;
       }        
     }
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

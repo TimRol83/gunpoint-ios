@@ -4,11 +4,11 @@ BubbleY=argument1
 BubbleText=argument2
 
 if string(BubbleText)!="" { 
-    scr_set_halign(fa_center)
-    scr_set_font(global.fChoiceText)
+    draw_set_halign(fa_center)
+    draw_set_font(fChoiceText)
 
-    Width=scr_string_width_ext(BubbleText,18,800)
-    Height=scr_string_height_ext(BubbleText,18,800)
+    Width=string_width_ext(BubbleText,18,800)
+    Height=string_height_ext(BubbleText,18,800)
     
     Left=BubbleX-round(Width/2)-10
     Right=Left+Width+20
@@ -21,7 +21,7 @@ if string(BubbleText)!="" {
     draw_rectangle(Left,Top,Right,Bottom,false)
     draw_set_color(c_white) 
     draw_set_alpha(1)
-    scr_draw_text_ext(BubbleX,Top+5,BubbleText,18,800)
-    scr_set_halign(fa_left)
+    draw_text_ext(BubbleX,Top+5,BubbleText,18,800)
+    draw_set_halign(fa_left)
      
 }

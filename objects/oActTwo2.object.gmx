@@ -1,31 +1,24 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>64</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Bottom = 0;
-BubbleText = 0;
-BubbleX = 0;
-BubbleY = 0;
-Height = 0;
-Left = 0;
-Right = 0;
-Top = 0;
-Width = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_fon = 0;
-draw_text_ex = 0;
-floo = 0;
-strin = 0;
-string_height_ex = 0;
-string_width_ex = 0;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>BubbleX=x
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>64</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>BubbleX=x
 BubbleY=y
-BubbleText="Mission:   ActTwo2"
+BubbleText=&quot;Mission:   ActTwo2&quot;
 
-if string(BubbleText)!="" { 
-scr_set_font(global.fTutorial)
+if string(BubbleText)!=&quot;&quot; { 
+draw_set_font(fTutorial)
 
-    Width=scr_string_width_ext(BubbleText,global.LineGap,600)+global.TextMargin
-    Height=scr_string_height_ext(BubbleText,global.LineGap,600)
+    Width=string_width_ext(BubbleText,global.LineGap,600)+global.TextMargin
+    Height=string_height_ext(BubbleText,global.LineGap,600)
     Left=floor(BubbleX-Width/2)
     Right=floor(BubbleX+Width/2)
     Bottom=floor(BubbleY+Height/2)
@@ -37,8 +30,12 @@ scr_set_font(global.fTutorial)
     draw_set_alpha(1)
    //draw_roundrect(Left,Top,Right,Bottom,true);//Border
     //Text
-   scr_draw_text_ext(Left+10,Top,BubbleText,global.LineGap,global.MaxTextWidth);
+   draw_text_ext(Left+10,Top,BubbleText,global.LineGap,global.MaxTextWidth);
    
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

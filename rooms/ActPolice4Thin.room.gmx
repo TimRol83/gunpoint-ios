@@ -1,15 +1,31 @@
-<room><caption></caption><width>1920</width><height>1200</height><vsnap>16</vsnap><hsnap>16</hsnap><isometric>0</isometric><speed>60</speed><persistent>0</persistent><colour>1379853</colour><showcolour>-1</showcolour><code>SetMusicTo(mIntruder)
+<room>
+  <caption></caption>
+  <width>1920</width>
+  <height>1200</height>
+  <vsnap>16</vsnap>
+  <hsnap>16</hsnap>
+  <isometric>0</isometric>
+  <speed>60</speed>
+  <persistent>0</persistent>
+  <colour>1379853</colour>
+  <showcolour>-1</showcolour>
+  <code>SetMusicTo(mIntruder)
 SetNextLevelTo(ActPolice4Debrief)
 
-oRatings.ClientPreference="Witnesses"
+oRatings.ClientPreference=&quot;Witnesses&quot;
 
 global.ActPolice4Completed=CompleteMission(global.ActPolice4Completed)
 global.ActPolice5Completed=EnableMission(global.ActPolice5Completed)
 
-Contact="Down"
+Contact=&quot;Down&quot;
 KeyControls=true
 MouseControls=true
-</code><enableViews>-1</enableViews><clearViewBackground>-1</clearViewBackground><clearDisplayBuffer>-1</clearDisplayBuffer><makerSettings><isSet>0</isSet><w>0</w><h>0</h><showGrid>0</showGrid><showObjects>0</showObjects><showTiles>0</showTiles><showBackgrounds>0</showBackgrounds><showForegrounds>0</showForegrounds><showViews>0</showViews><deleteUnderlyingObj>0</deleteUnderlyingObj><deleteUnderlyingTiles>0</deleteUnderlyingTiles><page>0</page><xoffset>0</xoffset><yoffset>0</yoffset></makerSettings><backgrounds>
+</code>
+  <enableViews>-1</enableViews>
+  <clearViewBackground>-1</clearViewBackground>
+  <clearDisplayBuffer>-1</clearDisplayBuffer>
+  <makerSettings><isSet>0</isSet><w>0</w><h>0</h><showGrid>0</showGrid><showObjects>0</showObjects><showTiles>0</showTiles><showBackgrounds>0</showBackgrounds><showForegrounds>0</showForegrounds><showViews>0</showViews><deleteUnderlyingObj>0</deleteUnderlyingObj><deleteUnderlyingTiles>0</deleteUnderlyingTiles><page>0</page><xoffset>0</xoffset><yoffset>0</yoffset></makerSettings>
+  <backgrounds>
     <background visible="0" foreground="0" name="bEastPoint0" x="0" y="184" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
     <background visible="0" foreground="0" name="bEastPoint1" x="0" y="184" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
     <background visible="0" foreground="0" name="bEastPoint2" x="0" y="184" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
@@ -18,180 +34,19 @@ MouseControls=true
     <background visible="0" foreground="0" name="bEastPoint1Cross" x="0" y="184" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
     <background visible="0" foreground="0" name="bEastPoint2Cross" x="0" y="184" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
     <background visible="0" foreground="0" name="bEastTrainCross" x="0" y="184" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-</backgrounds><views>
-    <view visible="-1" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1080" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-</views><instances>
-    <instance objName="oSoundZone" x="256" y="896" name="inst_116353" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oSoundZone" x="256" y="736" name="inst_116354" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oSoundZone" x="256" y="576" name="inst_116355" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oSoundZone" x="256" y="416" name="inst_116356" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oLightness" x="256" y="416" name="inst_116357" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oLightness" x="256" y="576" name="inst_116358" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oLightness" x="256" y="736" name="inst_116359" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oLightness" x="256" y="896" name="inst_116360" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oApartment" x="896" y="352" name="inst_116095" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="0" y="832" name="inst_116218" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="0" y="672" name="inst_116219" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="0" y="512" name="inst_116220" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="0" y="352" name="inst_116221" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="64" y="352" name="inst_116228" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="128" y="352" name="inst_116229" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="192" y="352" name="inst_116230" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="256" y="352" name="inst_116231" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="320" y="352" name="inst_116232" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="384" y="352" name="inst_116233" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="448" y="352" name="inst_116234" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="64" y="512" name="inst_116235" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="128" y="512" name="inst_116236" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="192" y="512" name="inst_116237" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="256" y="512" name="inst_116238" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="320" y="512" name="inst_116239" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="384" y="512" name="inst_116240" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="448" y="512" name="inst_116241" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="64" y="672" name="inst_116242" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="128" y="672" name="inst_116243" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="192" y="672" name="inst_116244" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="256" y="672" name="inst_116245" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="320" y="672" name="inst_116246" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="384" y="672" name="inst_116247" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="448" y="672" name="inst_116248" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="64" y="832" name="inst_116249" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="128" y="832" name="inst_116250" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="192" y="832" name="inst_116251" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="256" y="832" name="inst_116252" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="320" y="832" name="inst_116253" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="384" y="832" name="inst_116254" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWall" x="448" y="832" name="inst_116255" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oTXWall" x="0" y="992" name="inst_116258" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oTXWall" x="64" y="992" name="inst_116259" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oTXWall" x="128" y="992" name="inst_116260" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oTXWall" x="192" y="992" name="inst_116261" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oTXWall" x="256" y="992" name="inst_116262" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oTXWall" x="320" y="992" name="inst_116263" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oTXWall" x="384" y="992" name="inst_116264" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oTXWall" x="448" y="992" name="inst_116265" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeLogo" x="192" y="672" name="inst_116296" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeSofaChairs" x="352" y="768" name="inst_116294" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeSofaChairs" x="64" y="768" name="inst_116297" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDesk" x="224" y="448" name="inst_116306" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeDesks2" x="256" y="512" name="inst_116308" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeDesks2" x="120" y="512" name="inst_116309" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oPlantLarge" x="288" y="416" name="inst_116314" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oPlantMedium" x="192" y="416" name="inst_116315" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFilingCabinet" x="448" y="416" name="inst_116316" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFilingCabinet" x="432" y="416" name="inst_116317" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeMissile" x="288" y="832" name="inst_116370" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeConferenceTable" x="-48" y="832" name="inst_116373" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oStairsGeneric" x="80" y="608" name="inst_116385" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oStairsGeneric" x="80" y="448" name="inst_116386" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindowFrame" x="1520" y="352" name="inst_116116" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindowFrame" x="1520" y="512" name="inst_116117" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindowFrameLeft" x="896" y="512" name="inst_116204" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindowFrame" x="496" y="832" name="inst_116270" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindowFrame" x="496" y="672" name="inst_116271" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindowFrame" x="496" y="512" name="inst_116272" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindowFrame" x="496" y="352" name="inst_116273" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oMasterLightRooke" x="256" y="832" name="inst_116288" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oMasterLightRooke" x="256" y="672" name="inst_116289" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oMasterLightRooke" x="256" y="512" name="inst_116310" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oMasterLightRooke" x="256" y="352" name="inst_116311" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oLightSwitch" x="40" y="768" name="inst_116383" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oLightSwitch" x="152" y="448" name="inst_116384" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWallLight" x="112" y="752" name="inst_116290" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oRookeWallLight" x="384" y="752" name="inst_116291" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oLaptop" x="248" y="444" name="inst_116307" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oPatrol" x="440" y="928" name="inst_116343" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oSubwayGeneric" x="1896" y="1168" name="inst_116376" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oShippingReceiptObjective" x="1472" y="608" name="inst_116380" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oAlarm" x="400" y="448" name="inst_116313" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorOpenRooke" x="1152" y="592" name="inst_116202" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorOpenRooke" x="1280" y="592" name="inst_116203" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorOpenRooke" x="424" y="592" name="inst_116302" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockDoorWall" x="1520" y="992" name="inst_116102" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockDoorWall" x="1272" y="832" name="inst_116103" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockDoorWall" x="1144" y="832" name="inst_116104" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockDoorWall" x="1272" y="672" name="inst_116105" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockDoorWall" x="1144" y="672" name="inst_116106" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockDoorWall" x="1272" y="512" name="inst_116107" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockDoorWall" x="1144" y="512" name="inst_116108" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockDoorWall" x="1144" y="352" name="inst_116109" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockDoorWall" x="1272" y="352" name="inst_116110" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oEnforcer" x="480" y="768" name="inst_116278" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oEnforcer" x="440" y="928" name="inst_116279" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oEnforcer" x="384" y="608" name="inst_116298" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorWallLight" x="416" y="512" name="inst_116300" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorWallLight" x="0" y="352" name="inst_116318" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorWallLight" x="0" y="512" name="inst_116319" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorWallLight" x="0" y="672" name="inst_116320" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorWallLight" x="160" y="832" name="inst_116325" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oPlayer" x="8" y="1088" name="inst_116375" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oGroundPavement" x="1856" y="1120" name="inst_115592" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oGroundPavement" x="1600" y="1120" name="inst_115593" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oGroundPavement" x="1344" y="1120" name="inst_115594" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oGroundPavement" x="1088" y="1120" name="inst_115595" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oGroundPavement" x="832" y="1120" name="inst_116210" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oGroundPavement" x="576" y="1120" name="inst_116211" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oGroundPavement" x="320" y="1120" name="inst_116212" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oGroundPavement" x="64" y="1120" name="inst_116213" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oGroundPavement" x="-192" y="1120" name="inst_116214" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloor640" x="896" y="1120" name="inst_116189" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloor640" x="896" y="960" name="inst_116190" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloor640" x="896" y="800" name="inst_116191" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloor640" x="896" y="640" name="inst_116192" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloor640" x="896" y="480" name="inst_116193" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloor640" x="896" y="320" name="inst_116194" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloorWideLight" x="0" y="960" name="inst_116223" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloorWideLight" x="0" y="800" name="inst_116224" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloorWideLight" x="0" y="640" name="inst_116225" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloorWideLight" x="0" y="480" name="inst_116226" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oFloorWideLight" x="0" y="320" name="inst_116227" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockWall" x="1520" y="672" name="inst_116114" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockWall" x="1520" y="832" name="inst_116115" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockWall" x="896" y="352" name="inst_116206" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockWall" x="896" y="672" name="inst_116207" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockWall" x="896" y="832" name="inst_116208" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlockWall" x="896" y="992" name="inst_116215" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="1528" y="1072" name="inst_116118" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="1280" y="912" name="inst_116119" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="1152" y="912" name="inst_116120" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="1152" y="752" name="inst_116123" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="1280" y="752" name="inst_116124" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="1152" y="432" name="inst_116127" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="1280" y="432" name="inst_116128" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="8" y="752" name="inst_116321" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="8" y="592" name="inst_116322" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="8" y="432" name="inst_116323" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDoorRooke" x="168" y="912" name="inst_116324" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oMetalDetector" x="240" y="912" name="inst_116281" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindow" x="1536" y="384" name="inst_116112" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindow" x="512" y="704" name="inst_116274" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindow" x="512" y="864" name="inst_116275" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindow" x="512" y="544" name="inst_116276" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindow" x="512" y="384" name="inst_116277" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oWindowLeft" x="896" y="544" name="inst_116299" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oCameraLeft" x="496" y="352" name="inst_116312" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlueCircuit" x="168" y="912" name="inst_116326" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlueCircuit" x="8" y="752" name="inst_116327" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlueCircuit" x="8" y="592" name="inst_116328" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlueCircuit" x="8" y="432" name="inst_116329" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oBlueCircuit" x="1528" y="1072" name="inst_116362" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDarkness" x="1216" y="1056" name="inst_116130" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDarkness" x="1216" y="896" name="inst_116131" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDarkness" x="1216" y="736" name="inst_116132" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDarkness" x="1216" y="416" name="inst_116133" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="oDarkness" x="256" y="1056" name="inst_116266" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="o640" x="1216" y="416" name="inst_116196" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="o640" x="1216" y="576" name="inst_116197" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="o640" x="1216" y="736" name="inst_116198" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="o640" x="1216" y="896" name="inst_116199" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-    <instance objName="o640" x="1216" y="1056" name="inst_116200" locked="0" code="" scaleX="1" scaleY="1" colour="4294967295" rotation="0"/>
-</instances><tiles>
-
-</tiles><PhysicsWorld>0</PhysicsWorld><PhysicsWorldTop>0</PhysicsWorldTop><PhysicsWorldLeft>0</PhysicsWorldLeft><PhysicsWorldRight>1024</PhysicsWorldRight><PhysicsWorldBottom>768</PhysicsWorldBottom><PhysicsWorldGravityX>0</PhysicsWorldGravityX><PhysicsWorldGravityY>10</PhysicsWorldGravityY><PhysicsWorldPixToMeters>0.100000001490116</PhysicsWorldPixToMeters></room>
+  </backgrounds>
+  <views>
+    <view visible="-1" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+  </views>
+  <instances>
+  </instances>
+  <tiles/>
+  <PhysicsWorld>0</PhysicsWorld>
+</room>

@@ -4,10 +4,10 @@ BubbleY=argument1;
 BubbleText=argument2;
 
 if string(BubbleText)!="" { 
-    scr_set_font(global.fMissionText)
+    draw_set_font(fMissionText)
 
-    Width=scr_string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
-    Height=scr_string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)*1.1
+    Width=string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
+    Height=string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)*1.1
     Left=floor(BubbleX-50)
     Right=floor(BubbleX+50)
     Bottom=floor(BubbleY+Height/2)+5
@@ -18,6 +18,6 @@ if string(BubbleText)!="" {
    draw_set_color(c_white)
     draw_set_alpha(1)
     //Text
-   scr_draw_text_ext(Left+10,Top,BubbleText,global.LineGap,global.MaxTextWidth)
+   draw_text_ext(Left+10,Top,BubbleText,global.LineGap,global.MaxTextWidth)
    
 }

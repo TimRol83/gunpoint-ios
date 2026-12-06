@@ -1,4 +1,22 @@
-<sprite><type>0</type><xorig>23</xorig><yorigin>11</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>19</bbox_left><bbox_right>27</bbox_right><bbox_top>18</bbox_top><bbox_bottom>26</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+<sprite>
+  <xorig>23</xorig>
+  <yorigin>11</yorigin>
+  <colkind>1</colkind>
+  <coltolerance>0</coltolerance>
+  <sepmasks>0</sepmasks>
+  <bboxmode>0</bboxmode>
+  <bbox_left>19</bbox_left>
+  <bbox_right>27</bbox_right>
+  <bbox_top>18</bbox_top>
+  <bbox_bottom>26</bbox_bottom>
+  <HTile>0</HTile>
+  <VTile>0</VTile>
+  <TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups>
+  <For3D>0</For3D>
+  <width>47</width>
+  <height>27</height>
+  <frames>
     <frame index="0">images\sPounceNullBackup_0.png</frame>
     <frame index="1">images\sPounceNullBackup_1.png</frame>
-</frames></sprite>
+  </frames>
+</sprite>

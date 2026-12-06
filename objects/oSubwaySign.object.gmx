@@ -1,35 +1,41 @@
-<object><spriteName>sSubway</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>BossDesk = 0;
-CompleteLeve = 0;
-Descriptio = 0;
-ImportantTutoria = 0;
-RestoreOwnedGadget = 0;
-fo = 0;
-i = 0;
-instance_exist = 0;
-instance_fin = 0;
-instance_numbe = 0;
+<object>
+  <spriteName>sSubway</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
 ;
 ;
 ;
 ;
 ;
-;
-if global.Editing=false { instance_create(x,y,oSubwayFront) } //Don't do this in editor mode
+if global.Editing=false { instance_create(x,y,oSubwayFront) } //Don&#x27;t do this in editor mode
 // Set up outlines
 OutlineLeft=bbox_left
 OutlineRight=bbox_right
 OutlineBottom=bbox_bottom
 OutlineTop=bbox_top
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Dead=true {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Dead=true {exit}
 
 if x-oPlayer.x&lt;200 {
 
     global.LevelComplete=true
 
-    for (i=0; i&lt;instance_number(oBossDesk); i=i+1) {
+    for (i=0; i&lt;instance_number(oBossDesk) i=i+1) {
         BossDesk=instance_find(oBossDesk,i)
         if BossDesk.sprite_index=BossDesk.OnSprite { global.LevelComplete=false } //If any boss desks remain unused, level is not complete
     }
@@ -45,7 +51,7 @@ if x-oPlayer.x&lt;200 {
         if oHightower.sprite_index!=sHightowerLiftExit { global.LevelComplete=true }
     }
     
-    if global.LevelComplete=false { ImportantTutorial("Main objectives not complete.",120,5) }
+    if global.LevelComplete=false { ImportantTutorial(&quot;Main objectives not complete.&quot;,120,5) }
     
     if oPlayer.x &gt; room_width-20 { //Jumping off the edge of the level here
   
@@ -55,7 +61,7 @@ if x-oPlayer.x&lt;200 {
                 oPlayer.hspeed=0
                 oPlayer.DesiredSpeed=0
                 
-            } else if Contact!="None" or oPlayer.bbox_left&gt;room_width { //If we're jumping, wait till we're off-screen before ending.
+            } else if Contact!=&quot;None&quot; or oPlayer.bbox_left&gt;room_width { //If we&#x27;re jumping, wait till we&#x27;re off-screen before ending.
             
                 if oPlayer.GadgetTest=true or room=Editor {
                     RestoreOwnedGadgets()
@@ -74,6 +80,10 @@ if x-oPlayer.x&lt;200 {
     
 }
 
-Description("The subway - head over here when you're done with the level.")
-</string></argument></arguments></action></event>
-</events></object>
+Description(&quot;The subway - head over here when you&#x27;re done with the level.&quot;)
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

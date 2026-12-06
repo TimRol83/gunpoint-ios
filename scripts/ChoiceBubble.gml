@@ -4,11 +4,11 @@ BubbleY=argument1
 BubbleText=argument2
 
 if string(BubbleText)!="" { 
-    scr_set_halign(fa_left)
-    scr_set_font(global.fChoiceText)
+    draw_set_halign(fa_left)
+    draw_set_font(fChoiceText)
 
-    Width=scr_string_width_ext(BubbleText,18,800)
-    Height=scr_string_height_ext(BubbleText,18,800)
+    Width=string_width_ext(BubbleText,18,800)
+    Height=string_height_ext(BubbleText,18,800)
     
     Left=BubbleX-5
     Right=BubbleX+Width+13
@@ -17,7 +17,7 @@ if string(BubbleText)!="" {
     
     Hover=false
  
-    if mouse_x > Left && mouse_x < Right && mouse_y > (Top - 6) && mouse_y < (Bottom + 6) { Hover=true }//Cursor over option 
+    if mouse_x > Left && mouse_x < Right && mouse_y > Top && mouse_y < Bottom { Hover=true }//Cursor over option 
     
     if Hover=true {
         
@@ -28,7 +28,7 @@ if string(BubbleText)!="" {
         } else {
             OptionColour=make_color(100,100,100)
         }
-        if ((mouse_check_button(mb_left) || mouse_check_button_pressed(mb_left)) && _tap_cd <= 0) { _tap_cd = 15; 
+        if mouse_check_button_released(mb_left) { 
               if BubbleText=EndCallText {  
                 ReallyFadeAllLoops(1)       
                 if room=ActTwo1Brief && global.Demo=true {
@@ -58,6 +58,6 @@ if string(BubbleText)!="" {
     draw_rectangle(Left,Top,Right,Bottom,false)
     draw_set_color(c_white) 
     draw_set_alpha(1)
-    scr_draw_text_ext(Left+10,Top+5,BubbleText,18,800)
+    draw_text_ext(Left+10,Top+5,BubbleText,18,800)
      
 }

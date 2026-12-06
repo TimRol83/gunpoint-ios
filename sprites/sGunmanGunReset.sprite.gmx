@@ -1,4 +1,21 @@
-<sprite><type>0</type><xorig>25</xorig><yorigin>25</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>19</bbox_left><bbox_right>31</bbox_right><bbox_top>11</bbox_top><bbox_bottom>50</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+<sprite>
+  <xorig>25</xorig>
+  <yorigin>25</yorigin>
+  <colkind>1</colkind>
+  <coltolerance>0</coltolerance>
+  <sepmasks>0</sepmasks>
+  <bboxmode>0</bboxmode>
+  <bbox_left>19</bbox_left>
+  <bbox_right>31</bbox_right>
+  <bbox_top>11</bbox_top>
+  <bbox_bottom>50</bbox_bottom>
+  <HTile>0</HTile>
+  <VTile>0</VTile>
+  <TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups>
+  <For3D>0</For3D>
+  <width>51</width>
+  <height>51</height>
+  <frames>
     <frame index="0">images\sGunmanGunReset_0.png</frame>
     <frame index="1">images\sGunmanGunReset_1.png</frame>
     <frame index="2">images\sGunmanGunReset_2.png</frame>
@@ -24,4 +41,5 @@
     <frame index="22">images\sGunmanGunReset_22.png</frame>
     <frame index="23">images\sGunmanGunReset_23.png</frame>
     <frame index="24">images\sGunmanGunReset_24.png</frame>
-</frames></sprite>
+  </frames>
+</sprite>

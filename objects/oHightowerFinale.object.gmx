@@ -1,20 +1,16 @@
-<object><spriteName>sHightowerIdle</spriteName><solid>0</solid><visible>0</visible><depth>-65</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>ChangeSpriteT = 0;
-DrawSpriteDarkInCrosslin = 0;
-KillPlaye = 0;
-NearestFreeSpotVertica = 0;
-PounceSpeed = 0;
-PreserveBotto = 0;
-PunchSoundPlayed = 0;
-RestoreBotto = 0;
-XOffset = 0;
-collision_lin = 0;
-floo = 0;
-place_meetin = 0;
-sound_pla = 0;
-PunchLimit = 0;
-Punches = 0;
-;
+<object>
+  <spriteName>sHightowerIdle</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>-65</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 MyStairs=instance_nearest(x,y,oStairsGeneric)
 MyWindow=instance_nearest(x,y,oWindowLeft)
 MyWindowX=0
@@ -27,10 +23,20 @@ if global.SidedWithRooke=false {
 ;
 ;
 ;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>DrawSpriteDarkInCrosslink()
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if sprite_index=sHightowerCrouch { //Poised to pounce
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>DrawSpriteDarkInCrosslink()
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if sprite_index=sHightowerCrouch { //Poised to pounce
 
     if oPlayer.visible { //Player is here //Potential bug if a guard is taking the stairs at the same time - probably impossible
         sprite_index=sHightowerLeap
@@ -49,12 +55,12 @@ if global.SidedWithRooke=false {
 
     if collision_line(xprevious,yprevious,x,y,oPlayer,false,true) {
     
-        Contact="Tackled"
+        Contact=&quot;Tackled&quot;
         XOffset=x-oPlayer.x-35
         
     }
         
-    if Contact="Tackled" &amp;&amp; hspeed=PounceSpeed &amp;&amp; x&lt;MyWindowX { //Don't reduce speed if we didn't hit him, that way we'll fly off the screen.
+    if Contact=&quot;Tackled&quot; &amp;&amp; hspeed=PounceSpeed &amp;&amp; x&lt;MyWindowX { //Don&#x27;t reduce speed if we didn&#x27;t hit him, that way we&#x27;ll fly off the screen.
         
         hspeed=-4
         
@@ -78,7 +84,7 @@ if global.SidedWithRooke=false {
         }
         
         if global.Dead=true {
-            ChangeSpriteTo(sHightowerLand,"Left","Bottom")
+            ChangeSpriteTo(sHightowerLand,&quot;Left&quot;,&quot;Bottom&quot;)
             NearestFreeSpotVertical()
             image_index=0
             image_speed=0
@@ -87,7 +93,7 @@ if global.SidedWithRooke=false {
         oPlayer.y=y
         oPlayer.sprite_index=sPlayerPinned
         oPlayer.image_speed=0
-        Contact="Struggling"
+        Contact=&quot;Struggling&quot;
         KeyControls=false
         MouseControls=false
         oPlayer.visible=true
@@ -105,7 +111,7 @@ if global.SidedWithRooke=false {
         
         oPlayer.x=x
         oPlayer.y=y
-        Contact="Struggling"
+        Contact=&quot;Struggling&quot;
         KeyControls=false
         MouseControls=false
         oPlayer.speed=0
@@ -141,7 +147,7 @@ if global.SidedWithRooke=false {
 } else if sprite_index=sHightowerIdle { //Waiting
 
     if oPlayer.alarm[11]&gt;-1 {
-        if place_meeting(MyStairs.x,oPlayer.StairExitY,MyStairs) { //If the player's heading to my stairs
+        if place_meeting(MyStairs.x,oPlayer.StairExitY,MyStairs) { //If the player&#x27;s heading to my stairs
             sprite_index=sHightowerCrouch
             sound_play(aHightowerCharge)
             image_speed=0.2
@@ -150,12 +156,16 @@ if global.SidedWithRooke=false {
         if !collision_line(x,y,oPlayer.x,oPlayer.y,oSolid,false,true) {
             if !collision_line(x,y,oPlayer.x,oPlayer.y,oGlass,false,true) {
                 sprite_index=sHightowerCrouch
-                if oPlayer.x&gt;x { PounceSpeed=-12 } //If he's surprised us, jump off screen as fast as poss.
+                if oPlayer.x&gt;x { PounceSpeed=-12 } //If he&#x27;s surprised us, jump off screen as fast as poss.
                 image_speed=0.5
             }
         }
     }
 
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

@@ -1,20 +1,41 @@
-<object><spriteName>sDoorOpenLeftIntex</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>MySwitch=instance_nearest(oGesslerController.x,y,oLightSwitch)
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Don't look for Gessler's door too early
+<object>
+  <spriteName>sDoorOpenLeftIntex</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>MySwitch=instance_nearest(oGesslerController.x,y,oLightSwitch)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Don&#x27;t look for Gessler&#x27;s door too early
 ;
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oPlayer"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if instance_exists(MySwitch) {
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oPlayer">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if instance_exists(MySwitch) {
     MySwitch.Activate=true
     oGesslerController.sprite_index=sGesslerPress
     oGesslerController.image_index=0
     oGesslerController.image_speed=0.3    
     oGesslerController.alarm[2]=oGesslerController.image_number/0.3 //Gessler moves then
     oGesslerController.HoldOffOnFiring=true
-    MySwitch=noone //Don't trigger again
+    MySwitch=noone //Don&#x27;t trigger again
 }
 
-if oPlayer.sprite_index=sPlayerGatecrash &amp;&amp; !instance_exists(oGessler) &amp;&amp; oGesslerController.DealtWith=false { //We're in the player-collision event, that's why this is sane.
+if oPlayer.sprite_index=sPlayerGatecrash &amp;&amp; !instance_exists(oGessler) &amp;&amp; oGesslerController.DealtWith=false { //We&#x27;re in the player-collision event, that&#x27;s why this is sane.
     
     GesslerBecomesAttackable(1)
     
@@ -22,22 +43,30 @@ if oPlayer.sprite_index=sPlayerGatecrash &amp;&amp; !instance_exists(oGessler) &
 
 if instance_exists(oGessler) {
 
-    instance_destroy() //'Real' Gessler is out, he'll never press the button. Our work here must be done
+    instance_destroy() //&#x27;Real&#x27; Gessler is out, he&#x27;ll never press the button. Our work here must be done
     
 }
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>GesslerBecomesAttackabl = 0;
-GesslerDoor = 0;
-MySwitch = 0;
-instance_destro = 0;
-instance_exist = 0;
-instance_neares = 0;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
-;
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>GesslerDoor=oGesslerController.NearDoor
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>GesslerDoor=oGesslerController.NearDoor
 if instance_exists(GesslerDoor) &amp;&amp; alarm[1]=-1 {
-    if GesslerDoor.Open=true { instance_destroy() } //If the door's been opened, by me or anyone else, don't try to doorslam in future
+    if GesslerDoor.Open=true { instance_destroy() } //If the door&#x27;s been opened, by me or anyone else, don&#x27;t try to doorslam in future
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

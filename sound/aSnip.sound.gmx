@@ -1,1 +1,18 @@
-<sound><kind>0</kind><extension>.wav</extension><origname>sound\audio\Gunpoint - Snip - noisecollector__cigarcutter.wav</origname><effects>0</effects><volume><volume>0.83</volume></volume><pan>0.0</pan><bitRates><bitRate>192</bitRate></bitRates><sampleRates><sampleRate>44100</sampleRate></sampleRates><types><type>0</type></types><bitDepths><bitDepth>16</bitDepth></bitDepths><preload>-1</preload><data>Gunpoint - Snip - noisecollector__cigarcutter.wav</data><compressed>0</compressed><streamed>0</streamed><uncompressOnLoad>0</uncompressOnLoad></sound>
+<sound>
+  <kind>0</kind>
+  <extension>.wav</extension>
+  <origname>sound\audio\aSnip.wav</origname>
+  <effects>0</effects>
+  <volume><volume>1</volume></volume>
+  <pan>0</pan>
+  <bitRates><bitRate>192</bitRate></bitRates>
+  <sampleRates><sampleRate>44100</sampleRate></sampleRates>
+  <types><type>0</type></types>
+  <bitDepths><bitDepth>16</bitDepth></bitDepths>
+  <preload>-1</preload>
+  <data>aSnip.wav</data>
+  <compressed>0</compressed>
+  <streamed>0</streamed>
+  <uncompressOnLoad>0</uncompressOnLoad>
+  <soundGroup>-1</soundGroup>
+</sound>

@@ -1,13 +1,26 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>oMission</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>oMission</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
 ;
 ;
 ;
 // Brief
-MissionTitle="Rooke: Guarded"
-MissionText="
-The second backup from the cameras that caught you at the murder scene is on Proudmore Drive. Get in, wipe the data, get out."
-
-event_inherited();
-</string></argument></arguments></action></event>
-</events></object>
+MissionTitle=&quot;Rooke: Guarded&quot;
+MissionText=&quot;
+The second backup from the cameras that caught you at the murder scene is on Proudmore Drive. Get in, wipe the data, get out.&quot;
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

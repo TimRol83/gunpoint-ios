@@ -1,30 +1,36 @@
-<object><spriteName>sMasterLight</spriteName><solid>0</solid><visible>-1</visible><depth>128</depth><persistent>0</persistent><parentName>oCrosslinkables</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="11"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if oInventory.Selection=2 {
+<object>
+  <spriteName>sMasterLight</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>128</depth>
+  <persistent>0</persistent>
+  <parentName>oCrosslinkables</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="11">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if oInventory.Selection=2 {
     alarm[11]=30
 }
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
-ActivateTarge = 0;
-CrosslinkHighligh = 0;
-Darkness = 0;
-Descriptio = 0;
-NewDarkness = 0;
-OffSprite = 0;
-OnSprite = 0;
-SpriteCrosslink = 0;
-Tampe = 0;
-instance_creat = 0;
-instance_destro = 0;
-instance_exist = 0;
-wit = 0;
-;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="9">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
 InitialiseElectronics()
-Name="a light"
-ConnectFromText="This light will activate"
-On = true;
+Name=&quot;a light&quot;
+ConnectFromText=&quot;This light will activate&quot;
 if place_meeting(x,y,oDarkness) { 
     On=false 
     sprite_index=sMasterLightOff
@@ -32,12 +38,20 @@ if place_meeting(x,y,oDarkness) {
 ;
 ;
 ;
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkHighlight(SpriteCrosslink)
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Activate=true {
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>CrosslinkHighlight(SpriteCrosslink)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if Activate=true {
     if instance_exists(Darkness) {
         if Darkness.object_index=oDarkness { 
             NewDarkness=instance_create(Darkness.x,Darkness.y,oLightness)
@@ -59,7 +73,11 @@ event_inherited();
 
 if On=true { sprite_index=OnSprite } else { sprite_index=OffSprite }
 if oInventory.Selection=2 {
-    Description("A light. Turns on or off when activated.")
+    Description(&quot;A light. Turns on or off when activated.&quot;)
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

@@ -1,3 +1,12 @@
-<object><spriteName>sWindowFrameLeft</spriteName><solid>0</solid><visible>-1</visible><depth>128</depth><persistent>0</persistent><parentName>oWindowFrame</parentName><maskName>&lt;undefined&gt;</maskName><events>
-
-</events></object>
+<object>
+  <spriteName>sWindowFrameLeft</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>128</depth>
+  <persistent>0</persistent>
+  <parentName>oWindowFrame</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

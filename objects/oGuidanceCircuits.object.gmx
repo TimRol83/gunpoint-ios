@@ -1,22 +1,30 @@
-<object><spriteName>sCircuitBoxGuidance</spriteName><solid>0</solid><visible>0</visible><depth>99999999</depth><persistent>0</persistent><parentName>oGuidance</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>BubbleX = 0;
-BubbleY = 0;
-GuidanceBubbl = 0;
-action_inherite = 0;
-place_meetin = 0;
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>oTutorial.Text=""
+<object>
+  <spriteName>sCircuitBoxGuidance</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>99999999</depth>
+  <persistent>0</persistent>
+  <parentName>oGuidance</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>oTutorial.Text=&quot;&quot;
 oTutorial.Priority=10
 
 BubbleX=x
 BubbleY=y
-GuidanceBubble(sCircuitBoxGuidance,"Get to the green circuit box and use it.#
-You'll be able to rewire things on the green circuit.#
-Devices on different coloured circuits can't be linked to each other.",425)
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+GuidanceBubble(sCircuitBoxGuidance,&quot;Get to the green circuit box and use it.#
+You&#x27;ll be able to rewire things on the green circuit.#
+Devices on different coloured circuits can&#x27;t be linked to each other.&quot;,425)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
 if visible=false {
     if place_meeting(x,y,oPlayer) { visible=true }
 }
@@ -24,5 +32,9 @@ if visible=false {
 if oCircuitBoxGreen.Scanned=true &amp;&amp; alarm[0]=-1 {
     alarm[0]=30
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

@@ -1,35 +1,43 @@
-<object><spriteName>sPrankBattery</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Cold = 0;
-CrosslinkSprit = 0;
-Descriptio = 0;
-DiceRoll = 0;
-MyPower = 0;
-Prank = 0;
-TempPower = 0;
-TheseThingsAreClos = 0;
-Trans = 0;
-draw_tex = 0;
-instance_destro = 0;
-sound_pla = 0;
-strin = 0;
-OutlineLeft=bbox_left
+<object>
+  <spriteName>sPrankBattery</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>OutlineLeft=bbox_left
 OutlineRight=bbox_right
 OutlineBottom=bbox_bottom
 OutlineTop=bbox_top
-CreateDescriber("A battery. Restores some of the power that your gadgets use.")
+CreateDescriber(&quot;A battery. Restores some of the power that your gadgets use.&quot;)
 ;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkSprite(sBatteryCrosslink)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>CrosslinkSprite(sBatteryCrosslink)
 
 exit
 
 //This was for debug, cna lose it now
 if alarm[0]=-1 {
     
-scr_draw_text(x,y,string(Cold)+" running total " + string(Trans+Prank+Cold) + " Random: " + string(DiceRoll))
+draw_text(x,y,string(Cold)+&quot; running total &quot; + string(Trans+Prank+Cold) + &quot; Random: &quot; + string(DiceRoll))
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Description("A battery: restores 25% of the charge that your gadgets use.")
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>Description(&quot;A battery: restores 25% of the charge that your gadgets use.&quot;)
 
 if TheseThingsAreClose(oPlayer,self.id,10) {
     
@@ -42,7 +50,7 @@ if TheseThingsAreClose(oPlayer,self.id,10) {
     
     if global.Power&gt;=global.PowerMax {
         global.Power=global.PowerMax
-        oTutorial.Text="Fully charged."
+        oTutorial.Text=&quot;Fully charged.&quot;
         oTutorial.alarm[0]=30
         oTutorial.Priority=1
     }
@@ -50,5 +58,9 @@ if TheseThingsAreClose(oPlayer,self.id,10) {
     if MyPower&lt;=0 { instance_destroy() }
     
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

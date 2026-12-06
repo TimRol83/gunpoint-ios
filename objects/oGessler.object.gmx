@@ -1,17 +1,16 @@
-<object><spriteName>sGessler</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>oGunman</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Gunpoint = 0;
-ShootingSprite = 0;
-WalkingSprite = 0;
-action_inherite = 0;
-instance_creat = 0;
-instance_exist = 0;
-event_inherited();
-Cautious = 0;
-Cocked = 0;
-StandingSprite = 0;
-State = 0;
-Surrendered = 0;
-action_inherited();
+<object>
+  <spriteName>sGessler</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>oGunman</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
 ;
 ;
 // Sprites
@@ -39,11 +38,14 @@ with MyGun { instance_destroy() }
 MyGun=oGesslerController.MyGun
 MyGun.Owner=self.id
     SetupOutlines()
-MyDescriber.MyDescription="Fritz Gessler, Intex CEO. Kill or incapacitate."
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+MyDescriber.MyDescription=&quot;Fritz Gessler, Intex CEO. Kill or incapacitate.&quot;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
 if Gunpoint=true &amp;&amp; (sprite_index=WalkingSprite or sprite_index=ShootingSprite) {
 
     if !instance_exists(oDialogueGessler) { instance_create(x,y,oDialogueGessler) }
@@ -71,5 +73,9 @@ if Surrendered=true {
     }
 
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

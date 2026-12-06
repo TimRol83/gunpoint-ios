@@ -1,33 +1,16 @@
-<object><spriteName>sPlayerShot</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Debu = 0;
-DebugText = 0;
-FallingSprite = 0;
-GlassBrokenB = 0;
-GlassCollision = 0;
-LessOldX = 0;
-LessOldY = 0;
-NearestFreeSpotHorizonta = 0;
-NearestFreeSpotVertica = 0;
-NearestFreeSpotVerticalDesperat = 0;
-OldDebugText = 0;
-OldX = 0;
-OldY = 0;
-PreserveBotto = 0;
-PreserveLef = 0;
-PreserveRigh = 0;
-RestoreBotto = 0;
-RestoreLef = 0;
-RestoreRigh = 0;
-RollingDebugText = 0;
-instance_exist = 0;
-instance_plac = 0;
-move_contact_soli = 0;
-place_meetin = 0;
-roun = 0;
-sound_pla = 0;
-strin = 0;
-CorpseCollision = 0;
-//MyDot=instance_create(x,y,oTestDot)
+<object>
+  <spriteName>sPlayerShot</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>//MyDot=instance_create(x,y,oTestDot)
 
 if instance_exists(oStairArrive) { with oStairArrive {instance_destroy()} }
 if instance_exists(oStairArrive) { with oStairEnter {instance_destroy()} }
@@ -36,18 +19,28 @@ if instance_exists(oStairArrive) { with oStairEnter {instance_destroy()} }
 ;
 ;
 ;
-</string></argument></arguments></action></event>
-    <event eventtype="7" enumb="7"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>image_index=image_number-1
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="7" enumb="7">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>image_index=image_number-1
 image_speed=0
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>x=round(x)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>x=round(x)
 y=round(y)
 oPlayer.speed=0
 oPlayer.x=x
 oPlayer.y=y
 
-DebugText=""
-if CorpseCollision=false { exit } //Only care about collisions if we're flying through the air.
+DebugText=&quot;&quot;
+if CorpseCollision=false { exit } //Only care about collisions if we&#x27;re flying through the air.
 
 GlassCollision=instance_place(x+hspeed,y+vspeed,oGlassSolid)
 if instance_exists(GlassCollision) {
@@ -57,12 +50,12 @@ if place_meeting(x,y,oSolid) {
     OldX=x
     OldY=y
     NearestFreeSpotVertical()
-    Debug("Nearest free spot vertical, moved from " + string(OldX) + "," + string(OldY) + " to " + string(x) + "," + string(y))
+    Debug(&quot;Nearest free spot vertical, moved from &quot; + string(OldX) + &quot;,&quot; + string(OldY) + &quot; to &quot; + string(x) + &quot;,&quot; + string(y))
     LessOldX=x
     LessOldY=y
     NearestFreeSpotHorizontal()
-    Debug("Nearest free spot Horizontal, moved from " + string(LessOldX) + "," + string(LessOldY) + " to " + string(x) + "," + string(y))
-    if x=OldX &amp;&amp; y=OldY { //We're totally stuck
+    Debug(&quot;Nearest free spot Horizontal, moved from &quot; + string(LessOldX) + &quot;,&quot; + string(LessOldY) + &quot; to &quot; + string(x) + &quot;,&quot; + string(y))
+    if x=OldX &amp;&amp; y=OldY { //We&#x27;re totally stuck
         NearestFreeSpotVerticalDesperate()
         if place_meeting(x,y+1,oSolid) {
               PreserveBottom()
@@ -75,13 +68,13 @@ if place_meeting(x,y,oSolid) {
         }
     }
         
-} else if place_meeting(x,y+vspeed,oSolid) { //If we're going to collide vertically
-   Debug("Vertical collision predicted")
-   if vspeed&lt;0 { //If we're travelling up, we must have hit the roof
-      Debug("Traveling up, vspeed stopped")
+} else if place_meeting(x,y+vspeed,oSolid) { //If we&#x27;re going to collide vertically
+   Debug(&quot;Vertical collision predicted&quot;)
+   if vspeed&lt;0 { //If we&#x27;re travelling up, we must have hit the roof
+      Debug(&quot;Traveling up, vspeed stopped&quot;)
       vspeed=0
    } else if vspeed&gt;0 { //We must have hit the ground - make us look dead
-     Debug("Travelling down, presumably hitting floor. Gravity and speed zeroed.")
+     Debug(&quot;Travelling down, presumably hitting floor. Gravity and speed zeroed.&quot;)
      vspeed=0
      gravity=0
      move_contact_solid(270,-1)
@@ -107,16 +100,16 @@ if place_meeting(x,y,oSolid) {
 
 
 
-if place_meeting(x+hspeed,y,oSolid) { //If we're going to collide horizontally
-    Debug("Horizontal collision predicted, stopping hspeed")
+if place_meeting(x+hspeed,y,oSolid) { //If we&#x27;re going to collide horizontally
+    Debug(&quot;Horizontal collision predicted, stopping hspeed&quot;)
     hspeed=0
 }
 
 
-if place_meeting(x,y+1,oSolid) { //&amp;&amp; sprite_index!=FallingSprite - not sure that's needed, fallin' dudes should fall off stuff too.
-    Debug("We've stopped, check we're not overhanging")
+if place_meeting(x,y+1,oSolid) { //&amp;&amp; sprite_index!=FallingSprite - not sure that&#x27;s needed, fallin&#x27; dudes should fall off stuff too.
+    Debug(&quot;We&#x27;ve stopped, check we&#x27;re not overhanging&quot;)
   if !place_meeting(bbox_right,y+1,oSolid) { //No ground beneath us    
-    Debug("But not under right side - move to there to fall off")
+    Debug(&quot;But not under right side - move to there to fall off&quot;)
     y=y+1
     NearestFreeSpotHorizontal()
     if place_meeting(x,y,oSolid) {
@@ -129,7 +122,7 @@ if place_meeting(x,y+1,oSolid) { //&amp;&amp; sprite_index!=FallingSprite - not 
     RestoreBottom()
     gravity=theGravity
   } else if !place_meeting(bbox_left,y+1,oSolid) {
-    Debug("But not under left side - move to there to fall off")
+    Debug(&quot;But not under left side - move to there to fall off&quot;)
     y=y+1
     NearestFreeSpotHorizontal()
     if place_meeting(x,y,oSolid) {
@@ -155,9 +148,13 @@ if place_meeting(x,y+1,oSolid) { //&amp;&amp; sprite_index!=FallingSprite - not 
 if vspeed=0 { friction=0.2 } else { friction=0 }
 
 if DebugText!=OldDebugText { 
-    RollingDebugText=RollingDebugText+"#"+DebugText
+    RollingDebugText=RollingDebugText+&quot;#&quot;+DebugText
 }
 
 OldDebugText=DebugText
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

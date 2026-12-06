@@ -1,4 +1,21 @@
-<sprite><type>0</type><xorig>32</xorig><yorigin>16</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>9</bbox_left><bbox_right>57</bbox_right><bbox_top>22</bbox_top><bbox_bottom>63</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+<sprite>
+  <xorig>32</xorig>
+  <yorigin>16</yorigin>
+  <colkind>1</colkind>
+  <coltolerance>0</coltolerance>
+  <sepmasks>0</sepmasks>
+  <bboxmode>0</bboxmode>
+  <bbox_left>9</bbox_left>
+  <bbox_right>57</bbox_right>
+  <bbox_top>22</bbox_top>
+  <bbox_bottom>63</bbox_bottom>
+  <HTile>0</HTile>
+  <VTile>0</VTile>
+  <TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups>
+  <For3D>0</For3D>
+  <width>64</width>
+  <height>64</height>
+  <frames>
     <frame index="0">images\sDoorGatecrashedLab_0.png</frame>
     <frame index="1">images\sDoorGatecrashedLab_1.png</frame>
     <frame index="2">images\sDoorGatecrashedLab_2.png</frame>
@@ -13,4 +30,5 @@
     <frame index="11">images\sDoorGatecrashedLab_11.png</frame>
     <frame index="12">images\sDoorGatecrashedLab_12.png</frame>
     <frame index="13">images\sDoorGatecrashedLab_13.png</frame>
-</frames></sprite>
+  </frames>
+</sprite>

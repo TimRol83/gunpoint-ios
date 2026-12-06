@@ -1,12 +1,28 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>-9999</depth><persistent>-1</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if room=Ratings or room=MissionInterface { alarm[0]=1 } else {
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>-9999</depth>
+  <persistent>-1</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if room=Ratings or room=MissionInterface { alarm[0]=1 } else {
     for (i=0; i&lt;instance_number(oGunman); i=i+1) { 
         ViolenceMax=ViolenceMax+1
         WitnessesMax=WitnessesMax+1
     }  
 }
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Incement time if invisible
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Incement time if invisible
 if visible= false { 
     if oPlayer.visible=true {
         alarm[1]=room_speed
@@ -15,80 +31,20 @@ if visible= false {
         alarm[1]=1
     }
 } //On ratings screen or menus, stop counting.
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Achiev = 0;
-AddNullsToMissionArray = 0;
-BarDifference = 0;
-BarGrowTime = 0;
-BarHeight = 0;
-BarWidth = 0;
-BarX = 0;
-CenterX = 0;
-CenterY = 0;
-ClientBar = 0;
-ClientRuleObeyed = 0;
-ClientY = 0;
-CloseY = 0;
-DebugX = 0;
-ImportantColour = c_lime;
-InvisibleLastFrame = 0;
-LaptopBar = 0;
-LaptopY = 0;
-LookForMouseBetwee = 0;
-Minutes = 0;
-MoneyBar = 0;
-MoneyWidth = 0;
-MoneyY = 0;
-MyCenter = 0;
-NewMoneyExtent = 0;
-NoiseBar = 0;
-NoiseMax = 0;
-NoiseY = 0;
-OldMoneyExtent = 0;
-OldMoneyRatio = 0;
-Overtime = 0;
-RatingBadg = 0;
-RatingsClos = 0;
-RatingsColour = c_white;
-RightSide = 0;
-SideX = 0;
-TextX = 0;
-TimeBar = 0;
-TimeY = 0;
-TopY = 0;
-UpgradeY = 0;
-ViolenceBar = 0;
-ViolenceMax = 0;
-ViolenceY = 0;
-WitnessBar = 0;
-WitnessY = 0;
-WitnessesMax = 0;
-draw_rectangl = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_fon = 0;
-draw_set_halig = 0;
-draw_sprit = 0;
-draw_tex = 0;
-floo = 0;
-fo = 0;
-i = 0;
-instance_numbe = 0;
-roun = 0;
-strin = 0;
-ClientPreference = 0;
-KnockoutViolence = 0;
-Laptops = 0;
-LaptopsFound = 0;
-LastMissionHadEnemies = 0;
-Noise = 0;
-PunchMax = 0;
-Time = 0;
-TimeBest = 0;
-Violence = 0;
-Witnesses = 0;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="2">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
 ;
 ;
@@ -117,9 +73,13 @@ Witnesses = 0;
 ;
 ;
 ;
-;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true or room!=Ratings {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=true or room!=Ratings {exit}
 
 CenterX=round( view_xview[0] + view_wview[0]/2 )
 CenterY=round( view_yview[0] + view_hview[0]/2 )
@@ -134,7 +94,6 @@ MyCenter=round((SideX+RightSide)/2)
 TextX=SideX+150
 BarDifference=BarHeight+11
 
-BarDifference=36;
 ViolenceY=TopY+50
 WitnessY=ViolenceY+BarDifference
 NoiseY=WitnessY+BarDifference
@@ -150,22 +109,22 @@ draw_set_alpha(0.5)
 
 draw_rectangle(SideX-20,TopY-20,RightSide,TopY+430,false)
 
-scr_set_font(global.fRatings)
-draw_set_color(c_white)
+draw_set_font(fRatings)
+draw_set_color(RatingsColour)
 draw_set_alpha(1)
 
-scr_draw_text(MyCenter-106,TopY,"CONTRACT COMPLETE")
+draw_text(MyCenter-106,TopY,&quot;CONTRACT COMPLETE&quot;)
 
 //Violence
-if ClientPreference="Violence" { draw_set_color(c_lime) }
-LookForMouseBetween(ViolenceY,WitnessY,"Kills count for a lot. Gunshots, long falls, and 10+ punches kill. Knockouts and electric shocks don't.")
+if ClientPreference=&quot;Violence&quot; { draw_set_color(ImportantColour) }
+LookForMouseBetween(ViolenceY,WitnessY,&quot;Kills count for a lot. Gunshots, long falls, and 10+ punches kill. Knockouts and electric shocks don&#x27;t.&quot;)
 
-scr_set_halign(fa_right)
-scr_set_font(global.fTutorial)
-scr_draw_text(TextX,ViolenceY+3,"VIOLENCE")
-scr_set_halign(fa_left)
-//scr_draw_text(SideX,ViolenceY+20,string(Violence))
-//scr_draw_text(SideX,ViolenceY+40,string(ViolenceMax))
+draw_set_halign(fa_right)
+draw_set_font(fTutorial)
+draw_text(TextX,ViolenceY+3,&quot;VIOLENCE&quot;)
+draw_set_halign(fa_left)
+//draw_text(SideX,ViolenceY+20,string(Violence))
+//draw_text(SideX,ViolenceY+40,string(ViolenceMax))
 
 if Violence&gt;ViolenceMax { Violence=ViolenceMax }
 
@@ -178,31 +137,31 @@ draw_rectangle(BarX-2,ViolenceY-2,BarX+BarWidth+2,ViolenceY+BarHeight+2,true) //
 if ViolenceBar&gt;0 { 
     draw_rectangle(BarX,ViolenceY,BarX+BarWidth*ViolenceBar,ViolenceY+BarHeight,false) //Fill bar
     if ViolenceBar=1 {
-        RatingBadge(ViolenceY,"PSYCHOPATH")
+        RatingBadge(ViolenceY,&quot;PSYCHOPATH&quot;)
     } else if ViolenceBar&gt;0.60 {
-        RatingBadge(ViolenceY,"BRUTAL")
+        RatingBadge(ViolenceY,&quot;BRUTAL&quot;)
     } else if Violence&lt;1 {
-        RatingBadge(ViolenceY,"NON-LETHAL")
+        RatingBadge(ViolenceY,&quot;NON-LETHAL&quot;)
     }
 } else {
-    RatingBadge(ViolenceY,"GENTLEMAN")
-    if LastMissionHadEnemies=true &amp;&amp; oInventory.Skipped=false { Achieve("Gentleman") }
+    RatingBadge(ViolenceY,&quot;GENTLEMAN&quot;)
+    if LastMissionHadEnemies=true &amp;&amp; oInventory.Skipped=false { Achieve(&quot;Gentleman&quot;) }
 }
 
-draw_set_color(c_white)
+draw_set_color(RatingsColour)
 
 
 //Witnesses
-if ClientPreference="Witnesses" { draw_set_color(c_lime) }
-LookForMouseBetween(WitnessY,NoiseY,"Anyone who might have seen you, including anyone you pounced on but didn't kill.")
+if ClientPreference=&quot;Witnesses&quot; { draw_set_color(ImportantColour) }
+LookForMouseBetween(WitnessY,NoiseY,&quot;Anyone who might have seen you, including anyone you pounced on but didn&#x27;t kill.&quot;)
 
 
 
-scr_set_halign(fa_right)
-scr_draw_text(TextX,WitnessY+3,"WITNESSES")
-scr_set_halign(fa_left)
-//scr_draw_text(SideX,WitnessY+20,string(Witnesses))
-//scr_draw_text(SideX,WitnessY+40,string(WitnessesMax))
+draw_set_halign(fa_right)
+draw_text(TextX,WitnessY+3,&quot;WITNESSES&quot;)
+draw_set_halign(fa_left)
+//draw_text(SideX,WitnessY+20,string(Witnesses))
+//draw_text(SideX,WitnessY+40,string(WitnessesMax))
 
 if WitnessesMax=0 { WitnessBar=0 } else { WitnessBar=Witnesses/WitnessesMax }
 
@@ -210,21 +169,21 @@ draw_rectangle(BarX-2,WitnessY-2,BarX+BarWidth+2,WitnessY+BarHeight+2,true) //Ou
 if WitnessBar&gt;0 { 
     draw_rectangle(BarX,WitnessY,BarX+BarWidth*WitnessBar,WitnessY+BarHeight,false) //Fill bar
 } else { 
-    RatingBadge(WitnessY,"GHOST")
-    if LastMissionHadEnemies=true &amp;&amp; oInventory.Skipped=false { Achieve("Ghost") }
+    RatingBadge(WitnessY,&quot;GHOST&quot;)
+    if LastMissionHadEnemies=true &amp;&amp; oInventory.Skipped=false { Achieve(&quot;Ghost&quot;) }
 }
 
-draw_set_color(c_white)
+draw_set_color(RatingsColour)
 
 
 
 //Noise
-if ClientPreference="Noise" { draw_set_color(c_lime) }
-LookForMouseBetween(NoiseY,TimeY,"Noises neighbours could have heard: smashing glass and gunshots.")
+if ClientPreference=&quot;Noise&quot; { draw_set_color(ImportantColour) }
+LookForMouseBetween(NoiseY,TimeY,&quot;Noises neighbours could have heard: smashing glass and gunshots.&quot;)
 
-scr_set_halign(fa_right)
-scr_draw_text(TextX,NoiseY+3,"NOISE")
-scr_set_halign(fa_left)
+draw_set_halign(fa_right)
+draw_text(TextX,NoiseY+3,&quot;NOISE&quot;)
+draw_set_halign(fa_left)
 
 if Noise&gt;NoiseMax {Noise=NoiseMax}
 
@@ -234,24 +193,24 @@ draw_rectangle(BarX-2,NoiseY-2,BarX+BarWidth+2,NoiseY+BarHeight+2,true) //Outlin
 if NoiseBar&gt;0 { 
     draw_rectangle(BarX,NoiseY,BarX+BarWidth*NoiseBar,NoiseY+BarHeight,false) //Fill bar
 } else {
-    RatingBadge(NoiseY,"NINJA")
-    if ViolenceBar=0 &amp;&amp; WitnessBar=0 &amp;&amp; LastMissionHadEnemies &amp;&amp; oInventory.Skipped=false { Achieve("PerfectGentleman") }
+    RatingBadge(NoiseY,&quot;NINJA&quot;)
+    if ViolenceBar=0 &amp;&amp; WitnessBar=0 &amp;&amp; LastMissionHadEnemies &amp;&amp; oInventory.Skipped=false { Achieve(&quot;PerfectGentleman&quot;) }
 }
 
-draw_set_color(c_white)
+draw_set_color(RatingsColour)
 
 //Time
-if ClientPreference="Time" { draw_set_color(c_lime) }
-LookForMouseBetween(TimeY,LaptopY,"An empty bar is the fastest time thought possible. A full bar is double that.")
+if ClientPreference=&quot;Time&quot; { draw_set_color(ImportantColour) }
+LookForMouseBetween(TimeY,LaptopY,&quot;An empty bar is the fastest time thought possible. A full bar is double that.&quot;)
 
-scr_set_halign(fa_right)
-scr_draw_text(TextX,TimeY+3,"TIME")
-scr_set_halign(fa_left)
+draw_set_halign(fa_right)
+draw_text(TextX,TimeY+3,&quot;TIME&quot;)
+draw_set_halign(fa_left)
 
 Overtime=Time-TimeBest
 
 Minutes=floor(Time/60)
-if oInventory.FirstRatingsRun=true { global.MissionTime[global.CurrentMissionIndex]=string(Minutes) + "m" + string(Time-(60*Minutes)) + "s" }
+if oInventory.FirstRatingsRun=true { global.MissionTime[global.CurrentMissionIndex]=string(Minutes) + &quot;m&quot; + string(Time-(60*Minutes)) + &quot;s&quot; }
 
 if Overtime&lt;=0 or TimeBest=0 { TimeBar=0 } else { 
     TimeBar=Overtime/(TimeBest*3)
@@ -262,61 +221,61 @@ draw_rectangle(BarX-2,TimeY-2,BarX+BarWidth+2,TimeY+BarHeight+2,true) //Outline
 if TimeBar&gt;0 { 
     draw_rectangle(BarX,TimeY,BarX+BarWidth*TimeBar,TimeY+BarHeight,false) //Fill bar
     if TimeBar&lt;0.20 {
-        RatingBadge(TimeY,"SWIFT")
+        RatingBadge(TimeY,&quot;SWIFT&quot;)
     } else if TimeBar=1 {
-        RatingBadge(TimeY,"THOUGHTFUL")
+        RatingBadge(TimeY,&quot;THOUGHTFUL&quot;)
     }
 } else if TimeBest&gt;0 {
-    RatingBadge(TimeY,"LIGHTNING")
-    if oInventory.Skipped=false { Achieve("Faster") }
+    RatingBadge(TimeY,&quot;LIGHTNING&quot;)
+    if oInventory.Skipped=false { Achieve(&quot;Faster&quot;) }
 }
 
-draw_set_color(c_white)
+draw_set_color(RatingsColour)
 
 //Laptops
-if ClientPreference="Laptops" { draw_set_color(c_lime) }
-LookForMouseBetween(LaptopY,ClientY,"There's no reward for hacking laptops, except knowing you hacked every hackable thing.")
+if ClientPreference=&quot;Laptops&quot; { draw_set_color(ImportantColour) }
+LookForMouseBetween(LaptopY,ClientY,&quot;There&#x27;s no reward for hacking laptops, except knowing you hacked every hackable thing.&quot;)
 
 if Laptops&gt;0 {
     LaptopBar=LaptopsFound/Laptops
-    scr_set_halign(fa_right)
-    scr_draw_text(TextX,LaptopY+3,"LAPTOPS")
-    scr_set_halign(fa_left)
-    scr_draw_text(BarX+10,LaptopY+3,string(LaptopsFound)+" / "+string(Laptops))
+    draw_set_halign(fa_right)
+    draw_text(TextX,LaptopY+3,&quot;LAPTOPS&quot;)
+    draw_set_halign(fa_left)
+    draw_text(BarX+10,LaptopY+3,string(LaptopsFound)+&quot; / &quot;+string(Laptops))
 }
 
 //Client
-draw_set_color(c_lime)
-LookForMouseBetween(ClientY,ClientY+BarDifference,"The client rates you on how well you fulfilled optional objectives, if there were any.")
+draw_set_color(ImportantColour)
+LookForMouseBetween(ClientY,ClientY+BarDifference,&quot;The client rates you on how well you fulfilled optional objectives, if there were any.&quot;)
 
 
 ClientBar=1
 
 //We add 0.25 for just doing the main mission.
-if ClientPreference="Violence" { ClientBar=0.25+(1-ViolenceBar)*0.75 }
-if ClientPreference="Witnesses" { ClientBar=0.25+(1-WitnessBar)*0.75 }
-if ClientPreference="Noise" { ClientBar=0.25+(1-NoiseBar)*0.75 }
-if ClientPreference="Time" { ClientBar=0.25+(1-TimeBar)*0.75 }
-if ClientPreference="Laptops" { ClientBar=0.25+LaptopBar*0.75 }
+if ClientPreference=&quot;Violence&quot; { ClientBar=0.25+(1-ViolenceBar)*0.75 }
+if ClientPreference=&quot;Witnesses&quot; { ClientBar=0.25+(1-WitnessBar)*0.75 }
+if ClientPreference=&quot;Noise&quot; { ClientBar=0.25+(1-NoiseBar)*0.75 }
+if ClientPreference=&quot;Time&quot; { ClientBar=0.25+(1-TimeBar)*0.75 }
+if ClientPreference=&quot;Laptops&quot; { ClientBar=0.25+LaptopBar*0.75 }
 if ClientRuleObeyed=false { ClientBar=0.25 }
 
-scr_set_halign(fa_right)
-scr_draw_text(TextX,ClientY+3,"CLIENT RATING")
-scr_set_halign(fa_left)
+draw_set_halign(fa_right)
+draw_text(TextX,ClientY+3,&quot;CLIENT RATING&quot;)
+draw_set_halign(fa_left)
 
 draw_rectangle(BarX-2,ClientY-2,BarX+BarWidth+2,ClientY+BarHeight+2,true) //Outline
 draw_rectangle(BarX,ClientY,BarX+BarWidth*ClientBar,ClientY+BarHeight,false) //Fill bar
     if ClientBar=1 {
-        RatingBadge(ClientY,"A+")
+        RatingBadge(ClientY,&quot;A+&quot;)
     } else if ClientBar&gt;0.7 {
-        RatingBadge(ClientY,"A")
+        RatingBadge(ClientY,&quot;A&quot;)
     } else if ClientBar&gt;0.4 {
-        RatingBadge(ClientY,"B")
+        RatingBadge(ClientY,&quot;B&quot;)
     } else {
-        RatingBadge(ClientY,"C")
+        RatingBadge(ClientY,&quot;C&quot;)
     }
 
-draw_set_color(c_white)
+draw_set_color(RatingsColour)
 
 if visible=true &amp;&amp; InvisibleLastFrame=true {
     alarm[2]=BarGrowTime
@@ -329,11 +288,11 @@ if visible=true &amp;&amp; InvisibleLastFrame=true {
 
 if oInventory.NewMission=true {
 
-    LookForMouseBetween(MoneyY-27,MoneyY+BarDifference,"Your pay isn't affected by your ratings.")
+    LookForMouseBetween(MoneyY-27,MoneyY+BarDifference,&quot;Your pay isn&#x27;t affected by your ratings.&quot;)
 
-    scr_set_font(global.fRatings)
+    draw_set_font(fRatings)
 
-    scr_draw_text(MyCenter-45,MoneyY-27,"PAY: $" + string(global.Pay))
+    draw_text(MyCenter-45,MoneyY-27,&quot;PAY: $&quot; + string(global.Pay))
 
     MoneyBar=(BarGrowTime-alarm[2])/BarGrowTime    
 
@@ -348,41 +307,50 @@ if oInventory.NewMission=true {
     NewMoneyExtent=round(MoneyBar*((BarX+BarWidth)-OldMoneyExtent))
 
 
-    draw_rectangle(SideX-2,MoneyY-2,BarX+BarWidth+2,MoneyY+BarHeight+2,true) //Outline
+    draw_rectangle(SideX-2,MoneyY-2,SideX+600+2,MoneyY+BarHeight+2,true) //Outline
     draw_set_alpha(0.7)
     draw_rectangle(SideX,MoneyY,OldMoneyExtent,MoneyY+BarHeight,false) //Previous money
     draw_set_alpha(1)
     draw_rectangle(OldMoneyExtent,MoneyY,OldMoneyExtent+NewMoneyExtent,MoneyY+BarHeight,false) //New money
 
-    scr_draw_text(OldMoneyExtent+NewMoneyExtent-10,MoneyY+30,"$"+string(floor(global.Money-(global.Pay*(1-MoneyBar)))))
+    draw_text(OldMoneyExtent+NewMoneyExtent-10,MoneyY+30,&quot;$&quot;+string(floor(global.Money-(global.Pay*(1-MoneyBar)))))
     
-    draw_set_color(c_white)
+    draw_set_color(RatingsColour)
 
-    LookForMouseBetween(UpgradeY,UpgradeY+BarDifference,"The agency gives you one equipment upgrade for each mission you complete.")
+    LookForMouseBetween(UpgradeY,UpgradeY+BarDifference,&quot;The agency gives you one equipment upgrade for each mission you complete.&quot;)
 
 
-    scr_draw_text(MyCenter-90,UpgradeY,"+1 UPGRADE POINT")
+    draw_text(MyCenter-90,UpgradeY,&quot;+1 UPGRADE POINT&quot;)
 
     DebugX=SideX-150
     
-    if oInventory.FirstRatingsRun=true { //New mission *and* we haven't already done this
+    if oInventory.FirstRatingsRun=true { //New mission *and* we haven&#x27;t already done this
         global.SpareUpgradePoints=global.SpareUpgradePoints+1
         global.Money=global.Money+global.Pay
-        global.MissionsComplete=global.MissionsComplete+1   //Mustn't do this till all arrays, from briefing to final ratings, have been filled in or replaced for htis mission.
+        global.MissionsComplete=global.MissionsComplete+1   //Mustn&#x27;t do this till all arrays, from briefing to final ratings, have been filled in or replaced for htis mission.
         AddNullsToMissionArrays()  
     } 
 
 }
 
 
-RatingsClose(BarX,CloseY,BarX+BarWidth,CloseY+80,"Continue")
+RatingsClose(BarX,CloseY,BarX+BarWidth,CloseY+80,&quot;Continue&quot;)
 
 oInventory.FirstRatingsRun=false
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if room=Ratings { 
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if room=Ratings { 
     visible=true 
 } else {
     visible=false 
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

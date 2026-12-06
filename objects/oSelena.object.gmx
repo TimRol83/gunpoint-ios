@@ -1,27 +1,39 @@
-<object><spriteName>sSelena</spriteName><solid>0</solid><visible>-1</visible><depth>-64</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Scanned=true
+<object>
+  <spriteName>sSelena</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-64</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>Scanned=true
     Door=instance_nearest(oSelenaDoorDetector.x,oSelenaDoorDetector.y,oDoorOpen)
     Door.Activate=true
     oSelenaScanner.sprite_index=sHandScannerRed
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Dead = 0;
-Scanned = 0;
-instance_exist = 0;
-instance_neares = 0;
-move_contact_soli = 0;
-place_meetin = 0;
-sound_pla = 0;
-Door = 0;
-Speed = 0;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
 ;
 ;
 ;
-;
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if x&gt;oSelenaScanner.x &amp;&amp; Scanned=false {
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if x&gt;oSelenaScanner.x &amp;&amp; Scanned=false {
     hspeed=0
-    if oDialogueIntro.Line[0]="" &amp;&amp; oSelenaScanner.sprite_index!=sHandScannerGreen &amp;&amp; Door=noone {
+    if oDialogueIntro.Line[0]=&quot;&quot; &amp;&amp; oSelenaScanner.sprite_index!=sHandScannerGreen &amp;&amp; Door=noone {
         oSelenaScanner.sprite_index=sHandScannerGreen
         sound_play(aScanning)
         alarm[0]=30
@@ -54,7 +66,7 @@ if sprite_index=sSelenaPhone &amp;&amp; image_index&gt;image_number-1 {
 
 if instance_exists(oDialogueIntro) &amp;&amp; hspeed=0 &amp;&amp; Dead=false {
 
-    if oDialogue.Line[0]="" {
+    if oDialogue.Line[0]=&quot;&quot; {
     
         sprite_index=sSelena
         
@@ -70,5 +82,9 @@ if instance_exists(oDialogueIntro) &amp;&amp; hspeed=0 &amp;&amp; Dead=false {
     }
     
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

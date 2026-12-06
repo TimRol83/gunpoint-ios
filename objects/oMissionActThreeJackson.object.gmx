@@ -1,33 +1,47 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>oMission</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>InGameBrief = 0;
-MissionRoom = 0;
-Pay = 0;
-StartMissio = 0;
-action_inherited();
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>oMission</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
 ;
 ;
 // Brief
-MissionTitle="Jackson: The Truth"
-MissionText="
-As discussed. Get to the terminal that recorded my phone call, and upload the full thing publicly. The whole truth gets out, I get the hell out of this city, and pay you enough money to take on Intex yourself. Or buy a gold leaf trenchcoat and retire."
+MissionTitle=&quot;Jackson: The Truth&quot;
+MissionText=&quot;
+As discussed. Get to the terminal that recorded my phone call, and upload the full thing publicly. The whole truth gets out, I get the hell out of this city, and pay you enough money to take on Intex yourself. Or buy a gold leaf trenchcoat and retire.&quot;
 ;
 ;
 ;
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="6" enumb="56"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Change briefing to something more helpful
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="6" enumb="56">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Change briefing to something more helpful
 if visible=true 
 &amp;&amp; AcceptX1 &lt; mouse_x 
 &amp;&amp; mouse_x &lt; AcceptX2
 &amp;&amp; AcceptY1 &lt; mouse_y 
 &amp;&amp; mouse_y &lt; AcceptY2 {
-    InGameBrief="
-Get to the Intex terminal with Jackson's full recording on it, and upload it publicly."
+    InGameBrief=&quot;
+Get to the Intex terminal with Jackson&#x27;s full recording on it, and upload it publicly.&quot;
     global.Pay=Pay
     global.CurrentMissionIndex=global.MissionsComplete //Where to store all the ratings data
     global.SidedWithRooke=false
     StartMission(MissionRoom,MissionTitle,InGameBrief)
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

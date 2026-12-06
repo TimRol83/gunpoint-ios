@@ -1,28 +1,39 @@
-<object><spriteName>sGunman</spriteName><solid>0</solid><visible>-1</visible><depth>-63</depth><persistent>0</persistent><parentName>oPerson</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Main AI tick
+<object>
+  <spriteName>sGunman</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-63</depth>
+  <persistent>0</persistent>
+  <parentName>oPerson</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Main AI tick
 //Do all of this again
 
-if global.Editing=true or State="Dead" { exit }
+if global.Editing=true or State=&quot;Dead&quot; { exit }
 
 alarm[0]=2
 
-//Don't do any of this if I can't move.
+//Don&#x27;t do any of this if I can&#x27;t move.
 if Mobility=false { exit }
 
-if State="Fixing Gun" { 
+if State=&quot;Fixing Gun&quot; { 
     alarm[4]=30 
     sprite_index=ShootingSprite
     image_speed=0
     image_index=0
-    State="Guarding"
+    State=&quot;Guarding&quot;
 } //Patrol in a sec?
 
 if global.Dead {
-    //if instance_exists(oPlayerShot) { // - Fuck these checks, I can't make anything remotely like this work.
+    //if instance_exists(oPlayerShot) { // - Fuck these checks, I can&#x27;t make anything remotely like this work.
     //    if !collision_line(x,y,oPlayerShot.x,oPlayerShot.y,oBlockLight,true,false) { //I can see the corpse.
             hspeed=0 //Stop chasing it
             DestinationY=Floor
-            State="Guarding" //Haha whatever
+            State=&quot;Guarding&quot; //Haha whatever
             exit
     //    }
     //}
@@ -31,44 +42,64 @@ if global.Dead {
 
 
 //If recently released, panic.
-if State="Pinned" &amp;&amp; Type!="Gessler"{ 
-    State="Panic"
+if State=&quot;Pinned&quot; &amp;&amp; Type!=&quot;Gessler&quot;{ 
+    State=&quot;Panic&quot;
     Panic() 
 }
 
 //Regardless of state, search for the player and shoot him if ready, get ready if not.
 if Attackable=true { HuntForPlayer() } else {
-            if State="Eyes on hostile" &amp;&amp; oPlayer.StairClimb=true {
+            if State=&quot;Eyes on hostile&quot; &amp;&amp; oPlayer.StairClimb=true {
                 if random(1)&gt;0.5 { FloorOffset=-130 } else { FloorOffset=130 }
                 TryThisFloor=instance_place(x,Floor+FloorOffset,oSoundZone)
-                if instance_exists(TryThisFloor) &amp;&amp; Type!="Gessler" {
+                if instance_exists(TryThisFloor) &amp;&amp; Type!=&quot;Gessler&quot; {
                     DestinationY=TryThisFloor.y
                     DestinationX=StairsX
-                    State="Moving"
+                    State=&quot;Moving&quot;
                 }
             }
 }
 //If moving, head to destination if possible.
-if State="Moving" &amp;&amp; Type!="Gessler" { MoveToDestination() } 
+if State=&quot;Moving&quot; &amp;&amp; Type!=&quot;Gessler&quot; { MoveToDestination() } 
 
 //Listen for suspicious sounds. If not moving, listen for small sounds.
 SoundCheck()
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Gun's been cocked long enough, we're ready
-Cocked="Cocked"
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="10"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Stop and turn after exploring a lighter floor
-if State="Dead" or State="Pinned" or Type="Gessler" or State="Unconscious" or Mobility=false {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Gun&#x27;s been cocked long enough, we&#x27;re ready
+Cocked=&quot;Cocked&quot;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="10">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Stop and turn after exploring a lighter floor
+if State=&quot;Dead&quot; or State=&quot;Pinned&quot; or Type=&quot;Gessler&quot; or State=&quot;Unconscious&quot; or Mobility=false {exit}
 
 if image_xscale=1 {image_xscale=-1} else { image_xscale=1 }
 
 Arrive()
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="11"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Prevent collision stuff executing before creation
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="11">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Prevent collision stuff executing before creation
 ;
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Panic Timer
-if State != "Panic" { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="2">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Panic Timer
+if State != &quot;Panic&quot; { exit }
 
 if image_xscale=1 { image_xscale=-1 } else { image_xscale=1 }
 
@@ -77,32 +108,47 @@ PanicCount=PanicCount+1
 if PanicCount&lt;4 { 
     alarm[2] = 15 + random(10) 
 } else { 
-    State="Guarding" 
+    State=&quot;Guarding&quot; 
     alarm[4]=CalmDownTime //Patrol in six seconds
 }
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="3"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Sound reaction time
-if State="Pinned" or State="Dead" {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="3">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Sound reaction time
+if State=&quot;Pinned&quot; or State=&quot;Dead&quot; {exit}
 
-if SoundHeard="Suspicious Reacting" { 
-    SoundHeard="Suspicious React"
-} else if SoundHeard="Small Reacting" { 
-    SoundHeard="Small React" 
+if SoundHeard=&quot;Suspicious Reacting&quot; { 
+    SoundHeard=&quot;Suspicious React&quot;
+} else if SoundHeard=&quot;Small Reacting&quot; { 
+    SoundHeard=&quot;Small React&quot; 
 }
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="4"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Lost him, start patrolling
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="4">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Lost him, start patrolling
 //Relax, but keep looking
-if State!="Unconscious" &amp;&amp; Mobility=true  &amp;&amp; State != "Dead" &amp;&amp; State != "Pinned" &amp;&amp; Type != "Gessler" &amp;&amp; Type!="Sniper" {
-    if (State="Moving" &amp;&amp; x=StuckLocation) or State="Guarding" {
-        Cocked="Uncocked"
-        State="Patrol"
+if State!=&quot;Unconscious&quot; &amp;&amp; Mobility=true  &amp;&amp; State != &quot;Dead&quot; &amp;&amp; State != &quot;Pinned&quot; &amp;&amp; Type != &quot;Gessler&quot; &amp;&amp; Type!=&quot;Sniper&quot; {
+    if (State=&quot;Moving&quot; &amp;&amp; x=StuckLocation) or State=&quot;Guarding&quot; {
+        Cocked=&quot;Uncocked&quot;
+        State=&quot;Patrol&quot;
         hspeed=image_xscale
     }
     StuckLocation=-1
 }
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="5"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Arrive through stairs
-if State="Dead" {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="5">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Arrive through stairs
+if State=&quot;Dead&quot; {exit}
 
 x=StairExitX
 y=StairExitY
@@ -111,14 +157,19 @@ ArrivalStairs=instance_create(x,y,oStairArrive)
 ArrivalStairs.sprite_index=StairExit
 ArrivalStairs.Passenger=self.id
 ArrivalStairs.image_speed=0.3
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="6"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// OMG it's dark, react
-if State="Pinned" or State="Dead" or State="Unconscious" or Mobility=false {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="6">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// OMG it&#x27;s dark, react
+if State=&quot;Pinned&quot; or State=&quot;Dead&quot; or State=&quot;Unconscious&quot; or Mobility=false {exit}
 if !instance_exists(Darkness) {exit}
 if Darkness.Switcher != self.id {exit}
 if Darkness=OldDarkness {exit}
 
-if DestinationType!="None" { 
+if DestinationType!=&quot;None&quot; { 
     OldDestinationType=DestinationType
     OldDestinationX=DestinationX
     OldDestinationY=DestinationY
@@ -127,38 +178,58 @@ if DestinationType!="None" {
 
 DestinationX=LightSwitch.x
 DestinationY=Floor
-DestinationType="Light Switch"
-State="Moving"
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="7"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// General interaction delay
+DestinationType=&quot;Light Switch&quot;
+State=&quot;Moving&quot;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="7">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// General interaction delay
 ;
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="8"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Scanned, open this door
-if State="Dead" {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="8">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Scanned, open this door
+if State=&quot;Dead&quot; {exit}
 //Scanner.sprite_index=sHandScannerGreen
-if State="Pinned" {exit}
-if State="Scanning" &amp;&amp; ThisDoor.Open=false &amp;&amp; Scanner.Activate=false {
+if State=&quot;Pinned&quot; {exit}
+if State=&quot;Scanning&quot; &amp;&amp; ThisDoor.Open=false &amp;&amp; Scanner.Activate=false {
 
     Scanner.Activate=true
 
 }
 
-    State="Moving"
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Door not working, give up
-if State="Dead" {exit}
-if State="Pinned" {exit}
+    State=&quot;Moving&quot;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="9">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Door not working, give up
+if State=&quot;Dead&quot; {exit}
+if State=&quot;Pinned&quot; {exit}
         
-if State="Scanning" { Panic() }
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oAlarm"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true or State="Dead" { exit }
+if State=&quot;Scanning&quot; { Panic() }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oAlarm">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=true or State=&quot;Dead&quot; { exit }
 
-if State="Pinned" or State="Unconscious" or Mobility=false {exit}
+if State=&quot;Pinned&quot; or State=&quot;Unconscious&quot; or Mobility=false {exit}
 
 if other.sprite_index=sAlarmActive &amp;&amp; alarm[7]=-1 {
     
         hspeed=0
-        State="Switching"
+        State=&quot;Switching&quot;
         alarm[7]=30
         sprite_index=LightswitchSprite
         image_index=0
@@ -173,7 +244,7 @@ if alarm[7]=0 {
 }
 
 /*
-if Switch!=other {alarm[7]=20} //If this is the first time we've touched it
+if Switch!=other {alarm[7]=20} //If this is the first time we&#x27;ve touched it
 
 Switch=other
 
@@ -182,28 +253,33 @@ if alarm[7]=0 {
 }
 
 */
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oDarkness"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true or State="Dead" { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oDarkness">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=true or State=&quot;Dead&quot; { exit }
 
-if State="Pinned" or State="Fixing Gun" {exit}
+if State=&quot;Pinned&quot; or State=&quot;Fixing Gun&quot; {exit}
 
-if Darkness != other.id { //If we've just hit darkness
+if Darkness != other.id { //If we&#x27;ve just hit darkness
     Darkness=other.id
-//    LightSwitch=noone //Check again to see if we're the closest survivor to a light switch
-    alarm[6]=60 // If I'm the closest, react soon
+//    LightSwitch=noone //Check again to see if we&#x27;re the closest survivor to a light switch
+    alarm[6]=60 // If I&#x27;m the closest, react soon
 }
 
 LightLevel=0
 Speed=1
     
-if LightSwitch=noone { //If I don't know where the switch is
-    if Darkness.Switch2=noone { //If there's only one in the area
-        LightSwitch=Darkness.Switch1 //That's mine
+if LightSwitch=noone { //If I don&#x27;t know where the switch is
+    if Darkness.Switch2=noone { //If there&#x27;s only one in the area
+        LightSwitch=Darkness.Switch1 //That&#x27;s mine
         if LightSwitch!=noone { //If this zone has a switch at all
-            if collision_line(x,y,LightSwitch.x,LightSwitch.y,oBlockRoutes,false,true) { LightSwitch=noone } //If there's no clear path to the only switch forget it
+            if collision_line(x,y,LightSwitch.x,LightSwitch.y,oBlockRoutes,false,true) { LightSwitch=noone } //If there&#x27;s no clear path to the only switch forget it
         }
     } else {
-        LightSwitch=Darkness.Switch1 //There's two switches
+        LightSwitch=Darkness.Switch1 //There&#x27;s two switches
         LightSwitch2=Darkness.Switch2
         if abs(x-LightSwitch.x)&gt;abs(x-LightSwitch2.x) { //Take the closest, but remember the other
             LightSwitchFurthest=LightSwitch
@@ -212,7 +288,7 @@ if LightSwitch=noone { //If I don't know where the switch is
         } 
         
         if collision_line(x,y,LightSwitch.x,LightSwitch.y,oBlockRoutes,false,true) { //If the closest one is blocked
-            if collision_line(x,y,LightSwitch2.x,LightSwitch2.y,oBlockRoutes,false,true) { //If they're both blocked
+            if collision_line(x,y,LightSwitch2.x,LightSwitch2.y,oBlockRoutes,false,true) { //If they&#x27;re both blocked
                 LightSwitch=noone
             } else {
                 LightSwitch=LightSwitch2
@@ -221,7 +297,7 @@ if LightSwitch=noone { //If I don't know where the switch is
     }
     if LightSwitch!=noone { SwitchDistance=abs(x-LightSwitch.x) } //Remember how close
 
-} else { //We went through all that last time and we're conscious and we can see a route to a lightswitch
+} else { //We went through all that last time and we&#x27;re conscious and we can see a route to a lightswitch
     if !instance_exists(Darkness.Switcher) {Darkness.Switcher=Darkness.id}  //He might have been killed
     CurrentSwitcher=Darkness.Switcher
     if CurrentSwitcher=Darkness.id { //Is anyone else looking for the switch?
@@ -233,18 +309,23 @@ if LightSwitch=noone { //If I don't know where the switch is
     }
     
 }
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oHandScanner"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true or State="Dead" { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oHandScanner">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=true or State=&quot;Dead&quot; { exit }
 
-if (State!="Moving" &amp;&amp; State!="Scanning") or Mobility=false {exit} 
+if (State!=&quot;Moving&quot; &amp;&amp; State!=&quot;Scanning&quot;) or Mobility=false {exit} 
 
 Scanner=other.id
 
 if instance_exists(Scanner) {
     
-    if Scanner.alarm[3]=-1 { //Scanner isn't already being used
+    if Scanner.alarm[3]=-1 { //Scanner isn&#x27;t already being used
 
-      //ImportantTutorial("I think the scanner's ready.",30,10)
+      //ImportantTutorial(&quot;I think the scanner&#x27;s ready.&quot;,30,10)
       
       Door=instance_place(Scanner.x+17*image_xscale,y,oDoor) 
     
@@ -252,22 +333,22 @@ if instance_exists(Scanner) {
       
         //if Door.Open=false { //My path is blocked by a door
 
-            //ImportantTutorial("A door is blocking my way",30,10)
+            //ImportantTutorial(&quot;A door is blocking my way&quot;,30,10)
     
-            State="Scanning"
+            State=&quot;Scanning&quot;
             x=Scanner.x+(image_xscale*-10)
             sprite_index=HandScanSprite
             image_index=0
             image_speed=0.2
             hspeed=0
             Scanner.Activate=true
-            Scanner.alarm[3]=45 //Don't try using it again until a little after it's finished.
-            if alarm[9]=-1 { alarm[9]=95 }//If I'm still hitting this thing, stop me before the third time.
+            Scanner.alarm[3]=45 //Don&#x27;t try using it again until a little after it&#x27;s finished.
+            if alarm[9]=-1 { alarm[9]=95 }//If I&#x27;m still hitting this thing, stop me before the third time.
     
-        } else { //There's no door in my way - maybe it's open
+        } else { //There&#x27;s no door in my way - maybe it&#x27;s open
       
-            if State="Scanning" { //I just tried to open a door. It was probably this one!
-                State="Moving"
+            if State=&quot;Scanning&quot; { //I just tried to open a door. It was probably this one!
+                State=&quot;Moving&quot;
                 hspeed=Speed*image_xscale            
             }
         
@@ -293,10 +374,10 @@ if instance_exists(Scanner) {
 
 
   ThisDoor=Scanner.Door
-  if instance_exists(ThisDoor) { //It's linked to a door
+  if instance_exists(ThisDoor) { //It&#x27;s linked to a door
     if abs(y-ThisDoor.y)&lt;50 &amp;&amp; ((DestinationX&gt;x &amp;&amp; ThisDoor.x&gt;x) or (DestinationX&lt;x &amp;&amp; ThisDoor.x&lt;x)) {
-      if ThisDoor.Open=false &amp;&amp; alarm[8]=-1 &amp;&amp; ((ThisDoor.x-x)*image_xscale)&gt;0 { // ThisDoor.x-x is positive if the door's to our right, xscale is positive if we're facing right    We're moving, we're at the scanner, and the door's closed, and it's in our way
-        State="Scanning"
+      if ThisDoor.Open=false &amp;&amp; alarm[8]=-1 &amp;&amp; ((ThisDoor.x-x)*image_xscale)&gt;0 { // ThisDoor.x-x is positive if the door&#x27;s to our right, xscale is positive if we&#x27;re facing right    We&#x27;re moving, we&#x27;re at the scanner, and the door&#x27;s closed, and it&#x27;s in our way
+        State=&quot;Scanning&quot;
         sprite_index=HandScanSprite
         image_index=0
         x=Scanner.x+(image_xscale*-10)
@@ -308,30 +389,35 @@ if instance_exists(Scanner) {
         alarm[8]=30 //Open door then
         if OldDoor=noone {
             OldDoor=ThisDoor
-            alarm[9]=90 //If the switch isn't working, give up then
+            alarm[9]=90 //If the switch isn&#x27;t working, give up then
         }
       }
     }    
   }
 }
     */
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oLightSwitch"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true or State="Dead" { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oLightSwitch">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=true or State=&quot;Dead&quot; { exit }
 
-if State="Pinned" {exit}
+if State=&quot;Pinned&quot; {exit}
 
-if place_meeting(x,y,oDarkness) &amp;&amp; Switch!=other.id { //It's dark and we're not currently waiting to press this switch
+if place_meeting(x,y,oDarkness) &amp;&amp; Switch!=other.id { //It&#x27;s dark and we&#x27;re not currently waiting to press this switch
     if Patience&gt;0 {
-        Switch=other.id //Don't do this again until we hit a different switch
+        Switch=other.id //Don&#x27;t do this again until we hit a different switch
         hspeed=0
-        State="Switching"
+        State=&quot;Switching&quot;
         alarm[7]=30
         sprite_index=LightswitchSprite
         image_index=0
         if x&lt;Switch.x {image_xscale=1} else { image_xscale=-1 }
         x=Switch.x+(image_xscale*-12)
         image_speed=0.2
-        if OldDarkness!=Darkness { //This is the first time we've pressed a light switch since being in the dark
+        if OldDarkness!=Darkness { //This is the first time we&#x27;ve pressed a light switch since being in the dark
             OldDarkness=Darkness
         } 
 
@@ -339,10 +425,10 @@ if place_meeting(x,y,oDarkness) &amp;&amp; Switch!=other.id { //It's dark and we
     
         if instance_exists(Darkness) &amp;&amp; instance_exists(OldDarkness) {
         if OldDarkness=Darkness &amp;&amp; OldDarkness.object_index=oDarkness &amp;&amp; DestinationY=Floor {
-        //We're in the same dark as two seconds ago, and it's still dark, and we're not already headed to another floor
+        //We&#x27;re in the same dark as two seconds ago, and it&#x27;s still dark, and we&#x27;re not already headed to another floor
             OldDarkness=noone
-            Switch=other.id //Give up on this switch - the 'press switch' code only triggers if Switch is noone.
-            State="Patrol"
+            Switch=other.id //Give up on this switch - the &#x27;press switch&#x27; code only triggers if Switch is noone.
+            State=&quot;Patrol&quot;
             Speed=1
             image_xscale=1
             hspeed=1            
@@ -354,43 +440,48 @@ if place_meeting(x,y,oDarkness) &amp;&amp; Switch!=other.id { //It's dark and we
 }
 
 if alarm[7]=0 {
-    if State="Pinned" or State="Unconscious" or Mobility=false {exit}
+    if State=&quot;Pinned&quot; or State=&quot;Unconscious&quot; or Mobility=false {exit}
 
-    if Switch!=noone { //If we're still at a switch
+    if Switch!=noone { //If we&#x27;re still at a switch
         Switch.Activate=true
         Patience=Patience-1
         Switch=noone //Start the whole cycle again
-        State="Moving"
+        State=&quot;Moving&quot;
     }
 }
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oLightness"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-if global.Editing=true  or State="Dead" { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oLightness">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+if global.Editing=true  or State=&quot;Dead&quot; { exit }
 
 Patience=3
 
 
 
 
-if State="Pinned" or visible=false {exit}
+if State=&quot;Pinned&quot; or visible=false {exit}
 
-if Darkness != other.id { //This is the first time we've touched it
+if Darkness != other.id { //This is the first time we&#x27;ve touched it
     Darkness=other.id
-    if DestinationType="Light" { 
+    if DestinationType=&quot;Light&quot; { 
         alarm[10]=60
-        State="Guarding"
+        State=&quot;Guarding&quot;
     }
 }
 
 
-    if DestinationType="Light" { 
-        State="Guarding"
+    if DestinationType=&quot;Light&quot; { 
+        State=&quot;Guarding&quot;
         if sprite_index=StandingSprite {hspeed=2} else {hspeed=-2}
     }
 
 if LightLevel &lt; 2 {
     if Darkness.New=true { //Is it light because the lights came on?
-        State="Patrol"
+        State=&quot;Patrol&quot;
         Speed=1
         hspeed=Speed*image_xscale
     }//or because I moved somewhere light
@@ -400,15 +491,20 @@ LightSwitch=noone
 
 exit
 //Get back to what we were doing
-if OldDestinationType!="None" {
+if OldDestinationType!=&quot;None&quot; {
     DesinationType=OldDestinationType
     DesinationX=OldDestinationX
     DesinationY=OldDestinationY
-    OldDestinationType="None"
-    State="Moving"
+    OldDestinationType=&quot;None&quot;
+    State=&quot;Moving&quot;
 }
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oSoundZone"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true or State="Dead" { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oSoundZone">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=true or State=&quot;Dead&quot; { exit }
 
 Zone=other.id
 
@@ -418,17 +514,22 @@ if alarm[11]=1 {
     StairsX=Zone.Stairs
 } 
 
-if Zone.SoundHeard="Small" &amp;&amp; (SoundHeard="No" or SoundHeard="Tiny") {
-        SoundHeard="Small"
+if Zone.SoundHeard=&quot;Small&quot; &amp;&amp; (SoundHeard=&quot;No&quot; or SoundHeard=&quot;Tiny&quot;) {
+        SoundHeard=&quot;Small&quot;
 }
 
-if Zone.SoundHeard="Tiny" &amp;&amp; SoundHeard="No" {
-        SoundHeard="Small"
+if Zone.SoundHeard=&quot;Tiny&quot; &amp;&amp; SoundHeard=&quot;No&quot; {
+        SoundHeard=&quot;Small&quot;
 }
 
 ThisSoundZoneSoundX=Zone.SoundX
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oStairs"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true or State="Dead" { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oStairs">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=true or State=&quot;Dead&quot; { exit }
 
 if StairClimb=true &amp;&amp; visible=true {
     StairClimb=false
@@ -452,7 +553,7 @@ if instance_exists(FloorDown) &amp;&amp; DestinationY &gt; Floor {
     JustCameFrom=Floor
     Floor=FloorDown.Floor
     Mobility=false
-    TakeStairs("Down")
+    TakeStairs(&quot;Down&quot;)
     alarm[5]=60
 
 } else if instance_exists(FloorUp) &amp;&amp;  DestinationY &lt; Floor { 
@@ -463,155 +564,49 @@ if instance_exists(FloorDown) &amp;&amp; DestinationY &gt; Floor {
     JustCameFrom=Floor
     Floor=FloorUp.Floor
     Mobility=false
-    TakeStairs("Up")
+    TakeStairs(&quot;Up&quot;)
     alarm[5]=60
         
-} else { //We're already on the right floor or we can't go where we want to
+} else { //We&#x27;re already on the right floor or we can&#x27;t go where we want to
 
-    if State="Moving" { //We're on our way somewhere
+    if State=&quot;Moving&quot; { //We&#x27;re on our way somewhere
         if Oriented=false {
             if DestinationX &lt; x { image_xscale=-1 } else if DestinationX &gt; x { image_xscale=1 } //Figure out which way to head
             Oriented=true
         }
     
-        if DestinationY!=Floor { //We couldn't get where we wanted to go
+        if DestinationY!=Floor { //We couldn&#x27;t get where we wanted to go
             hspeed=0
             DestinationX=x //Give up
             Panic()
-            //Could reset DestinationY here if we don't want guards to investigate that floor later
+            //Could reset DestinationY here if we don&#x27;t want guards to investigate that floor later
         }
     }
 
 }
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oSuspiciousSound"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true or State="Dead" { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oSuspiciousSound">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=true or State=&quot;Dead&quot; { exit }
 
-if State="Moving" &amp;&amp; DestinationType="Sound" {
+if State=&quot;Moving&quot; &amp;&amp; DestinationType=&quot;Sound&quot; {
     hspeed=0
     Arrived=true
 }
 
-if State="Moving" or State="Patrol" or State="Panic" or State="Guarding" { //Any of the 'alert' states
+if State=&quot;Moving&quot; or State=&quot;Patrol&quot; or State=&quot;Panic&quot; or State=&quot;Guarding&quot; { //Any of the &#x27;alert&#x27; states
     with other { instance_destroy() }
 }
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Accelerat = 0;
-Achiev = 0;
-AnimationRate = 0;
-Arriv = 0;
-ArrivalStairs = 0;
-Arrived = 0;
-BreakThisGlass = 0;
-Breaker = 0;
-CalmDownTime = 0;
-Cocked = 0;
-CollisionWall = 0;
-CrosslinkHighligh = 0;
-CurrentSwitcher = 0;
-CustomDescriptio = 0;
-Darkness = 0;
-DesinationType = 0;
-DesinationX = 0;
-DesinationY = 0;
-DestinationType = 0;
-DestinationX = 0;
-DestinationY = 0;
-Distance = 0;
-Door = 0;
-DrawSpriteDarkInCrosslin = 0;
-EnemyVisionTes = 0;
-FallIfNotSupporte = 0;
-FallingSprite = 0;
-FinalDestination = 0;
-Floor = 0;
-FloorDown = 0;
-FloorOffset = 0;
-FloorUp = 0;
-Frame = 0;
-GetOffBod = 0;
-GlassBrokenB = 0;
-GlassCeilingBrea = 0;
-GlassToBreak = 0;
-GuardDrawFilter = 0;
-GuardHitsTheGroun = 0;
-GunMisfireSprite = 0;
-GunResetSprite = 0;
-HandScanSprite = 0;
-HuntForPlaye = 0;
-Indoors = 0;
-JustCameFrom = 0;
-LightLevel = 0;
-LightSwitch = 0;
-LightSwitch2 = 0;
-LightSwitchFurthest = 0;
-LightswitchSprite = 0;
-Mobility = 0;
-MoveDescribe = 0;
-MoveToDestinatio = 0;
-NearestFreeSpotHorizonta = 0;
-NearestFreeSpotVertica = 0;
-OldDarkness = 0;
-OldDepth = 0;
-OldDoor = 0;
-OldSprite = 0;
-Oriented = 0;
-OutCount = 0;
-Pani = 0;
-PanicCount = 0;
-Patience = 0;
-PreserveBotto = 0;
-PreserveLef = 0;
-PreserveRigh = 0;
-ProneSprite = 0;
-PunchCount = 0;
-RestoreBotto = 0;
-RestoreLef = 0;
-RestoreRigh = 0;
-RunningSprite = 0;
-Scanner = 0;
-ShootingSprite = 0;
-SoundChec = 0;
-SoundHeard = 0;
-Speech = 0;
-Speed = 0;
-StairClimb = 0;
-StairExit = 0;
-StairExitX = 0;
-StairExitY = 0;
-StairsX = 0;
-StandingSprite = 0;
-State = 0;
-StruggleSprite = 0;
-StuckLocation = 0;
-Switch = 0;
-SwitchDistance = 0;
-TakeStair = 0;
-TheseStairs = 0;
-ThisDoor = 0;
-ThisSoundZoneSoundX = 0;
-TryThisFloor = 0;
-Type = 0;
-UseTi = 0;
-WalkAnimationRate = 0;
-WalkingSprite = 0;
-Zone = 0;
-ab = 0;
-collision_lin = 0;
-draw_sprite_ex = 0;
-floo = 0;
-i = 0;
-instance_creat = 0;
-instance_destro = 0;
-instance_exist = 0;
-instance_plac = 0;
-o = 0;
-place_meetin = 0;
-rando = 0;
-sound_isplayin = 0;
-sound_pla = 0;
-strin = 0;
-wit = 0;
-;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
 ;
 ;
@@ -681,7 +676,7 @@ wit = 0;
 ;
 ;
 ;
-OldDestinationType="None"
+OldDestinationType=&quot;None&quot;
     OldDestinationX=0
     OldDestinationY=0
     if global.Editing=false {
@@ -693,15 +688,18 @@ OldDestinationType="None"
     }
     
     SetupOutlines()
-    CreateDescriber("A guard. Shoots on sight, but can be pounced on from above or behind.")
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true { draw_sprite_ext(sprite_index,image_index,x,y,image_xscale,image_yscale,0,c_white,1) } else {
+    CreateDescriber(&quot;A guard. Shoots on sight, but can be pounced on from above or behind.&quot;)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=true { draw_sprite_ext(sprite_index,image_index,x,y,image_xscale,image_yscale,0,c_white,1) } else {
 
 DrawSpriteDarkInCrosslink()
 
-if GuardDrawFilter=c_black &amp;&amp; State!="Unconscious" &amp;&amp; State!="Dead" {
+if GuardDrawFilter=c_black &amp;&amp; State!=&quot;Unconscious&quot; &amp;&amp; State!=&quot;Dead&quot; {
     draw_sprite_ext(sGuardVision,0,x,y,image_xscale,1,0,c_white,1)
 }
 
@@ -711,14 +709,14 @@ MyGun.image_xscale=image_xscale
 
 if sprite_index=WalkingSprite or sprite_index=ShootingSprite { //Gun raised
 
-    if Type="Enforcer" { MyGun.YOffset=-12 } else if Type="Pro" { MyGun.YOffset=-6 } else { MyGun.YOffset=-8 }    
-    if Type="Enforcer" { MyGun.XOffset=18*MyGun.image_xscale } else { MyGun.XOffset=12*MyGun.image_xscale }
+    if Type=&quot;Enforcer&quot; { MyGun.YOffset=-12 } else if Type=&quot;Pro&quot; { MyGun.YOffset=-6 } else { MyGun.YOffset=-8 }    
+    if Type=&quot;Enforcer&quot; { MyGun.XOffset=18*MyGun.image_xscale } else { MyGun.XOffset=12*MyGun.image_xscale }
     
     MyGun.Rotation=0
     
 } else { //Gun lowered
 
-    if Type="Enforcer" { MyGun.YOffset=8 } else { MyGun.YOffset=12 }
+    if Type=&quot;Enforcer&quot; { MyGun.YOffset=8 } else { MyGun.YOffset=12 }
     if MyGun.image_xscale=1 { MyGun.XOffset=-1 } else { MyGun.XOffset=0 }
     MyGun.Rotation=-90*MyGun.image_xscale
 
@@ -729,22 +727,27 @@ if sprite_index=WalkingSprite or sprite_index=ShootingSprite { //Gun raised
 MyGun.x=x+MyGun.XOffset
 MyGun.y=y+MyGun.YOffset
 
-if State!="Dead" { with MyGun { CrosslinkHighlight(sGunmanGunCrosslink) } }
+if State!=&quot;Dead&quot; { with MyGun { CrosslinkHighlight(sGunmanGunCrosslink) } }
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if ((global.Editing) == (true))
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if ((global.Editing) == (true))
 {
-    exit;
+    action_425();
 }
 // Animation
-if sprite_index=ProneSprite &amp;&amp; Contact="Pinned" &amp;&amp; Opponent=self.id { // Don't loop the punch reaction
-    if image_index&gt;image_number-2 { //That's the last one before 'hat comes off'
+if sprite_index=ProneSprite &amp;&amp; Contact=&quot;Pinned&quot; &amp;&amp; Opponent=self.id { // Don&#x27;t loop the punch reaction
+    if image_index&gt;image_number-2 { //That&#x27;s the last one before &#x27;hat comes off&#x27;
         image_speed=0
         image_index=0
     }
 }
 
-if sprite_index=ProneSprite &amp;&amp; (Contact!="Pinned" or Opponent!=self.id) {
+if sprite_index=ProneSprite &amp;&amp; (Contact!=&quot;Pinned&quot; or Opponent!=self.id) {
         image_speed=0
         image_index=image_number-1
         FallIfNotSupported()
@@ -753,12 +756,12 @@ if sprite_index=ProneSprite &amp;&amp; (Contact!="Pinned" or Opponent!=self.id) 
 if image_index&gt;image_number-1 {
 
     if sprite_index=StruggleSprite {
-        if !place_meeting(x,y,oPlayer) { //We're struggling but the player's gone
+        if !place_meeting(x,y,oPlayer) { //We&#x27;re struggling but the player&#x27;s gone
             sprite_index=ProneSprite //Seems like we should get up, but whatever.
         }    
     }
 
-    if State="Stagger" {
+    if State=&quot;Stagger&quot; {
         hspeed=0
         image_speed=0
         sprite_index=StandingSprite
@@ -790,13 +793,13 @@ if sprite_index=GunResetSprite {
     }
 }
 if sprite_index=GunMisfireSprite { 
-    if Type="Enforcer" &amp;&amp; image_index=12 or Type="Pro" &amp;&amp; image_index=10 or Type="Guard" &amp;&amp; image_index=30 {
+    if Type=&quot;Enforcer&quot; &amp;&amp; image_index=12 or Type=&quot;Pro&quot; &amp;&amp; image_index=10 or Type=&quot;Guard&quot; &amp;&amp; image_index=30 {
         sound_play(aPistolLoad) 
         image_index=image_index+1
     }
 }
 
-if State="Moving" or State="Patrol" {
+if State=&quot;Moving&quot; or State=&quot;Patrol&quot; {
                 
                 if hspeed&lt;0 {
                     Distance=room_width-x
@@ -838,7 +841,7 @@ if State="Moving" or State="Patrol" {
             
         
 
-} else if State="Guarding" {
+} else if State=&quot;Guarding&quot; {
     
                 
                 PreserveRight()
@@ -862,23 +865,23 @@ if State="Moving" or State="Patrol" {
         image_speed=0
     }
     
-} else if State="Stagger" {
+} else if State=&quot;Stagger&quot; {
     
     Accelerate(0)
     
-} else if State="Eyes on hostile" &amp;&amp; abs(oPlayer.x-x)&gt;60 { //And we're not already shootingsprite
+} else if State=&quot;Eyes on hostile&quot; &amp;&amp; abs(oPlayer.x-x)&gt;60 { //And we&#x27;re not already shootingsprite
     if sprite_index!=sGesslerDraw {
         sprite_index=ShootingSprite
         image_index=0
         image_speed=0
     }
 }
-if ((State) == ("Dead"))
+if ((State) == (&quot;Dead&quot;))
 {
-    exit;
+    action_425();
 }
 // Gravity
-//if State="Stunned" { exit } //Just for debug purposes
+//if State=&quot;Stunned&quot; { exit } //Just for debug purposes
 
 
 if vspeed!=0 or abs(hspeed)&gt;Speed {
@@ -888,19 +891,19 @@ if vspeed!=0 or abs(hspeed)&gt;Speed {
     }
     if instance_exists(BreakThisGlass) {
         BreakThisGlass.Breaker=self.id
-        if State="Stagger" { Achieve("Enforcer") }
+        if State=&quot;Stagger&quot; { Achieve(&quot;Enforcer&quot;) }
         with BreakThisGlass {
             GlassBrokenBy(Breaker)
         }
     }
 }    
 
-if (place_meeting(x,y,oSolid) or place_meeting(x,y,oGlass)) &amp;&amp; State!="Stagger" {
+if (place_meeting(x,y,oSolid) or place_meeting(x,y,oGlass)) &amp;&amp; State!=&quot;Stagger&quot; {
     NearestFreeSpotHorizontal()
     NearestFreeSpotVertical()
 }
 
-if State!="Falling" &amp;&amp; (place_meeting(x,y+1,oSolid) or place_meeting(x,y+1,oGlass)) { //Ground beneath our feet
+if State!=&quot;Falling&quot; &amp;&amp; (place_meeting(x,y+1,oSolid) or place_meeting(x,y+1,oGlass)) { //Ground beneath our feet
 
     gravity=0
     vspeed=0
@@ -910,30 +913,30 @@ if State!="Falling" &amp;&amp; (place_meeting(x,y+1,oSolid) or place_meeting(x,y
     if CollisionWall=noone { CollisionWall=instance_place(x+hspeed,y,oGlass) }
 
 
-    if instance_exists(CollisionWall) &amp;&amp; State!="Falling" { //Gonna run into a wall
-       if State="Patrol" {
+    if instance_exists(CollisionWall) &amp;&amp; State!=&quot;Falling&quot; { //Gonna run into a wall
+       if State=&quot;Patrol&quot; {
             hspeed=hspeed*-1
             image_xscale=image_xscale*-1
-       } else if State="Pinned" {
+       } else if State=&quot;Pinned&quot; {
             hspeed=0
             oPlayer.hspeed=0
-       } else if State="Stagger" { //Only Enforcers get this
-            if CollisionWall.object_index!=oWindow &amp;&amp; CollisionWall.object_index!=oWindowBreakable &amp;&amp; CollisionWall.object_index!=oWindowLeft &amp;&amp; CollisionWall.object_index!=oWindowBreakableLeft { //If it's glass, we don't want it to stop us
+       } else if State=&quot;Stagger&quot; { //Only Enforcers get this
+            if CollisionWall.object_index!=oWindow &amp;&amp; CollisionWall.object_index!=oWindowBreakable &amp;&amp; CollisionWall.object_index!=oWindowLeft &amp;&amp; CollisionWall.object_index!=oWindowBreakableLeft { //If it&#x27;s glass, we don&#x27;t want it to stop us
                 hspeed=0
             }
        } else {
           hspeed=0
-          State="Guarding"
+          State=&quot;Guarding&quot;
        }
     }
 
-    if !place_meeting(x+((bbox_right-bbox_left)*image_xscale),y+1,oSolid) &amp;&amp; !place_meeting(x+((bbox_right-bbox_left)*image_xscale),y+1,oGlass) { //Don't patrol off edges
-                    if State="Patrol" {
+    if !place_meeting(x+((bbox_right-bbox_left)*image_xscale),y+1,oSolid) &amp;&amp; !place_meeting(x+((bbox_right-bbox_left)*image_xscale),y+1,oGlass) { //Don&#x27;t patrol off edges
+                    if State=&quot;Patrol&quot; {
                         hspeed=hspeed*-1
                         image_xscale=image_xscale*-1
-                    } else if hspeed!=0 &amp;&amp; State!="Stagger" &amp;&amp; alarm[4]=-1 {
+                    } else if hspeed!=0 &amp;&amp; State!=&quot;Stagger&quot; &amp;&amp; alarm[4]=-1 {
                         hspeed=0
-                        State="Guarding"
+                        State=&quot;Guarding&quot;
                         alarm[4]=180 //Patrol then
                     }
     }
@@ -941,7 +944,7 @@ if State!="Falling" &amp;&amp; (place_meeting(x,y+1,oSolid) or place_meeting(x,y
     if place_meeting(x,y,oSoundZone) {
         Indoors=true
     } else {
-        if Indoors=true  &amp;&amp; State="Patrol" { //We've wandered outside &amp;&amp; State="Patrol"
+        if Indoors=true  &amp;&amp; State=&quot;Patrol&quot; { //We&#x27;ve wandered outside &amp;&amp; State=&quot;Patrol&quot;
             hspeed=hspeed*-1
             image_xscale=image_xscale*-1
         }
@@ -949,7 +952,7 @@ if State!="Falling" &amp;&amp; (place_meeting(x,y+1,oSolid) or place_meeting(x,y
     }
 
 
-} else { //No ground beneath our feet  State="Falling" or (!place_meeting(x,y+1,oSolid) and !place_meeting(x,y+1,oGlass))
+} else { //No ground beneath our feet  State=&quot;Falling&quot; or (!place_meeting(x,y+1,oSolid) and !place_meeting(x,y+1,oGlass))
 
     GlassToBreak=collision_line(x,y,x+hspeed,y+vspeed,oGlassCeiling,true,true)
     if instance_exists(GlassToBreak) {
@@ -979,7 +982,7 @@ if State!="Falling" &amp;&amp; (place_meeting(x,y+1,oSolid) or place_meeting(x,y
         }
         Mobility=false
         if sprite_index!=FallingSprite &amp;&amp; !place_meeting(x,y+sprite_height/2,oSolid) {
-            State="Falling"
+            State=&quot;Falling&quot;
             //PreserveBottom()
             if x&gt;xprevious { PreserveLeft() } else { PreserveRight() }
             sprite_index=FallingSprite
@@ -996,79 +999,79 @@ if State!="Falling" &amp;&amp; (place_meeting(x,y+1,oSolid) or place_meeting(x,y
 EnemyVisionTest() //Cursor goes red if enemy watching it
 // Description
 /*
-if Type="Guard" { 
-    CustomDescription("Guards shoot you on sight. Jump on them, then left click to knock them out.")
-} else if Type="Pro" {
-    CustomDescription("Pros shoot on sight, regardless of whether you have them at gunpoint.")
-} else if Type="Enforcer" {
-    CustomDescription("Enforcers can't be pinned down, but a strong pounce will stagger them.")
+if Type=&quot;Guard&quot; { 
+    CustomDescription(&quot;Guards shoot you on sight. Jump on them, then left click to knock them out.&quot;)
+} else if Type=&quot;Pro&quot; {
+    CustomDescription(&quot;Pros shoot on sight, regardless of whether you have them at gunpoint.&quot;)
+} else if Type=&quot;Enforcer&quot; {
+    CustomDescription(&quot;Enforcers can&#x27;t be pinned down, but a strong pounce will stagger them.&quot;)
 }
 */
 
 MoveDescriber()
 
 if PunchCount&gt;10 {
-    oTutorial.Text="It, er, only takes one punch to knock them out."
+    oTutorial.Text=&quot;It, er, only takes one punch to knock them out.&quot;
     oTutorial.alarm[0]=60
 } 
 
 if PunchCount&gt;20 {
-    oTutorial.Text="But what you're doing is fine too. That's probably OK."
+    oTutorial.Text=&quot;But what you&#x27;re doing is fine too. That&#x27;s probably OK.&quot;
     oTutorial.alarm[0]=60
 } 
 if PunchCount&gt;30 {
-    oTutorial.Text="OK, you can stop now."
+    oTutorial.Text=&quot;OK, you can stop now.&quot;
     oTutorial.alarm[0]=60
 } 
 if PunchCount&gt;40 {
-    oTutorial.Text="There's no achievement for this."
+    oTutorial.Text=&quot;There&#x27;s no achievement for this.&quot;
     oTutorial.alarm[0]=60
 }
 if PunchCount&gt;65 {
-    Achieve("PunchCount")
-    oTutorial.Text="Jesus Christ."
+    Achieve(&quot;PunchCount&quot;)
+    oTutorial.Text=&quot;Jesus Christ.&quot;
     oTutorial.alarm[0]=60
 }
 if PunchCount&gt;80 {
-    oTutorial.Text="Wait, are you just doing this to see if there are any more messages?"
+    oTutorial.Text=&quot;Wait, are you just doing this to see if there are any more messages?&quot;
     oTutorial.alarm[0]=60
 }
 if PunchCount&gt;100 {
-    oTutorial.Text="Because that is among the worst reasons to punch someone in the face "+string(PunchCount)+" times."
+    oTutorial.Text=&quot;Because that is among the worst reasons to punch someone in the face &quot;+string(PunchCount)+&quot; times.&quot;
     oTutorial.alarm[0]=60
 }
-// If we're on the right floor, head to x
+// If we&#x27;re on the right floor, head to x
 if instance_exists(FinalDestination) {
     if abs(abs(FinalDestination.y)-abs(Floor))&lt;64 {
             DestinationX=FinalDestination.x
         }
 }
 // Facing
-if State!="Pinned" &amp;&amp; State!="Falling" &amp;&amp; State!="Dead" &amp;&amp; State!="Unconscious" &amp;&amp; Mobility=true {
-    if hspeed&gt;0 &amp;&amp; image_xscale=-1 { image_xscale=1 } else if hspeed&lt;0 &amp;&amp; image_xscale=1 {image_xscale=-1} //Look where you're going
+if State!=&quot;Pinned&quot; &amp;&amp; State!=&quot;Falling&quot; &amp;&amp; State!=&quot;Dead&quot; &amp;&amp; State!=&quot;Unconscious&quot; &amp;&amp; Mobility=true {
+    if hspeed&gt;0 &amp;&amp; image_xscale=-1 { image_xscale=1 } else if hspeed&lt;0 &amp;&amp; image_xscale=1 {image_xscale=-1} //Look where you&#x27;re going
 }
 // Pinned movement
-if State="Pinned" {
-    if Contact="Pinned" { //Player is actually pinning me
+if State=&quot;Pinned&quot; {
+    if Contact=&quot;Pinned&quot; { //Player is actually pinning me
        x=oPlayer.x
-       UseTip("Click: Punch#
-Hold: Jump off")
+       UseTip(&quot;Click: Punch#
+Hold: Jump off&quot;)
       } else {
-        with oPlayer {GetOffBody("Right")}
+        with oPlayer {GetOffBody(&quot;Right&quot;)}
       }
       if Opponent!=self.id {
-        with oPlayer {GetOffBody("Right")}
+        with oPlayer {GetOffBody(&quot;Right&quot;)}
       }
-} else if State="Stunned" {
+} else if State=&quot;Stunned&quot; {
     if OutCount &gt; 0 { OutCount=OutCount-1 } else {
         Mobility=true
         sprite_index=OldSprite
-        Speech=""
+        Speech=&quot;&quot;
         Panic()
     }
-} else if (State="Unconscious" or State="Dead") &amp;&amp; Contact="Pinned" &amp;&amp; Opponent=self.id {
-    UseTip("Click: Punch#
-A or D: Get off")
+} else if (State=&quot;Unconscious&quot; or State=&quot;Dead&quot;) &amp;&amp; Contact=&quot;Pinned&quot; &amp;&amp; Opponent=self.id {
+    UseTip(&quot;Click: Punch#
+A or D: Get off&quot;)
 }
 // Drawing
 if oInventory.Selection=2 &amp;&amp; oInventory.OldSelection!=2 {
@@ -1078,11 +1081,20 @@ if oInventory.Selection=2 &amp;&amp; oInventory.OldSelection!=2 {
     depth=OldDepth
 }
 // Stuck check
-if State="Moving" &amp;&amp; hspeed=0 &amp;&amp; StuckLocation!=x {
+if State=&quot;Moving&quot; &amp;&amp; hspeed=0 &amp;&amp; StuckLocation!=x {
     StuckLocation=x
     alarm[4]=30
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>cursor_sprite=sCursorWhite
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>cursor_sprite=sCursorWhite
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

@@ -1,4 +1,21 @@
-<sprite><type>0</type><xorig>50</xorig><yorigin>75</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>0</bbox_left><bbox_right>51</bbox_right><bbox_top>62</bbox_top><bbox_bottom>100</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+<sprite>
+  <xorig>50</xorig>
+  <yorigin>75</yorigin>
+  <colkind>1</colkind>
+  <coltolerance>0</coltolerance>
+  <sepmasks>0</sepmasks>
+  <bboxmode>0</bboxmode>
+  <bbox_left>0</bbox_left>
+  <bbox_right>51</bbox_right>
+  <bbox_top>62</bbox_top>
+  <bbox_bottom>100</bbox_bottom>
+  <HTile>0</HTile>
+  <VTile>0</VTile>
+  <TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups>
+  <For3D>0</For3D>
+  <width>101</width>
+  <height>101</height>
+  <frames>
     <frame index="0">images\sProDeadUp_0.png</frame>
     <frame index="1">images\sProDeadUp_1.png</frame>
     <frame index="2">images\sProDeadUp_2.png</frame>
@@ -6,4 +23,5 @@
     <frame index="4">images\sProDeadUp_4.png</frame>
     <frame index="5">images\sProDeadUp_5.png</frame>
     <frame index="6">images\sProDeadUp_6.png</frame>
-</frames></sprite>
+  </frames>
+</sprite>

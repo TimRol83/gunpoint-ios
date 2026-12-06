@@ -15,5 +15,5 @@
     
     Log("Line said, heading to "+string(real(Line[argument0+1])))
     
-    if (string_digits(string(Line[argument0+1])) != "") { GoToDialogueAt(real(Line[argument0+1])); } //Follow the address beneath the text we just said
+    GoToDialogueAt(real(Line[argument0+1])) //Follow the address beneath the text we just said
     

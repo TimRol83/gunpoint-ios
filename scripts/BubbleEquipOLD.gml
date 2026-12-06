@@ -1,7 +1,7 @@
-scr_set_font(global.fTutorial)
+draw_set_font(fTutorial)
 
-    Width=scr_string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
-    Height=scr_string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)*1.1
+    Width=string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
+    Height=string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)*1.1
     Left=floor(BubbleX-Width)
     Right=BubbleX
     Bottom=floor(BubbleY+Height/2)
@@ -19,4 +19,4 @@ scr_set_font(global.fTutorial)
     draw_set_alpha(1)
    //draw_roundrect(Left,Top,Right,Bottom,true);//Border
     //Text
-   scr_draw_text_ext(Left+10,Top,BubbleText,global.LineGap,global.MaxTextWidth);
+   draw_text_ext(Left+10,Top,BubbleText,global.LineGap,global.MaxTextWidth);

@@ -1,37 +1,15 @@
-<room><caption></caption><width>1024</width><height>600</height><vsnap>16</vsnap><hsnap>16</hsnap><isometric>0</isometric><speed>60</speed><persistent>0</persistent><colour>7296068</colour><showcolour>-1</showcolour><code>scr_init_sprite_fonts();
-scr_init_sprite_fonts();
-NullTarget = noone;
-for (var tc=0; tc&lt;10; tc+=1) { global.TheCircuits[tc] = noone; }
-global.Tile=bOfficeTile;
-global.CrosslinkTile=bOfficeTileCrosslink;
-Contact = 0;
-FuckImStuck = 0;
-SecondContact = 0;
-key_down = 0;
-key_jump = 0;
-key_left = 0;
-key_right = 0;
-key_up = 0;
-pan_down = 0;
-pan_left = 0;
-pan_right = 0;
-pan_up = 0;
-global.BorderFactorX=2.5;
-global.BorderFactorY=2.5;
-global.UpBoostRange=200;
-global.ActPolice1Pay=1000;
-virtual_key_add(30,display_get_gui_height()-150,110,110,ord('A'));
-virtual_key_add(160,display_get_gui_height()-150,110,110,ord('D'));
-virtual_key_add(95,display_get_gui_height()-260,110,90,ord('W'));
-virtual_key_add(95,display_get_gui_height()-60,110,60,ord('S'));
-virtual_key_add(display_get_gui_width()-160,display_get_gui_height()-160,130,130,vk_space);
-virtual_key_add(display_get_gui_width()-160,display_get_gui_height()-310,130,120,vk_alt);
-virtual_key_add(30,display_get_gui_height()-150,110,110,vk_left);
-virtual_key_add(160,display_get_gui_height()-150,110,110,vk_right);
-virtual_key_add(95,display_get_gui_height()-260,110,90,vk_up);
-virtual_key_add(95,display_get_gui_height()-60,110,60,vk_down);
-virtual_key_add(display_get_gui_width()-160,display_get_gui_height()-160,130,130,vk_space);
-virtual_key_add(display_get_gui_width()-160,display_get_gui_height()-310,130,120,ord('E'));
+<room>
+  <caption></caption>
+  <width>1024</width>
+  <height>600</height>
+  <vsnap>16</vsnap>
+  <hsnap>16</hsnap>
+  <isometric>0</isometric>
+  <speed>60</speed>
+  <persistent>0</persistent>
+  <colour>7296068</colour>
+  <showcolour>-1</showcolour>
+  <code>scr_init_fonts();
 //Declarations
 globalvar key_right, key_left, key_up, key_down, key_jump, pan_right, pan_left, pan_up, pan_down, Contact, SecondContact,FuckImStuck,
 theGravity,BottomDifference,OtherSpriteIndex,Opponent,LineGap,MaxTextWidth,TextMargin,dot_x,dot_y,WASD,FuturePlayerX,FuturePlayerY,
@@ -45,8 +23,8 @@ global.Steam=true
 global.Demo=false
 //Remember to enable buy links before release
 global.Press=true
-//if file_exists(working_directory+"\Press.gun") { global.Press=true } else { global.Press=false }
-global.BetaListURL="http://eepurl.com/z8bnP"
+//if file_exists(working_directory+&quot;\Press.gun&quot;) { global.Press=true } else { global.Press=false }
+global.BetaListURL=&quot;http://eepurl.com/z8bnP&quot;
 
 //FMOD sound
 LoadFMOD()
@@ -60,8 +38,8 @@ global.SavedCrosslinkInstance=noone
 global.Commentary=noone
 global.CommentaryInstance=noone
 global.Commentator=noone
-global.LastAchievement=""
-global.ExitURL=""
+global.LastAchievement=&quot;&quot;
+global.ExitURL=&quot;&quot;
 
 //Patch-safe progress saving
 GetDocsFolder()
@@ -76,7 +54,7 @@ Steam_UserStats_RequestCurrentStats()
 
 
 //Progress: 1 is completed, 0 is available, -1 is not available yet
-global.StartRoom=MainTitle
+global.StartRoom=Intro
 global.IntroCompleted=-1
 global.OneCompleted=-1
 global.TwoCompleted=-1
@@ -121,15 +99,15 @@ global.GesslerDead=false
 global.GesslerPoliceTime=45
 
 //Folders
-directory_create(global.Documents + "\Savegames")
-directory_create(global.Documents + "\Settings")
-directory_create(global.Documents + "\Levels")
-directory_create(global.Documents + "\Levels\Autosaves")
+directory_create(global.Documents + &quot;\Savegames&quot;)
+directory_create(global.Documents + &quot;\Settings&quot;)
+directory_create(global.Documents + &quot;\Levels&quot;)
+directory_create(global.Documents + &quot;\Levels\Autosaves&quot;)
 
-global.LevelToLoad=""
-global.RealLevelName=""
+global.LevelToLoad=&quot;&quot;
+global.RealLevelName=&quot;&quot;
 global.StraightToShop=false
-global.ControlSet="W, A, S, D"
+global.ControlSet=&quot;W, A, S, D&quot;
 global.CursorKeys=false
 global.BackgroundColour=make_color(15,21,33)
 global.CrosslinkBackgroundColour=make_color(3,5,7)
@@ -155,7 +133,7 @@ global.ShowTutorials=true
 global.CrosslinkHighlightEnabled=true
 global.DescriptionsEnabled=true
 global.MusicVolume=0.4
-global.MusicFile=global.Documents + "\Settings\Music.gun"
+global.MusicFile=global.Documents + &quot;\Settings\Music.gun&quot;
 DeleteMusicFile()
 
 //Player assets        
@@ -218,10 +196,10 @@ global.Punches[3]=aPunch4
 global.CrosslinkKey=vk_alt
 global.JumpKey=vk_space
 global.GunKey=vk_shift
-key_right   = ord('D')
-key_left    = ord('A')
-key_up      = ord('W')
-key_down    = ord('S')
+key_right   = ord(&#x27;D&#x27;)
+key_left    = ord(&#x27;A&#x27;)
+key_up      = ord(&#x27;W&#x27;)
+key_down    = ord(&#x27;S&#x27;)
 pan_right   = vk_right
 pan_left    = vk_left
 pan_up      = vk_up
@@ -229,7 +207,7 @@ pan_down    = vk_down
 
 
 //Initialising
-global.Brief=""
+global.Brief=&quot;&quot;
 global.Pay=0
 
 global.TheCircuits[0]=noone
@@ -294,30 +272,35 @@ global.MusicVolume=0
 }    
 
 //Load progress if poss
-global.ProgressFilename=global.Documents + "Savegames\Progress.gun"
+global.ProgressFilename=global.Documents + &quot;Savegames\Progress.gun&quot;
 
-//Check what res I'm currently running - we'll overwrite this if a res file exists (there'll only be one of those if there's also a progress file)
+//Check what res I&#x27;m currently running - we&#x27;ll overwrite this if a res file exists (there&#x27;ll only be one of those if there&#x27;s also a progress file)
 global.NativeWidth=display_get_width()
 global.NativeHeight=display_get_height()
 global.screenScale=1
 ReadInResolution() //Load saved res if there is one, else set to native    
     
-if file_exists(global.ProgressFilename) &amp;&amp; global.CheatsEnabled=false { //For now, let's not load progress at all in dev mode.
+if file_exists(global.ProgressFilename) &amp;&amp; global.CheatsEnabled=false { //For now, let&#x27;s not load progress at all in dev mode.
     LoadProgress() //Will load a save if we have a compatible one
-    exit //If there's a compatible save, we load it instead of starting. If there isn't, we load progress and go to Mission Room. Never go to StartRoom.
+    exit //If there&#x27;s a compatible save, we load it instead of starting. If there isn&#x27;t, we load progress and go to Mission Room. Never go to StartRoom.
 }
 
-if global.Editing=true { //Can't think why it would be, on first boot.
+if global.Editing=true { //Can&#x27;t think why it would be, on first boot.
         GoToRoom(Editor)
 } else {
-    if file_exists(global.Documents+"Settings\Resolution.txt")=true {
+    if file_exists(global.Documents+&quot;Settings\Resolution.txt&quot;)=true {
         GoToRoom(global.StartRoom)
     } else { //No res file! Let the player set one in windowed mode.
-        GoToRoom(global.StartRoom)
+        GoToRoom(Resolution)
     }
 }
     
-</code><enableViews>-1</enableViews><clearViewBackground>-1</clearViewBackground><clearDisplayBuffer>-1</clearDisplayBuffer><makerSettings><isSet>0</isSet><w>0</w><h>0</h><showGrid>0</showGrid><showObjects>0</showObjects><showTiles>0</showTiles><showBackgrounds>0</showBackgrounds><showForegrounds>0</showForegrounds><showViews>0</showViews><deleteUnderlyingObj>0</deleteUnderlyingObj><deleteUnderlyingTiles>0</deleteUnderlyingTiles><page>0</page><xoffset>0</xoffset><yoffset>0</yoffset></makerSettings><backgrounds>
+</code>
+  <enableViews>-1</enableViews>
+  <clearViewBackground>-1</clearViewBackground>
+  <clearDisplayBuffer>-1</clearDisplayBuffer>
+  <makerSettings><isSet>0</isSet><w>0</w><h>0</h><showGrid>0</showGrid><showObjects>0</showObjects><showTiles>0</showTiles><showBackgrounds>0</showBackgrounds><showForegrounds>0</showForegrounds><showViews>0</showViews><deleteUnderlyingObj>0</deleteUnderlyingObj><deleteUnderlyingTiles>0</deleteUnderlyingTiles><page>0</page><xoffset>0</xoffset><yoffset>0</yoffset></makerSettings>
+  <backgrounds>
     <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
     <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
     <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
@@ -326,17 +309,19 @@ if global.Editing=true { //Can't think why it would be, on first boot.
     <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
     <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
     <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
-</backgrounds><views>
-    <view visible="-1" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1024" hview="600" xport="0" yport="0" wport="1024" hport="600" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="640" hview="480" xport="0" yport="0" wport="640" hport="480" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-</views><instances>
-
-</instances><tiles>
-
-</tiles><PhysicsWorld>0</PhysicsWorld><PhysicsWorldTop>0</PhysicsWorldTop><PhysicsWorldLeft>0</PhysicsWorldLeft><PhysicsWorldRight>1024</PhysicsWorldRight><PhysicsWorldBottom>768</PhysicsWorldBottom><PhysicsWorldGravityX>0</PhysicsWorldGravityX><PhysicsWorldGravityY>10</PhysicsWorldGravityY><PhysicsWorldPixToMeters>0.100000001490116</PhysicsWorldPixToMeters></room>
+  </backgrounds>
+  <views>
+    <view visible="-1" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1024" hview="600" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1024" hview="600" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1024" hview="600" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1024" hview="600" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1024" hview="600" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1024" hview="600" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1024" hview="600" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1024" hview="600" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+  </views>
+  <instances>
+  </instances>
+  <tiles/>
+  <PhysicsWorld>0</PhysicsWorld>
+</room>

@@ -1,20 +1,36 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if SceneEnded=false {
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if SceneEnded=false {
     ScrollToBottom()
-    SayLineAt(TheirLine,"Them:") //Say the text at line number TheirLine
+    SayLineAt(TheirLine,&quot;Them:&quot;) //Say the text at line number TheirLine
 }
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>EpilogueURL="http://www.pentadact.com/category/conwaysblog/" + 
-"?K=" + string(global.Kills+2) + 
-"&amp;U=" + string(global.Knockouts) +
-"&amp;C0=" + string(Choice0) + 
-"&amp;E1=" + string(Event1) + 
-"&amp;C1=" + string(Choice1) + 
-"&amp;E2=" + string(Event2) + 
-"&amp;C2=" + string(Choice2) + 
-"&amp;C3=" + string(Choice3) + 
-"&amp;C4=" + string(Choice4) + 
-"&amp;C5=" + string(Choice5)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>EpilogueURL=&quot;http://www.pentadact.com/category/conwaysblog/&quot; + 
+&quot;?K=&quot; + string(global.Kills+2) + 
+&quot;&amp;U=&quot; + string(global.Knockouts) +
+&quot;&amp;C0=&quot; + string(Choice0) + 
+&quot;&amp;E1=&quot; + string(Event1) + 
+&quot;&amp;C1=&quot; + string(Choice1) + 
+&quot;&amp;E2=&quot; + string(Event2) + 
+&quot;&amp;C2=&quot; + string(Choice2) + 
+&quot;&amp;C3=&quot; + string(Choice3) + 
+&quot;&amp;C4=&quot; + string(Choice4) + 
+&quot;&amp;C5=&quot; + string(Choice5)
 
 /*
 //Remove for final
@@ -22,90 +38,44 @@ global.OneCompleted=0
 GoToRoom(MainTitle)
 */
 
-Achieve("Published")
-action_splash_web(""+EpilogueURL, 1);
+Achieve(&quot;Published&quot;)
+action_splash_web(&quot;&quot;+EpilogueURL, 1);
 GoToRoom(MissionInterface)
 oInventory.QuitMode=true
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="8"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Scrap - restore to alarm1 when webiste ready
-action_splash_web(""+EpilogueURL, 1);
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>BottomLine = 0;
-BoxWidth = 0;
-C0 = 0;
-C1 = 0;
-C2 = 0;
-C3 = 0;
-C4 = 0;
-C5 = 0;
-CaseNotesHover = 0;
-CenterOnScree = 0;
-ChoiceBubbl = 0;
-ChoicesTop = 0;
-ChooseOptio = 0;
-E1 = 0;
-E2 = 0;
-EpilogueURL = 0;
-GoToRoo = 0;
-Hover = 0;
-K = 0;
-LeftBoxX = 0;
-LineYMax = 0;
-MyPortraitX = 0;
-Options = 0;
-Published = 0;
-RightBoxX = 0;
-SayLineA = 0;
-SceneEnded = 0;
-ScrollAmount = 0;
-ScrollToBotto = 0;
-Scrolling = 0;
-ShowConversationSoFa = 0;
-ShowDialogueOption = 0;
-StatusTex = 0;
-TheirLine = 0;
-TheirPortraitX = 0;
-TopLine = 0;
-U = 0;
-action_splash_we = 0;
-draw_rectangl = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_fon = 0;
-draw_set_halig = 0;
-draw_sprit = 0;
-draw_tex = 0;
-draw_text_ex = 0;
-i = 0;
-keyboard_check_release = 0;
-roun = 0;
-strin = 0;
-BackgroundAlpha = 0;
-CaseNotes = 0;
-ClientBio = 0;
-ClientColour = 0;
-ClientName = 0;
-ClientPortrait = 0;
-oPlayer.visible=false
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="8">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Scrap - restore to alarm1 when webiste ready
+action_splash_web(&quot;&quot;+EpilogueURL, 1);
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>oPlayer.visible=false
 KeyContols=false
 MouseControls=false
 oInventory.ViewFixed=true
 
 CenterOnScreen(self.id)
 
-if oInventory.NextMission=MissionInterface {//Opposite way around to what's intuitive, because this hasn't been changed at the time this gets created.
-    EndCallText="End call"
+if oInventory.NextMission=MissionInterface {//Opposite way around to what&#x27;s intuitive, because this hasn&#x27;t been changed at the time this gets created.
+    EndCallText=&quot;End call&quot;
 } else if room=ActTwo1Brief &amp;&amp; global.Demo=true {
-    EndCallText="Buy game"
+    EndCallText=&quot;Buy game&quot;
 } else {
-    EndCallText="Start mission"
+    EndCallText=&quot;Start mission&quot;
 }
 
-Prefix[0]="0. " //Shouldn't be needed
-Prefix[1]="1. "
-Prefix[2]="2. "
-Prefix[3]="3. "
-Prefix[4]="4. " //Shouldn't be needed
+Prefix[0]=&quot;0. &quot; //Shouldn&#x27;t be needed
+Prefix[1]=&quot;1. &quot;
+Prefix[2]=&quot;2. &quot;
+Prefix[3]=&quot;3. &quot;
+Prefix[4]=&quot;4. &quot; //Shouldn&#x27;t be needed
 ;
 ;
 ;
@@ -141,32 +111,6 @@ Prefix[4]="4. " //Shouldn't be needed
 ;
 ;
 ;
-TopMessageY = y - 150;
-Spacer = 24;
-Top = TopMessageY;
-Bottom = TopMessageY + 300;
-for (var sl=0; sl&lt;100; sl+=1) { SaidLine[sl] = ""; Speaker[sl] = ""; LineY[sl] = 0; }
-NextLineToBeSaid = 1;
-Line[0] = "";
-Line[2] = "";
-Line[3] = "0";
-if (x == 0 &amp;&amp; y == 0) { x = 480; y = 270; }
-AreaWidth = 600;
-ChoiceY = y + 160;
-ChoiceGap = 36;
-EndCallText = "Continue";
-PlayerBubbleX = x - 195;
-ChoiceX = x - 195;
-ResponseDelayMinimum = 15;
-ResponseDelay = 30;
-EndCallText = "Continue";
-_tap_cd = 0;
-OtherBubbleX = x - 225;
-BubbleWidth = 390;
-Bubblewidth = 390;
-LineYMax = y + 150;
-BackgroundAlpha = 0.85;
-ClientColour = c_white;
 ReadInScriptFile()
 
 if room=Epilogue { 
@@ -178,17 +122,21 @@ if room=Epilogue {
 
 LineY[0]=TopMessageY-Spacer
 
-if Line[1]="Them:" { //Start it off with what they say
+if Line[1]=&quot;Them:&quot; { //Start it off with what they say
     if room=Epilogue {
-        Line[2]=string(global.Kills+2) + " dead. " + string(global.Knockouts) + " injured. 20 jobs. $13,000."
+        Line[2]=string(global.Kills+2) + &quot; dead. &quot; + string(global.Knockouts) + &quot; injured. 20 jobs. $13,000.&quot;
     }
-    SayLineAt(2,"Them:")
+    SayLineAt(2,&quot;Them:&quot;)
 }
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Phone background
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Phone background
 CenterOnScreen(self.id)
 
-if (_tap_cd > 0) _tap_cd -= 1;
 draw_sprite(sPhone,0,x,y)
 
 draw_set_alpha(BackgroundAlpha)
@@ -212,31 +160,31 @@ TheirPortraitX=RightBoxX+round(BoxWidth/2)
 draw_sprite(sConwayPortrait,0,MyPortraitX,y-205)//x-388,y-165)
 draw_sprite(ClientPortrait,0,TheirPortraitX,y-205)//x+280,y-165)
 
-scr_set_font(global.fArial10)
+draw_set_font(fArial10)
 draw_set_color(c_white)
-scr_set_halign(fa_center)
+draw_set_halign(fa_center)
 if room=Epilogue { 
-    scr_draw_text(MyPortraitX,y-150,"Conway's Secret Blog")
+    draw_text(MyPortraitX,y-150,&quot;Conway&#x27;s Secret Blog&quot;)
 } else {
-    scr_draw_text(MyPortraitX,y-150,"Richard Conway
-Freelance Spy")
+    draw_text(MyPortraitX,y-150,&quot;Richard Conway
+Freelance Spy&quot;)
 }
 
 CaseNotesHover=false
 
-if CaseNotes!="" {
-    ChoiceBubble(MyPortraitX-46,y-70,"Case Notes") 
-    scr_set_font(global.fArial10)
-    scr_set_halign(fa_center)
+if CaseNotes!=&quot;&quot; {
+    ChoiceBubble(MyPortraitX-46,y-70,&quot;Case Notes&quot;) 
+    draw_set_font(fArial10)
+    draw_set_halign(fa_center)
     if Hover=true {
         CaseNotesHover=true
         draw_set_alpha(0.5)
-        scr_draw_text_ext(MyPortraitX,y-40,CaseNotes,-1,170)
+        draw_text_ext(MyPortraitX,y-40,CaseNotes,-1,170)
         draw_set_alpha(1)
     }
 }
-scr_draw_text(TheirPortraitX,y-150,ClientBio)
-scr_set_halign(fa_left)
+draw_text(TheirPortraitX,y-150,ClientBio)
+draw_set_halign(fa_left)
 // Text bubbles
 if alarm[0]&gt;0 { Scrolling=false }
 
@@ -247,42 +195,57 @@ ChoiceBubble(x+247,ChoiceY-ChoiceGap-10,EndCallText) //Show end call button (tex
 
 if SceneEnded=true &amp;&amp; room!=Epilogue { //On the last line
     if alarm[0]&lt;1 { //Not waiting
-        StatusText(x-51,ChoiceY,ClientName+" has disconnected")
+        StatusText(x-51,ChoiceY,ClientName+&quot; has disconnected&quot;)
     }
 } else { //Not on the last line
     if alarm[0]&gt;0 { //Waiting for a response
-        if room!=Epilogue { StatusText(x-51,ChoiceY,ClientName+" is typing...") }
+        if room!=Epilogue { StatusText(x-51,ChoiceY,ClientName+&quot; is typing...&quot;) }
     } else { //Not waiting
         ShowDialogueOptions() //To save on space
     }
 }
-</string></argument></arguments></action></event>
-    <event eventtype="6" enumb="60"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if TopLine &gt; TopMessageY-6 { exit } //Stop scrolling when the top message is on-screen
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="6" enumb="60">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if TopLine &gt; TopMessageY-6 { exit } //Stop scrolling when the top message is on-screen
 
 i=1
-while string(SaidLine[i])!="" {
+while string(SaidLine[i])!=&quot;&quot; {
 
     LineY[i]=LineY[i]+ScrollAmount
     i=i+1
 
 }
-</string></argument></arguments></action></event>
-    <event eventtype="6" enumb="61"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if BottomLine &lt; LineYMax { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="6" enumb="61">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if BottomLine &lt; LineYMax { exit }
 i=1
-while string(SaidLine[i])!="" {
+while string(SaidLine[i])!=&quot;&quot; {
 
     LineY[i]=LineY[i]-ScrollAmount
     i=i+1
 
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if alarm[0]=-1 &amp;&amp; SceneEnded=false {//We're not waiting for options to be displayed
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if alarm[0]=-1 &amp;&amp; SceneEnded=false {//We&#x27;re not waiting for options to be displayed
 
-if keyboard_check_released(ord('1')) &amp;&amp; Options&gt;0 { //Player picks option 1
+if keyboard_check_released(ord(&#x27;1&#x27;)) &amp;&amp; Options&gt;0 { //Player picks option 1
     ChooseOption(1)
-} else if keyboard_check_released(ord('2')) &amp;&amp; Options&gt;1 { //Player picks option 2
+} else if keyboard_check_released(ord(&#x27;2&#x27;)) &amp;&amp; Options&gt;1 { //Player picks option 2
     ChooseOption(2)
-} else if keyboard_check_released(ord('3')) &amp;&amp; Options&gt;2 { //Player picks option 3
+} else if keyboard_check_released(ord(&#x27;3&#x27;)) &amp;&amp; Options&gt;2 { //Player picks option 3
     ChooseOption(3)
 }
 
@@ -295,5 +258,9 @@ CenterOnScreen(self.id)
 ;
 ;
 ;
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

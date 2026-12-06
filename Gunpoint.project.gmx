@@ -1,754 +1,7 @@
-<assets><Configs name="configs"><Config>Configs\Default</Config></Configs><datafiles number="44">
-    <datafile>
-      <name>ActCorp1Brief.gpc</name>
-      <exists>-1</exists>
-      <size>1660</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActCorp1Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActCorp1Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>188</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActCorp1Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActCorp2Brief.gpc</name>
-      <exists>-1</exists>
-      <size>1736</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActCorp2Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActCorp2Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>461</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActCorp2Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActCorp3Brief.gpc</name>
-      <exists>-1</exists>
-      <size>139</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActCorp3Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActCorp3Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>742</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActCorp3Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActCorp4Brief.gpc</name>
-      <exists>-1</exists>
-      <size>405</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActCorp4Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActCorp4Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>218</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActCorp4Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActOne1Brief.gpc</name>
-      <exists>-1</exists>
-      <size>826</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActOne1Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActOne1Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>713</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActOne1Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActOne2Brief.gpc</name>
-      <exists>-1</exists>
-      <size>589</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActOne2Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActOne3Brief.gpc</name>
-      <exists>-1</exists>
-      <size>1212</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActOne3Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActOne4Brief.gpc</name>
-      <exists>-1</exists>
-      <size>1212</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActOne4Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActOne5Brief.gpc</name>
-      <exists>-1</exists>
-      <size>598</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActOne5Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActOne5Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>576</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActOne5Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice1Brief.gpc</name>
-      <exists>-1</exists>
-      <size>1952</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice1Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice1Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>790</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice1Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice2Brief.gpc</name>
-      <exists>-1</exists>
-      <size>1035</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice2Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice2Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>890</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice2Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice3Brief.gpc</name>
-      <exists>-1</exists>
-      <size>1019</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice3Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice3Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>897</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice3Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice4Brief.gpc</name>
-      <exists>-1</exists>
-      <size>955</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice4Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice4Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>566</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice4Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice5Brief.gpc</name>
-      <exists>-1</exists>
-      <size>585</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice5Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice5DebriefSeen.gpc</name>
-      <exists>-1</exists>
-      <size>1439</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice5DebriefSeen.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActPolice5DebriefUnseen.gpc</name>
-      <exists>-1</exists>
-      <size>2681</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActPolice5DebriefUnseen.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActThreeJacksonDebrief.gpc</name>
-      <exists>-1</exists>
-      <size>918</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActThreeJacksonDebrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActThreeJacksonIntro.gpc</name>
-      <exists>-1</exists>
-      <size>2078</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActThreeJacksonIntro.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActThreeRookeDebrief.gpc</name>
-      <exists>-1</exists>
-      <size>1145</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActThreeRookeDebrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActThreeRookeIntro.gpc</name>
-      <exists>-1</exists>
-      <size>2054</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActThreeRookeIntro.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActTwo1Brief.gpc</name>
-      <exists>-1</exists>
-      <size>1720</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActTwo1Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActTwo1BriefDemo.gpc</name>
-      <exists>-1</exists>
-      <size>3062</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActTwo1BriefDemo.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActTwo1Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>912</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActTwo1Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActTwo2Brief.gpc</name>
-      <exists>-1</exists>
-      <size>496</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActTwo2Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActTwo2Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>299</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActTwo2Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActTwo3Brief.gpc</name>
-      <exists>-1</exists>
-      <size>984</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActTwo3Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActTwo3Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>989</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActTwo3Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActTwo4Brief.gpc</name>
-      <exists>-1</exists>
-      <size>1734</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActTwo4Brief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>ActTwo4Debrief.gpc</name>
-      <exists>-1</exists>
-      <size>230</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/ActTwo4Debrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>CorpGesslerBrief.gpc</name>
-      <exists>-1</exists>
-      <size>481</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/CorpGesslerBrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>CorpGesslerDebrief.gpc</name>
-      <exists>-1</exists>
-      <size>330</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/CorpGesslerDebrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>CorpRookeBrief.gpc</name>
-      <exists>-1</exists>
-      <size>104</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/CorpRookeBrief.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>Epilogue.gpc</name>
-      <exists>-1</exists>
-      <size>2466</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/Epilogue.gpc</filename>
-    </datafile>
-    <datafile>
-      <name>IntroDebrief.gpc</name>
-      <exists>-1</exists>
-      <size>1680</size>
-      <exportAction>2</exportAction>
-      <exportDir></exportDir>
-      <overwrite>0</overwrite>
-      <freeData>-1</freeData>
-      <removeEnd>0</removeEnd>
-      <store>0</store>
-      <ConfigOptions>
-        <Config name="Default">
-          <CopyToMask>9223372036854775807</CopyToMask>
-        </Config>
-      </ConfigOptions>
-      <filename>gpc_data/IntroDebrief.gpc</filename>
-    </datafile>
-  </datafiles>
-  <NewExtensions/><sounds name="sound">
+<assets>
+  <Configs name="configs"><Config>Configs\Default</Config></Configs>
+  <NewExtensions/>
+  <sounds name="sound">
     <sound>sound\sBeep</sound>
     <sound>sound\aPunch4</sound>
     <sound>sound\aElevatorStart</sound>
@@ -834,7 +87,8 @@
     <sound>sound\aHeavyLand</sound>
     <sound>sound\aHightowerCharge</sound>
     <sound>sound\mFiveFloorGoodbye</sound>
-  </sounds><sprites name="sprites">
+  </sounds>
+  <sprites name="sprites">
     <sprite>sprites\sBlock</sprite>
     <sprite>sprites\sGunman</sprite>
     <sprite>sprites\sPlayerPounceGunman</sprite>
@@ -1122,6 +376,7 @@
     <sprite>sprites\sObjectivePolice</sprite>
     <sprite>sprites\sObjectiveCorp</sprite>
     <sprite>sprites\sDotOutline</sprite>
+    <sprite>sprites\sPrankspasm</sprite>
     <sprite>sprites\sMasterLightPolice</sprite>
     <sprite>sprites\sMasterLightPoliceOff</sprite>
     <sprite>sprites\sMasterLightPoliceCrosslink</sprite>
@@ -1247,6 +502,7 @@
     <sprite>sprites\sSilentAlarmActive</sprite>
     <sprite>sprites\sSilentAlarm</sprite>
     <sprite>sprites\sPrankspasmBelt</sprite>
+    <sprite>sprites\sElectricShock</sprite>
     <sprite>sprites\sEnforcerShock</sprite>
     <sprite>sprites\sProShock</sprite>
     <sprite>sprites\sNoisemaker</sprite>
@@ -1340,6 +596,7 @@
     <sprite>sprites\sIntexWallWindow2</sprite>
     <sprite>sprites\sIntexWallWindow3</sprite>
     <sprite>sprites\sIntexWallCEO</sprite>
+    <sprite>sprites\sIntexWall</sprite>
     <sprite>sprites\sIntexDesks1</sprite>
     <sprite>sprites\sIntexDesks2</sprite>
     <sprite>sprites\sIntexTrees</sprite>
@@ -1483,19 +740,20 @@
     <sprite>sprites\sRyanIke</sprite>
     <sprite>sprites\sRyanIkeTalking</sprite>
     <sprite>sprites\sRyanIkeProne</sprite>
-    <sprite>sprites\sFont_fArial10</sprite>
-      <sprite>sprites\sFont_fArial8</sprite>
-      <sprite>sprites\sFont_fChoiceText</sprite>
-      <sprite>sprites\sFont_fConsolas</sprite>
-      <sprite>sprites\sFont_fGeorgia</sprite>
-      <sprite>sprites\sFont_fGeorgia16</sprite>
-      <sprite>sprites\sFont_fLarge</sprite>
-      <sprite>sprites\sFont_fMissionText</sprite>
-      <sprite>sprites\sFont_fRatings</sprite>
-      <sprite>sprites\sFont_fTutorial</sprite>
-      <sprite>sprites\sFont_fTutorialBold</sprite>
-      <sprite>sprites\sFont_font10</sprite>
-  </sprites><backgrounds name="background">
+    <sprite>sprites\spr_font_fArial8</sprite>
+    <sprite>sprites\spr_font_fTutorial</sprite>
+    <sprite>sprites\spr_font_fConsolas</sprite>
+    <sprite>sprites\spr_font_fArial10</sprite>
+    <sprite>sprites\spr_font_fLarge</sprite>
+    <sprite>sprites\spr_font_fMissionText</sprite>
+    <sprite>sprites\spr_font_fChoiceText</sprite>
+    <sprite>sprites\spr_font_fRatings</sprite>
+    <sprite>sprites\spr_font_fGeorgia</sprite>
+    <sprite>sprites\spr_font_fTutorialBold</sprite>
+    <sprite>sprites\spr_font_font10</sprite>
+    <sprite>sprites\spr_font_fGeorgia16</sprite>
+  </sprites>
+  <backgrounds name="background">
     <background>background\bOfficeWall</background>
     <background>background\bDawn</background>
     <background>background\bVentHole</background>
@@ -1683,6 +941,7 @@
     <background>background\bRookeConferenceTableCrosslink</background>
     <background>background\bRookeServersCrosslink</background>
     <background>background\bRookeServers</background>
+    <background>background\bRookeBossOffice</background>
     <background>background\bTXConference</background>
     <background>background\bTXConferenceCrosslink</background>
     <background>background\bTXDesks1Crosslink</background>
@@ -1725,6 +984,7 @@
     <background>background\bIntexWallWindow3</background>
     <background>background\bIntexWallCEO</background>
     <background>background\bIntexWallCEOCrosslink</background>
+    <background>background\bIntexWallCrosslink</background>
     <background>background\bIntexWall</background>
     <background>background\bIntexDesks1</background>
     <background>background\bIntexDesks1Crosslink</background>
@@ -1764,7 +1024,9 @@
     <background>background\bIntexFreeDesks2Crosslink</background>
     <background>background\bIntexServers2</background>
     <background>background\bIntexServers2Crosslink</background>
-</backgrounds><paths name="paths"/><scripts name="scripts">
+  </backgrounds>
+  <paths name="paths"/>
+  <scripts name="scripts">
     <script>scripts\Bubble.gml</script>
     <script>scripts\HuntForPlayer.gml</script>
     <script>scripts\PlayerShot.gml</script>
@@ -2170,122 +1432,10 @@
     <script>scripts\DrawABigBlackBox.gml</script>
     <script>scripts\BreakAnyGlassBetween.gml</script>
     <script>scripts\DemoCheck.gml</script>
-    <script>scripts\Steam_API_Initialise.gml</script>
-    <script>scripts\Steam_API_PostInitialise.gml</script>
-    <script>scripts\Steam_API_RunCallbacks.gml</script>
-    <script>scripts\Steam_UserStats_ClearAchievement.gml</script>
-    <script>scripts\Steam_UserStats_GetAchievement.gml</script>
-    <script>scripts\Steam_UserStats_GetStatInt.gml</script>
-    <script>scripts\Steam_UserStats_RequestCurrentStats.gml</script>
-    <script>scripts\Steam_UserStats_ResetAllStatsAndAchievements.gml</script>
-    <script>scripts\Steam_UserStats_SetAchievement.gml</script>
-    <script>scripts\Steam_UserStats_SetStatInt.gml</script>
-    <script>scripts\screen_refresh.gml</script>
-      <script>scripts\Cancel.gml</script>
-    <script>scripts\CustomDescription.gml</script>
-    <script>scripts\Delgado.gml</script>
-    <script>scripts\Department.gml</script>
-    <script>scripts\FMODUpdate3dPositions.gml</script>
-    <script>scripts\Jackson.gml</script>
-    <script>scripts\List.gml</script>
-    <script>scripts\Pack.gml</script>
-    <script>scripts\Play.gml</script>
-    <script>scripts\Quit.gml</script>
-    <script>scripts\Resolver.gml</script>
-    <script>scripts\Save.gml</script>
-    <script>scripts\Try.gml</script>
-    <script>scripts\Wirejack.gml</script>
-    <script>scripts\action_inherited.gml</script>
-    <script>scripts\action_splash_web.gml</script>
-    <script>scripts\add.gml</script>
-    <script>scripts\base.gml</script>
-    <script>scripts\button.gml</script>
-    <script>scripts\collision_point.gml</script>
-    <script>scripts\delete.gml</script>
-    <script>scripts\directory_create.gml</script>
-    <script>scripts\directory_exists.gml</script>
-    <script>scripts\display_set_all.gml</script>
-    <script>scripts\draw_line.gml</script>
-    <script>scripts\draw_roundrect.gml</script>
-    <script>scripts\draw_set_blend_mode_ext.gml</script>
-    <script>scripts\draw_sprite_stretched.gml</script>
-    <script>scripts\draw_surface_stretched.gml</script>
-    <script>scripts\draw_text_ext.gml</script>
-    <script>scripts\draw_triangle.gml</script>
-    <script>scripts\editor.gml</script>
-    <script>scripts\enalbed.gml</script>
-    <script>scripts\environment_get_variable.gml</script>
-    <script>scripts\execute_shell.gml</script>
-    <script>scripts\exists.gml</script>
-    <script>scripts\extras.gml</script>
-    <script>scripts\file_find_first.gml</script>
-    <script>scripts\file_find_next.gml</script>
-    <script>scripts\floors.gml</script>
-    <script>scripts\free.gml</script>
-    <script>scripts\game.gml</script>
-    <script>scripts\him.gml</script>
-    <script>scripts\instance_place.gml</script>
-    <script>scripts\instance_position.gml</script>
-    <script>scripts\keyboard_check_released.gml</script>
-    <script>scripts\make_color.gml</script>
-    <script>scripts\make_color_rgb.gml</script>
-    <script>scripts\max.gml</script>
-    <script>scripts\mission.gml</script>
-    <script>scripts\mode.gml</script>
-    <script>scripts\mouse.gml</script>
-    <script>scripts\mouse_check_button_released.gml</script>
-    <script>scripts\mouse_wheel_down.gml</script>
-    <script>scripts\mouse_wheel_up.gml</script>
-    <script>scripts\move_towards_point.gml</script>
-    <script>scripts\position_meeting.gml</script>
-    <script>scripts\res.gml</script>
-    <script>scripts\room_set_view_enabled.gml</script>
-    <script>scripts\sound_fade.gml</script>
-    <script>scripts\sound_isplaying.gml</script>
-    <script>scripts\sound_loop.gml</script>
-    <script>scripts\sound_stop.gml</script>
-    <script>scripts\sound_stop_all.gml</script>
-    <script>scripts\sound_volume.gml</script>
-    <script>scripts\soundtrack.gml</script>
-    <script>scripts\sprite_set_alpha_from_sprite.gml</script>
-    <script>scripts\string_delete.gml</script>
-    <script>scripts\string_height_ext.gml</script>
-    <script>scripts\string_replace_all.gml</script>
-    <script>scripts\string_width_ext.gml</script>
-    <script>scripts\tile_add.gml</script>
-    <script>scripts\until.gml</script>
-    <script>scripts\virtual_key_add.gml</script>
-    <script>scripts\wheel.gml</script>
-    <script>scripts\window_get_fullscreen.gml</script>
-    <script>scripts\window_set_fullscreen.gml</script>
-      <script>scripts\scr_init_sprite_fonts.gml</script>
-      <script>scripts\scr_set_font.gml</script>
-      <script>scripts\scr_set_halign.gml</script>
-      <script>scripts\scr_set_valign.gml</script>
-      <script>scripts\scr_char_w.gml</script>
-      <script>scripts\scr_string_width_ext.gml</script>
-      <script>scripts\scr_string_height_ext.gml</script>
-      <script>scripts\scr_string_width.gml</script>
-      <script>scripts\scr_string_height.gml</script>
-      <script>scripts\scr_draw_text_ext.gml</script>
-      <script>scripts\scr_draw_text.gml</script>
-      <script>scripts\scr_draw_text_color.gml</script>
-      <script>scripts\scr_draw_text_ext_color.gml</script>
-      <script>scripts\scr_draw_text_transformed.gml</script>
-  </scripts><fonts name="fonts">
-    <font>fonts\fArial8</font>
-    <font>fonts\fTutorial</font>
-    <font>fonts\fConsolas</font>
-    <font>fonts\fArial10</font>
-    <font>fonts\fLarge</font>
-    <font>fonts\fMissionText</font>
-    <font>fonts\fChoiceText</font>
-    <font>fonts\fRatings</font>
-    <font>fonts\fGeorgia</font>
-    <font>fonts\fTutorialBold</font>
-    <font>fonts\font10</font>
-    <font>fonts\fGeorgia16</font>
-</fonts><objects name="objects">
+    <script>scripts\scr_init_fonts.gml</script>
+  </scripts>
+  <fonts name="fonts"/>
+  <objects name="objects">
     <object>objects\oBlock</object>
     <object>objects\oPlayer</object>
     <object>objects\oDebug</object>
@@ -2551,6 +1701,7 @@
     <object>objects\oShopLongshot</object>
     <object>objects\oTrapdoor</object>
     <object>objects\oTrapdoorClosed</object>
+    <object>objects\oDesk</object>
     <object>objects\oMissionActPolice5</object>
     <object>objects\oMulticircuitGuidance</object>
     <object>objects\o256</object>
@@ -2682,6 +1833,7 @@
     <object>objects\oBulkheadWall</object>
     <object>objects\oGuidanceElevators</object>
     <object>objects\oLoops</object>
+    <object>objects\oShopDropshot</object>
     <object>objects\oShopBattery</object>
     <object>objects\oIntexWallGreyCEO</object>
     <object>objects\oIntexWallGreyLogo</object>
@@ -2695,6 +1847,7 @@
     <object>objects\oIntexWallWindow2</object>
     <object>objects\oIntexWallWindow3</object>
     <object>objects\oIntexWallCEO</object>
+    <object>objects\oIntexWall</object>
     <object>objects\oIntexDesks1</object>
     <object>objects\oIntexDesks2</object>
     <object>objects\oIntexTrees</object>
@@ -2799,7 +1952,8 @@
     <object>objects\oWindowGlowFlat</object>
     <object>objects\oWindowGlowFlatLeft</object>
     <object>objects\oRyanIke</object>
-</objects><rooms name="rooms">
+  </objects>
+  <rooms name="rooms">
     <room>rooms\ZeroSettings</room>
     <room>rooms\Resolution</room>
     <room>rooms\Editor</room>
@@ -2884,6 +2038,23 @@
     <room>rooms\ActPolice4Thin</room>
     <room>rooms\ActPolice4Old</room>
     <room>rooms\TheVault</room>
-</rooms><constants number="0">
-
-</constants><help><rtf>help.rtf</rtf></help><TutorialState><IsTutorial>0</IsTutorial><TutorialName></TutorialName><TutorialPage>0</TutorialPage></TutorialState></assets>
+  </rooms>
+  <datafiles number="14">
+    <datafile><name>ColdHalls.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>ColdHalls.ogg</filename></datafile>
+    <datafile><name>ColdHallsCrosslink.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>ColdHallsCrosslink.ogg</filename></datafile>
+    <datafile><name>FiveFloorGoodbye.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>FiveFloorGoodbye.ogg</filename></datafile>
+    <datafile><name>FiveFloorGoodbyeCrosslink.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>FiveFloorGoodbyeCrosslink.ogg</filename></datafile>
+    <datafile><name>Leviathan.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>Leviathan.ogg</filename></datafile>
+    <datafile><name>LeviathanCrosslink.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>LeviathanCrosslink.ogg</filename></datafile>
+    <datafile><name>LeviathanLowKey.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>LeviathanLowKey.ogg</filename></datafile>
+    <datafile><name>LeviathanLowKeyCrosslink.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>LeviathanLowKeyCrosslink.ogg</filename></datafile>
+    <datafile><name>Security.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>Security.ogg</filename></datafile>
+    <datafile><name>SecurityCrosslink.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>SecurityCrosslink.ogg</filename></datafile>
+    <datafile><name>Shop.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>Shop.ogg</filename></datafile>
+    <datafile><name>SubterfugeShuffle.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>SubterfugeShuffle.ogg</filename></datafile>
+    <datafile><name>SubterfugeShuffleCrosslink.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>SubterfugeShuffleCrosslink.ogg</filename></datafile>
+    <datafile><name>Theme.ogg</name><exists>-1</exists><size>0</size><exportAction>2</exportAction><exportDir></exportDir><overwrite>0</overwrite><freeData>-1</freeData><removeEnd>0</removeEnd><store>0</store><ConfigOptions><Config name="Default"><CopyToMask>9223372036854775807</CopyToMask></Config></ConfigOptions><filename>Theme.ogg</filename></datafile>
+  </datafiles>
+  <help><rtf>help.rtf</rtf></help>
+  <TutorialState><IsTutorial>0</IsTutorial><TutorialName></TutorialName><TutorialPage>0</TutorialPage></TutorialState>
+</assets>

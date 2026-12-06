@@ -1,5 +1,23 @@
-<sprite><type>0</type><xorig>19</xorig><yorigin>32</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>2</bbox_left><bbox_right>35</bbox_right><bbox_top>8</bbox_top><bbox_bottom>65</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+<sprite>
+  <xorig>19</xorig>
+  <yorigin>32</yorigin>
+  <colkind>1</colkind>
+  <coltolerance>0</coltolerance>
+  <sepmasks>0</sepmasks>
+  <bboxmode>0</bboxmode>
+  <bbox_left>2</bbox_left>
+  <bbox_right>35</bbox_right>
+  <bbox_top>8</bbox_top>
+  <bbox_bottom>65</bbox_bottom>
+  <HTile>0</HTile>
+  <VTile>0</VTile>
+  <TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups>
+  <For3D>0</For3D>
+  <width>38</width>
+  <height>66</height>
+  <frames>
     <frame index="0">images\sElevatorOutline_0.png</frame>
     <frame index="1">images\sElevatorOutline_1.png</frame>
     <frame index="2">images\sElevatorOutline_2.png</frame>
-</frames></sprite>
+  </frames>
+</sprite>

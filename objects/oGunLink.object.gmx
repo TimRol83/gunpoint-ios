@@ -1,23 +1,26 @@
-<object><spriteName>sNull</spriteName><solid>0</solid><visible>-1</visible><depth>-6000</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>AccidentalShot = 0;
-Activate = 0;
-ActivateTarge = 0;
-Anchor = 0;
-FixGu = 0;
-LinkTarget = 0;
-NullTarget = 0;
-Owner = 0;
-Shoo = 0;
-ShootingSprite = 0;
-TargetX = 0;
-instance_destro = 0;
-instance_exist = 0;
-InitialiseElectronics()
-Name="a gun"
-ConnectFromText="When trigger is pulled, this gun will activate"
+<object>
+  <spriteName>sNull</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-6000</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>InitialiseElectronics()
+Name=&quot;a gun&quot;
+ConnectFromText=&quot;When trigger is pulled, this gun will activate&quot;
 DetectCircuit()
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if !instance_exists(Owner) { 
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if !instance_exists(Owner) { 
     instance_destroy() 
     exit
 }
@@ -52,5 +55,9 @@ if Activate=true {
 
 Anchor.x=x
 Anchor.y=y
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

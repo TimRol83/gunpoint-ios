@@ -1,3 +1,12 @@
-<object><spriteName>sSoundZone768</spriteName><solid>0</solid><visible>0</visible><depth>1000001</depth><persistent>0</persistent><parentName>oSoundZone</parentName><maskName>&lt;undefined&gt;</maskName><events>
-
-</events></object>
+<object>
+  <spriteName>sSoundZone768</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>1000001</depth>
+  <persistent>0</persistent>
+  <parentName>oSoundZone</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

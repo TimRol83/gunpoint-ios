@@ -1,181 +1,37 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-99999</depth><persistent>-1</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>globalvar Contact; Contact = 0;
-globalvar FuckImStuck; FuckImStuck = 0;
-globalvar SecondContact; SecondContact = 0;
-globalvar key_down; key_down = 0;
-globalvar key_jump; key_jump = 0;
-globalvar key_left; key_left = 0;
-globalvar key_right; key_right = 0;
-globalvar key_up; key_up = 0;
-globalvar pan_down; pan_down = 0;
-globalvar pan_left; pan_left = 0;
-globalvar pan_right; pan_right = 0;
-globalvar pan_up; pan_up = 0;
-global.ElevatorFloor = 0;
-global.LineGap = 0;
-global.MaxTextWidth = 0;
-global.MissionBadges = 0;
-global.MissionBrief = 0;
-global.MissionName = 0;
-global.MissionRating = 0;
-global.MissionRoom = 0;
-global.MissionTime = 0;
-global.Punches = 0;
-global.SaveTime = 0;
-global.StatLog = 0;
-global.TextMargin = 0;
-global.TheCircuits = 0;
-
-ClickedSomething = 0;
-FirstBoot = 0;
-FirstRatingsRun = 0;
-LaptopText = 0;
-Music = 0;
-NewMission = 0;
-NextMission = 0;
-NextRoom = 0;
-Noise = 0;
-OldSelection = 0;
-PunchMax = 0;
-ResCheck = 0;
-Skipped = 0;
-TimeBest = 0;
-Violence = 0;
-Witnesses = 0;
-alarm = 0;
-alarm[0]=60
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-99999</depth>
+  <persistent>-1</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>alarm[0]=60
 global.Time=global.Time+1
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>global.Dead = false;
-globalvar AtLift; AtLift = false; global.AtLift = false;
-global.ShowTutorials = true;
-global.ShowTooltips = true;
-global.MaxTextWidth = 300;
-global.LineGap = 16;
-global.TextMargin = 20;
-for (var tc=0; tc&lt;10; tc+=1) { global.TheCircuits[tc] = noone; }
-AbortMissio = 0;
-BarBottom = 0;
-BarLeft = 0;
-BarRight = 0;
-BarTop = 0;
-BatteryGadgetOwne = 0;
-Border = 0;
-BriefRight = 0;
-CellSize = 0;
-CrosslinkPossible = 0;
-DeleteMusicFil = 0;
-DeleteProgres = 0;
-DrawABigBlackBo = 0;
-DrawBordersAtHighRe = 0;
-EscapePressed = 0;
-FMODfre = 0;
-ForceUseTi = 0;
-GoToRoo = 0;
-IconDescriptio = 0;
-IconY = 0;
-ImportantTutoria = 0;
-ListCustomMission = 0;
-Margin = 0;
-MenuOptionChose = 0;
-MusicVolumeBa = 0;
-OptionClicke = 0;
-OptionHeight = 0;
-OptionLeft = 0;
-OptionRight = 0;
-OptionTop = 0;
-PlayItNow = 0;
-PunchOpacity = 0;
-QuitLo = 0;
-ResChosen = 0;
-ResOptio = 0;
-ResetLevelAutosave = 0;
-Right = 0;
-SaveGameA = 0;
-SaveProgres = 0;
-SaveResToFil = 0;
-SaveResUndoInf = 0;
-ScrollFactor = 0;
-ScrollPosition = 0;
-ShowBriefAndControl = 0;
-ShowLaptopTex = 0;
-ShowPauseMen = 0;
-SkipMissio = 0;
-Spacer = 0;
-Steam_API_PostInitialis = 0;
-Steam_API_RunCallback = 0;
-StopAndFreeIfPlayin = 0;
-SwitchControl = 0;
-Top = 0;
-TryingARes = 0;
-UndoResChang = 0;
-UnloadAllLoop = 0;
-UnloadFMO = 0;
-Unpaus = 0;
-action_splash_we = 0;
-draw_rectangl = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_fon = 0;
-draw_set_halig = 0;
-draw_sprit = 0;
-draw_sprite_ex = 0;
-draw_tex = 0;
-execute_shel = 0;
-file_exist = 0;
-fo = 0;
-game_en = 0;
-i = 0;
-instance_creat = 0;
-instance_deactivate_al = 0;
-instance_exist = 0;
-keyboard_chec = 0;
-keyboard_check_presse = 0;
-keyboard_check_release = 0;
-make_colo = 0;
-mouse_check_butto = 0;
-mouse_wheel_dow = 0;
-mouse_wheel_u = 0;
-roun = 0;
-sound_pla = 0;
-strin = 0;
-window_get_fullscree = 0;
-window_set_fullscree = 0;
-BlackOut = 0;
-ChangingRes = 0;
-ClickedSomething = 0;
-FirstBoot = 0;
-FirstRatingsRun = 0;
-LaptopText = 0;
-Menu = 0;
-Music = 0;
-NewMission = 0;
-NextMission = 0;
-NextRoom = 0;
-Noise = 0;
-OldSelection = 0;
-Paused = 0;
-PunchMax = 0;
-QuitMode = 0;
-ResCheck = 0;
-SaveText = 0;
-Skipped = 0;
-SwitchOut = 0;
-Time = 0;
-TimeBest = 0;
-ViewFixed = 0;
-Violence = 0;
-Witnesses = 0;
-
-Selection=1
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="2">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>Selection=1
 Draw=false
 
     PauseX=round(view_xview+(view_wview/2))
     PauseY=round(view_yview+(view_hview/2))
     
-ControlWords="BASIC CONTROLS
+ControlWords=&quot;BASIC CONTROLS
 Move left and right:
 Climb up and down:
 Aim jump:
@@ -190,9 +46,9 @@ Fire:
 OTHER
 Move your view:
 Engage Hushcracker (if owned):
-"
+&quot;
 
-ControlKeys="
+ControlKeys=&quot;
 A and D
 W and S
 hold left mouse button
@@ -207,7 +63,7 @@ left mouse button
 
 cursor keys
 left click mid-air
-"
+&quot;
 ;
 ;
 ;
@@ -231,8 +87,13 @@ left click mid-air
 ;
 ;
 ;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>scr_set_font(global.fTutorial)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>draw_set_font(fTutorial)
 
 EscapePressed=false
 if keyboard_check_released(vk_escape) {EscapePressed=true}
@@ -241,20 +102,20 @@ DrawBordersAtHighRes()
 
 if Paused=true {
 
-    if instance_exists(oPlayer) { //Shouldn't do, nothing should exist
+    if instance_exists(oPlayer) { //Shouldn&#x27;t do, nothing should exist
         ShowPauseMenu()
     }
 
     PauseX=round(view_xview[0]+(view_wview[0]/2))
     PauseY=round(view_yview[0]+(view_hview[0]/2))
     DrawABigBlackBox()    
-    if (room != Ratings &amp;&amp; room != MissionInterface) draw_sprite(sPhone,0,PauseX,PauseY)
+    draw_sprite(sPhone,0,PauseX,PauseY)
 
-  if LaptopText!="" {
+  if LaptopText!=&quot;&quot; {
   
         ShowLaptopText()
   
-  } else if Menu="Resolution" {
+  } else if Menu=&quot;Resolution&quot; {
 
         OptionTop=PauseY-270
         OptionLeft=PauseX-230
@@ -263,7 +124,7 @@ if Paused=true {
         Margin=3
         
     if room=Resolution {
-        if MenuOptionChosen("Choose a resolution!") {}
+        if MenuOptionChosen(&quot;Choose a resolution!&quot;) {}
         OptionTop=OptionTop+OptionHeight+Margin        
     }
         
@@ -271,12 +132,12 @@ if Paused=true {
         
         if TryingARes=true {
 
-                if MenuOptionChosen("Accept") {
+                if MenuOptionChosen(&quot;Accept&quot;) {
                     SaveResUndoInfo()
                     SaveResToFile()
                     ResChosen=false
                     TryingARes=false
-                    Menu="Main"
+                    Menu=&quot;Main&quot;
                     if room=Resolution { 
                         EscapePressed=false
                         Unpause()
@@ -287,7 +148,7 @@ if Paused=true {
         
         } else {
 
-                if MenuOptionChosen("Try (press Escape to cancel)") {
+                if MenuOptionChosen(&quot;Try (press Escape to cancel)&quot;) {
                     TryingARes=true
                     ChangingRes=true
                     if room=Resolution { GoToRoom(Resolution) } else  { GoToRoom(MissionInterface) }
@@ -303,7 +164,7 @@ if Paused=true {
      
     if TryingARes=true {
                 
-        if MenuOptionChosen("Cancel (Escape)") or EscapePressed=true {
+        if MenuOptionChosen(&quot;Cancel (Escape)&quot;) or EscapePressed=true {
             EscapePressed=false
             UndoResChange()  
             TryingARes=false
@@ -311,13 +172,13 @@ if Paused=true {
     
     } else {
     
-        if room!=Resolution { //Can't cancel at the very start, nothing to go back to.
-        if MenuOptionChosen("Cancel") or EscapePressed=true {
+        if room!=Resolution { //Can&#x27;t cancel at the very start, nothing to go back to.
+        if MenuOptionChosen(&quot;Cancel&quot;) or EscapePressed=true {
             EscapePressed=false
             if ResChosen=true {
                 UndoResChange()    
             }
-            Menu="Main"
+            Menu=&quot;Main&quot;
         }
         }
         
@@ -343,14 +204,14 @@ if Paused=true {
         
         if global.Fullscreen=1 {
         
-            if MenuOptionChosen("Fullscreen (Click for Windowed mode)") { 
+            if MenuOptionChosen(&quot;Fullscreen (Click for Windowed mode)&quot;) { 
                 global.Fullscreen=0
                 ResChosen=true
            }
 
         } else {
         
-           if MenuOptionChosen("Windowed mode (Click for Fullscreen)") { 
+           if MenuOptionChosen(&quot;Windowed mode (Click for Fullscreen)&quot;) { 
                 global.Fullscreen=1
                 ResChosen=true
            }
@@ -359,7 +220,7 @@ if Paused=true {
         
     }
     
-  } else if Menu="Options" {
+  } else if Menu=&quot;Options&quot; {
 
         OptionTop=PauseY-245
         OptionLeft=PauseX-230
@@ -367,9 +228,9 @@ if Paused=true {
         OptionHeight=52
         Margin=12
         
-        if file_exists(working_directory + "\Extras\Commentary\IntroTom.ogg") {
+        if file_exists(working_directory + &quot;\Extras\Commentary\IntroTom.ogg&quot;) {
             OptionHeight=45                
-            if OptionClicked("Developer commentary:",global.CommentaryEnabled) { 
+            if OptionClicked(&quot;Developer commentary:&quot;,global.CommentaryEnabled) { 
                 if global.CommentaryEnabled=true { 
                     global.CommentaryEnabled=false         
                     StopAndFreeIfPlaying(global.CommentaryInstance)
@@ -378,39 +239,39 @@ if Paused=true {
             }
         }  
         
-        if OptionClicked("Use arrow keys instead of W,A,S,D:",global.CursorKeys) { 
+        if OptionClicked(&quot;Use arrow keys instead of W,A,S,D:&quot;,global.CursorKeys) { 
             SwitchControls()
         }
         
-        if OptionClicked("Colour-blind mode:",global.ColourBlind) { 
+        if OptionClicked(&quot;Colour-blind mode:&quot;,global.ColourBlind) { 
             if global.ColourBlind=true { global.ColourBlind=false } else { global.ColourBlind=true }
         }
         
-        if OptionClicked("Mouse-over descriptions:",global.ShowTooltips) { 
+        if OptionClicked(&quot;Mouse-over descriptions:&quot;,global.ShowTooltips) { 
             if global.ShowTooltips=true { global.ShowTooltips=false } else { global.ShowTooltips=true }
         }
         
-        if OptionClicked("Control tips:",global.ShowUseTips) { 
+        if OptionClicked(&quot;Control tips:&quot;,global.ShowUseTips) { 
             if global.ShowUseTips=true { global.ShowUseTips=false } else { global.ShowUseTips=true }
         }
         
-        if OptionClicked("Tutorial boxes:",global.ShowTutorials) { 
+        if OptionClicked(&quot;Tutorial boxes:&quot;,global.ShowTutorials) { 
             if global.ShowTutorials=true { global.ShowTutorials=false } else { global.ShowTutorials=true }
         }
         
-        if OptionClicked("Highlight objectives:",global.HighlightObjectives) { 
+        if OptionClicked(&quot;Highlight objectives:&quot;,global.HighlightObjectives) { 
             if global.HighlightObjectives=true { global.HighlightObjectives=false } else { global.HighlightObjectives=true }
         }
         
         MusicVolumeBar()
         
-        if MenuOptionChosen("Back") or EscapePressed=true {
+        if MenuOptionChosen(&quot;Back&quot;) or EscapePressed=true {
             EscapePressed=false
-            Menu="Main"
+            Menu=&quot;Main&quot;
             SaveProgress()
         }
   
-  } else if Menu="Level editor" {
+  } else if Menu=&quot;Level editor&quot; {
 
         OptionTop=PauseY-270
         OptionLeft=PauseX-230
@@ -418,9 +279,9 @@ if Paused=true {
         OptionHeight=25
         Margin=3
   
-        if MenuOptionChosen("Create custom mission") {
+        if MenuOptionChosen(&quot;Create custom mission&quot;) {
             Unpause()
-            Menu="Main"
+            Menu=&quot;Main&quot;
             global.Editing=true
             ResetLevelAutosaves()
             GoToRoom(Editor)
@@ -432,12 +293,12 @@ if Paused=true {
 
         OptionTop=OptionTop+20
         
-        if MenuOptionChosen("Back") or EscapePressed=true {
+        if MenuOptionChosen(&quot;Back&quot;) or EscapePressed=true {
             EscapePressed=false
-            Menu="Main"
+            Menu=&quot;Main&quot;
         }
   
-  } else if Menu="New game" {
+  } else if Menu=&quot;New game&quot; {
 
         OptionTop=PauseY-110
         OptionLeft=PauseX-230
@@ -445,17 +306,17 @@ if Paused=true {
         OptionHeight=90
         Margin=20
         
-        if MenuOptionChosen("Confirm#This'll wipe everything except your manual save") {
-            Menu="Main"
+        if MenuOptionChosen(&quot;Confirm#This&#x27;ll wipe everything except your manual save&quot;) {
+            Menu=&quot;Main&quot;
             DeleteProgress()
             UnloadAllLoops()
             Unpause()
             GoToRoom(ZeroSettings)
         }
         
-        if MenuOptionChosen("Back") or EscapePressed=true {
+        if MenuOptionChosen(&quot;Back&quot;) or EscapePressed=true {
             EscapePressed=false
-            Menu="Main"
+            Menu=&quot;Main&quot;
         }
   
   } else {
@@ -469,34 +330,34 @@ if Paused=true {
     OptionRight=Right
     OptionHeight=51
     
-    if MenuOptionChosen("Resume") or EscapePressed=true {
+    if MenuOptionChosen(&quot;Resume&quot;) or EscapePressed=true {
         EscapePressed=false
         Unpause()
     }
     
     if MenuOptionChosen(SaveText) {
         Unpause()
-        SaveGameAs(global.Documents+"Savegames\Manual save.gun")
-        SaveText="Saved"
+        SaveGameAs(global.Documents+&quot;Savegames\Manual save.gun&quot;)
+        SaveText=&quot;Saved&quot;
         Paused=true
         instance_deactivate_all(true)
     }
     
-    if MenuOptionChosen("Load savegame") {
+    if MenuOptionChosen(&quot;Load savegame&quot;) {
         Unpause()
         instance_create(x,y,oGuidanceLoadMenu)  
     }
     
-    if MenuOptionChosen("Options") {
-        Menu="Options"
+    if MenuOptionChosen(&quot;Options&quot;) {
+        Menu=&quot;Options&quot;
     }
     
     if room=MissionInterface {
     
         if global.WindowWidth &gt; 1680 {
         
-          if MenuOptionChosen("Change res (if things look too small)") { //MenuOptionChosen("Change screen size")
-            Menu="Resolution"
+          if MenuOptionChosen(&quot;Change res (if things look too small)&quot;) { //MenuOptionChosen(&quot;Change screen size&quot;)
+            Menu=&quot;Resolution&quot;
             SaveResUndoInfo()
             ResChosen=false
             TryingARes=false
@@ -504,8 +365,8 @@ if Paused=true {
           
         } else {
         
-          if MenuOptionChosen("Change screen size") {
-            Menu="Resolution"
+          if MenuOptionChosen(&quot;Change screen size&quot;) {
+            Menu=&quot;Resolution&quot;
             SaveResUndoInfo()
             ResChosen=false
             TryingARes=false
@@ -514,30 +375,30 @@ if Paused=true {
         }
         
         if global.Demo=true {
-            if MenuOptionChosen("Level editor (not in demo)") {
+            if MenuOptionChosen(&quot;Level editor (not in demo)&quot;) {
             }
         } else {
-            if MenuOptionChosen("Level editor") {
-                Menu="Level editor"
+            if MenuOptionChosen(&quot;Level editor&quot;) {
+                Menu=&quot;Level editor&quot;
                 ScrollPosition=0
             }
         }        
         
     } else if room=Editor {
     
-        if MenuOptionChosen("Level editor") {
-            Menu="Level editor"
+        if MenuOptionChosen(&quot;Level editor&quot;) {
+            Menu=&quot;Level editor&quot;
         }
         
-        if MenuOptionChosen("Back to agency missions") {
-            Menu="Main"
+        if MenuOptionChosen(&quot;Back to agency missions&quot;) {
+            Menu=&quot;Main&quot;
             global.Editing=false
             GoToRoom(MissionInterface)
         }
         
     } else if room=Intro or room=IntroFlashback {
       if global.Demo=false {
-        if MenuOptionChosen("Skip mission ("+string(global.SkipsLeft)+" left)") {
+        if MenuOptionChosen(&quot;Skip mission (&quot;+string(global.SkipsLeft)+&quot; left)&quot;) {
             if global.SkipsLeft&gt;0 {
                 Unpause()
                 SkipMission()
@@ -546,12 +407,12 @@ if Paused=true {
       }
     } else {
     
-        if MenuOptionChosen("Abort mission") {
+        if MenuOptionChosen(&quot;Abort mission&quot;) {
             Unpause()
             AbortMission()
         }
       if global.Demo=false {
-        if MenuOptionChosen("Skip mission ("+string(global.SkipsLeft)+" left)") {
+        if MenuOptionChosen(&quot;Skip mission (&quot;+string(global.SkipsLeft)+&quot; left)&quot;) {
             if global.SkipsLeft&gt;0 {
                 Unpause()
                 SkipMission()
@@ -561,15 +422,15 @@ if Paused=true {
         
     }
     
-    if MenuOptionChosen("Start a new game from scratch") {
-        Menu="New game"
+    if MenuOptionChosen(&quot;Start a new game from scratch&quot;) {
+        Menu=&quot;New game&quot;
     }
 
-    //if MenuOptionChosen("Start from the beginning") {
-        //if file_exists("Savegames\RestartGame.gun") { game_load("Savegames\RestartGame.gun") }
+    //if MenuOptionChosen(&quot;Start from the beginning&quot;) {
+        //if file_exists(&quot;Savegames\RestartGame.gun&quot;) { game_load(&quot;Savegames\RestartGame.gun&quot;) }
     //}
     
-    if MenuOptionChosen("Quit (and autosave)") {
+    if MenuOptionChosen(&quot;Quit (and autosave)&quot;) {
         //Unpause() //Would be nice to start unpaused when we load the savegame, but seems to make some variables be forgotten
         QuitMode=true //This now saves to Latest.gun and quits
     }
@@ -589,7 +450,7 @@ if keyboard_check(vk_delete) &amp;&amp; keyboard_check(vk_shift) {
 
 if instance_exists(oHightowerFinale) {
 
-    if oHightowerFinale.Punches&gt;3 &amp;&amp; oHightowerFinale.sprite_index!=sHightowerKnockout &amp;&amp; Contact="Struggling" &amp;&amp; global.Dead=false {
+    if oHightowerFinale.Punches&gt;3 &amp;&amp; oHightowerFinale.sprite_index!=sHightowerKnockout &amp;&amp; Contact=&quot;Struggling&quot; &amp;&amp; global.Dead=false {
             PunchOpacity=(oHightowerFinale.Punches-3)/(oHightowerFinale.PunchLimit-3)
     } else {
             if PunchOpacity&gt;0 { PunchOpacity=PunchOpacity-(0.5/room_speed) }
@@ -597,12 +458,12 @@ if instance_exists(oHightowerFinale) {
     
     if PunchOpacity&gt;0 { draw_sprite_ext(sBlackBig,0,view_xview[0],view_yview[0],1,1,0,c_white,PunchOpacity) }
     
-    if Contact="Struggling" &amp;&amp; global.ShowUseTips=true { 
+    if Contact=&quot;Struggling&quot; &amp;&amp; global.ShowUseTips=true { 
         if global.Gun=true { 
-            ForceUseTip("Click: Punch
-Right-click: Shoot") 
+            ForceUseTip(&quot;Click: Punch
+Right-click: Shoot&quot;) 
         } else {
-            ForceUseTip("Click: Punch") 
+            ForceUseTip(&quot;Click: Punch&quot;) 
         }
     }
     
@@ -615,22 +476,22 @@ if BlackOut=true {
     if cursor_sprite=sNull { cursor_sprite=sCursorWhite }
 }
 
-scr_set_font(global.fMissionText)
-scr_set_halign(fa_center)
+draw_set_font(fMissionText)
+draw_set_halign(fa_center)
 draw_set_alpha(0.4)
 draw_set_color(c_white)
-if global.Press=false &amp;&amp; global.Demo=false { scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+5),"Beta version of Gunpoint: www.gunpointgame.com") }//Disabled for press
-scr_set_halign(fa_left)
+if global.Press=false &amp;&amp; global.Demo=false { draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+5),&quot;Beta version of Gunpoint: www.gunpointgame.com&quot;) }//Disabled for press
+draw_set_halign(fa_left)
     /*
-scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+20),"global.WindowWidth: "+string(global.WindowWidth))
-scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+40),"global.WindowHeight: "+string(global.WindowHeight))
-scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+60),"global.screenWidth: "+string(global.screenWidth))
-scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+80),"global.screenHeight: "+string(global.screenHeight))
-scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+100),"global.NativeWidth: " +string(global.NativeWidth))
-scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+120),"global.NativeHeight: "+string(global.NativeHeight))
-scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+140),"view_xview[0]: " +string(view_xview[0]))
-scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+160),"view_yview[0]: "+string(view_yview[0]))
-scr_draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+180),"room: "+string(room))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+20),&quot;global.WindowWidth: &quot;+string(global.WindowWidth))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+40),&quot;global.WindowHeight: &quot;+string(global.WindowHeight))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+60),&quot;global.screenWidth: &quot;+string(global.screenWidth))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+80),&quot;global.screenHeight: &quot;+string(global.screenHeight))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+100),&quot;global.NativeWidth: &quot; +string(global.NativeWidth))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+120),&quot;global.NativeHeight: &quot;+string(global.NativeHeight))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+140),&quot;view_xview[0]: &quot; +string(view_xview[0]))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+160),&quot;view_yview[0]: &quot;+string(view_yview[0]))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+180),&quot;room: &quot;+string(room))
 
 */
 // Power readout
@@ -657,15 +518,15 @@ if Selection=2 {
         }
         
         if global.Longshot=1 {
-            IconDescription(global.LongshotCost,sLongshotIcon,"Longshot ready: rewire to or from enemy guns","Not enough power to use the Longshot")
+            IconDescription(global.LongshotCost,sLongshotIcon,&quot;Longshot ready: rewire to or from enemy guns&quot;,&quot;Not enough power to use the Longshot&quot;)
         }
         
         if global.Prankspasm=1 {
-            IconDescription(global.PrankspasmCost,sPrankspasmIcon,"Prankspasm ready: connect a power socket to something to electrify it","Not enough power to use the Prankspasm")
+            IconDescription(global.PrankspasmCost,sPrankspasmIcon,&quot;Prankspasm ready: connect a power socket to something to electrify it&quot;,&quot;Not enough power to use the Prankspasm&quot;)
         }
         
         if global.Hushcracker=1 {
-            IconDescription(global.HushcrackerCost,sHushcrackerIcon,"Hushcracker ready: click mid-air to break glass quietly","Not enough power to use the Hushcracker")
+            IconDescription(global.HushcrackerCost,sHushcrackerIcon,&quot;Hushcracker ready: click mid-air to break glass quietly&quot;,&quot;Not enough power to use the Hushcracker&quot;)
         }
         
     }
@@ -674,16 +535,21 @@ if Selection=2 {
 
     if global.Bullets&gt;0 {
         draw_set_color(c_white)
-        scr_draw_text(view_xview+20, view_yview+20,"Bullets: ")
+        draw_text(view_xview+20, view_yview+20,&quot;Bullets: &quot;)
     
-        for (i=1; i&lt;=global.Bullets; i=i+1) {
+        for (i=1; i&lt;=global.Bullets i=i+1) {
             draw_sprite(sPipFilled,0,view_xview+93+(20*i),view_yview+27)
         }
     }
 
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if keyboard_check(vk_alt) &amp;&amp; keyboard_check_pressed(vk_enter) {
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if keyboard_check(vk_alt) &amp;&amp; keyboard_check_pressed(vk_enter) {
     if window_get_fullscreen() { 
         global.Fullscreen=0
         window_set_fullscreen(0) 
@@ -697,7 +563,7 @@ if !instance_exists(oPlayer) or global.Dead { exit }
 
 //InventoryCount=1+global.Crosslink+oPlayer.HasGun //Surely that is super out-of-date
 
-CrosslinkPossible=(Contact="Down" or Contact="Up" or Contact="Left" or Contact="Right" or Contact="Elevator") &amp;&amp; (KeyControls=true or Contact="Elevator")
+CrosslinkPossible=(Contact=&quot;Down&quot; or Contact=&quot;Up&quot; or Contact=&quot;Left&quot; or Contact=&quot;Right&quot; or Contact=&quot;Elevator&quot;) &amp;&amp; (KeyControls=true or Contact=&quot;Elevator&quot;)
 
 if Selection=2 &amp;&amp; CrosslinkPossible=false {
             Selection=1
@@ -716,11 +582,11 @@ if CrosslinkPossible &amp;&amp; (mouse_wheel_up() or mouse_wheel_down() or keybo
         Selection=2
             sound_play(aCrosslinkOn)
             
-            ImportantTutorial("Use the mouse to pan in Crosslink mode.",90,3)
+            ImportantTutorial(&quot;Use the mouse to pan in Crosslink mode.&quot;,90,3)
     } 
 }
 
-if Selection=2 { MouseControls=false } //Never let me jump if we're in crosslink
+if Selection=2 { MouseControls=false } //Never let me jump if we&#x27;re in crosslink
 
 if ViewFixed=false {
 
@@ -751,16 +617,16 @@ if ViewFixed=false {
         if oInventory.y&gt;room_height-view_hview/2 { oInventory.y=room_height-view_hview/2 }
 
         
-//Don't let the view go outside the room                
+//Don&#x27;t let the view go outside the room                
 if view_xview&lt;0 { view_xview=0 } 
 if view_xview+view_wview&gt;room_width { view_xview=room_width-view_wview }
 if view_yview&lt;0 { view_yview=0 }
 if view_yview+view_hview&gt;room_height { view_yview=room_height-view_hview }
 if ((QuitMode) == (true))
 {
-    if !((global.ExitURL) == (""))
+    if !((global.ExitURL) == (&quot;&quot;))
     {
-        action_splash_web(""+global.ExitURL, 1);
+        action_splash_web(&quot;&quot;+global.ExitURL, 1);
         ;
     }
     QuitMode=false
@@ -782,8 +648,8 @@ if ((QuitMode) == (true))
     
     if global.Dead=false &amp;&amp; global.Editing=false {
         Unpause()
-        SaveGameAs("Savegames\Latest.gun")
-        if room=MissionInterface { SaveProgress() } //If we're on a mission, we saved before we started it. Don't save during, we'd save the completed status.
+        SaveGameAs(&quot;Savegames\Latest.gun&quot;)
+        if room=MissionInterface { SaveProgress() } //If we&#x27;re on a mission, we saved before we started it. Don&#x27;t save during, we&#x27;d save the completed status.
     }
     
     QuitLog()
@@ -793,18 +659,27 @@ if ((QuitMode) == (true))
     UnloadFMOD()
     
     if PlayItNow=1 {
-        execute_shell(global.Documents+"Extras\The Making of Gunpoint.mp4","")
+        execute_shell(global.Documents+&quot;Extras\The Making of Gunpoint.mp4&quot;,&quot;&quot;)
     } else if PlayItNow=2 {
-        execute_shell(global.Documents+"Extras\Soundtrack\","")
+        execute_shell(global.Documents+&quot;Extras\Soundtrack\&quot;,&quot;&quot;)
     } else if PlayItNow=3 {
-        execute_shell(global.Documents+"Extras\Prototype Pack\","")
+        execute_shell(global.Documents+&quot;Extras\Prototype Pack\&quot;,&quot;&quot;)
     }
     game_end();
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 // Steamworks
 Steam_API_RunCallbacks();
 Steam_API_PostInitialise();
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

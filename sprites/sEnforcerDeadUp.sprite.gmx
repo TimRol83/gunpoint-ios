@@ -1,4 +1,21 @@
-<sprite><type>0</type><xorig>63</xorig><yorigin>25</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>0</bbox_left><bbox_right>69</bbox_right><bbox_top>6</bbox_top><bbox_bottom>50</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+<sprite>
+  <xorig>63</xorig>
+  <yorigin>25</yorigin>
+  <colkind>1</colkind>
+  <coltolerance>0</coltolerance>
+  <sepmasks>0</sepmasks>
+  <bboxmode>0</bboxmode>
+  <bbox_left>0</bbox_left>
+  <bbox_right>69</bbox_right>
+  <bbox_top>6</bbox_top>
+  <bbox_bottom>50</bbox_bottom>
+  <HTile>0</HTile>
+  <VTile>0</VTile>
+  <TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups>
+  <For3D>0</For3D>
+  <width>127</width>
+  <height>51</height>
+  <frames>
     <frame index="0">images\sEnforcerDeadUp_0.png</frame>
     <frame index="1">images\sEnforcerDeadUp_1.png</frame>
     <frame index="2">images\sEnforcerDeadUp_2.png</frame>
@@ -9,4 +26,5 @@
     <frame index="7">images\sEnforcerDeadUp_7.png</frame>
     <frame index="8">images\sEnforcerDeadUp_8.png</frame>
     <frame index="9">images\sEnforcerDeadUp_9.png</frame>
-</frames></sprite>
+  </frames>
+</sprite>

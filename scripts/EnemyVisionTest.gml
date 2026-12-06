@@ -1,5 +1,3 @@
-if (!variable_instance_exists(id, "Type")) Type = "Normal";
-if (!variable_instance_exists(id, "Range")) Range = 400;
 CursorHesInFrontOfUs = ((image_xscale=1 && mouse_x > x) or (image_xscale=-1 && x > mouse_x))
 CursorClearLineOfSight = !collision_line(x,y,mouse_x,mouse_y,oBlock,false,true)
 CursorHesVisible = !position_meeting(mouse_x,mouse_y,oDarkness) or point_distance(x,y,mouse_x,mouse_y) < 50 

@@ -6,9 +6,9 @@ if global.ShowUseTips=true {
 
     if string(BubbleText)!="" { 
     
-    scr_set_font(global.fTutorialBold)    
-    Width=scr_string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
-    Height=scr_string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)
+    draw_set_font(fTutorialBold)    
+    Width=string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
+    Height=string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)
     Left=floor(BubbleX-Width/2)
     Right=floor(BubbleX+Width/2)
     Top=floor(oPlayer.bbox_bottom+10)
@@ -20,7 +20,7 @@ if global.ShowUseTips=true {
     draw_rectangle(Left,Top-4,Right-10,Bottom,false)
     draw_set_color(oPlayer.UseTipColour)
     draw_set_alpha(oTutorial.UseTipAlpha)
-    scr_draw_text_ext(Left+5,Top,BubbleText,global.LineGap,global.MaxTextWidth)
+    draw_text_ext(Left+5,Top,BubbleText,global.LineGap,global.MaxTextWidth)
     }
     
 }

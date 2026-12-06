@@ -1,26 +1,45 @@
-<object><spriteName>sElevatorPic</spriteName><solid>0</solid><visible>0</visible><depth>-99999</depth><persistent>0</persistent><parentName>oGuidance</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>BubbleX = 0;
-BubbleY = 0;
-GuidanceBubbl = 0;
-action_inherite = 0;
-action_inherited();
+<object>
+  <spriteName>sElevatorPic</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>-99999</depth>
+  <persistent>0</persistent>
+  <parentName>oGuidance</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>//Only called if visible
 
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//Only called if visible
-
-oTutorial.Text=""
+oTutorial.Text=&quot;&quot;
 oTutorial.Priority=10
 
 BubbleX=x
 BubbleY=y
-GuidanceBubble(sprite_index,"Guards don't see you when you're hidden in an elevator.",375)
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
-if visible=false &amp;&amp; Contact="Elevator" {
+GuidanceBubble(sprite_index,&quot;Guards don&#x27;t see you when you&#x27;re hidden in an elevator.&quot;,375)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
+if visible=false &amp;&amp; Contact=&quot;Elevator&quot; {
     visible=true
-} else if visible=true &amp;&amp; Contact!="Elevator" &amp;&amp; alarm[0]=-1 {
+} else if visible=true &amp;&amp; Contact!=&quot;Elevator&quot; &amp;&amp; alarm[0]=-1 {
     alarm[0]=30
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

@@ -1,37 +1,47 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-99999</depth><persistent>0</persistent><parentName>oDialogue</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>ForceUseTi = 0;
-TipShown = 0;
-action_inherite = 0;
-keyboard_check_release = 0;
-sound_sto = 0;
-event_inherited();
-Enabled = 0;
-Line = 0;
-Speaker = 0;
-action_inherited();
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-99999</depth>
+  <persistent>0</persistent>
+  <parentName>oDialogue</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
 sound_loop(aVibrate)
 
-AddLine("Did you just get thrown out of a plate glass window?",oSelena)
-AddLine("... No?",oPlayer)
-AddLine("I work at the gun company across the road - someone just got thrown out of your apartment window.",oSelena)
-AddLine("I don't want to talk about it.",oPlayer)
-AddLine("I was actually about to call you about something else, but now I'm more interested in this.",oSelena)
-AddLine("Well, try to move on. What did you need?",oPlayer)
-AddLine("My name's Selena Delgado, my boss Rooke says you're some kind of freelance spy? I might have a job for you. Wanna come up?",oSelena)
-AddLine("Sure, buzz me in.",oPlayer)
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
-if Line[0]!="" &amp;&amp; TipShown=false {
+AddLine(&quot;Did you just get thrown out of a plate glass window?&quot;,oSelena)
+AddLine(&quot;... No?&quot;,oPlayer)
+AddLine(&quot;I work at the gun company across the road - someone just got thrown out of your apartment window.&quot;,oSelena)
+AddLine(&quot;I don&#x27;t want to talk about it.&quot;,oPlayer)
+AddLine(&quot;I was actually about to call you about something else, but now I&#x27;m more interested in this.&quot;,oSelena)
+AddLine(&quot;Well, try to move on. What did you need?&quot;,oPlayer)
+AddLine(&quot;My name&#x27;s Selena Delgado, my boss Rooke says you&#x27;re some kind of freelance spy? I might have a job for you. Wanna come up?&quot;,oSelena)
+AddLine(&quot;Sure, buzz me in.&quot;,oPlayer)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
+if Line[0]!=&quot;&quot; &amp;&amp; TipShown=false {
     if Enabled=false {
-        ForceUseTip("Space: Answer your phone",oPlayerThrown)
+        ForceUseTip(&quot;Space: Answer your phone&quot;,oPlayerThrown)
     } else {
-        ForceUseTip("Space: Continue",oPlayerThrown)
+        ForceUseTip(&quot;Space: Continue&quot;,oPlayerThrown)
     }
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
 if keyboard_check_released(vk_space) { 
     if Enabled=false {
         Enabled=true
@@ -39,5 +49,9 @@ if keyboard_check_released(vk_space) {
         TipShown=false
     }
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

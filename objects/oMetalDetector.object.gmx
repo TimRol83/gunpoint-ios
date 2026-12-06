@@ -1,5 +1,16 @@
-<object><spriteName>sMetalDetector</spriteName><solid>0</solid><visible>-1</visible><depth>-512</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if instance_exists(oDoorOpen) {
+<object>
+  <spriteName>sMetalDetector</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-512</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if instance_exists(oDoorOpen) {
         LinkTarget=noone
         for (i=0;i&lt;instance_number(oDoorOpen);i=i+1) { 
             ThisDoor=instance_find(oDoorOpen,i)
@@ -16,28 +27,22 @@
     
 }
 if place_meeting(x,y,oNoTarget) { LinkTarget=noone }
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
-ActivateTarge = 0;
-Circuit = 0;
-CrosslinkHighligh = 0;
-Descriptio = 0;
-LinkTarget = 0;
-ThisDoor = 0;
-ab = 0;
-fo = 0;
-i = 0;
-instance_exist = 0;
-instance_fin = 0;
-instance_neares = 0;
-instance_numbe = 0;
-place_meetin = 0;
-point_distanc = 0;
-InitialiseElectronics()
-Name="a motion detector"
-ConnectFromText="This motion detector will activate"
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="9">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>InitialiseElectronics()
+Name=&quot;a motion detector&quot;
+ConnectFromText=&quot;This motion detector will activate&quot;
 image_speed=0
 image_index=0
         
@@ -57,11 +62,21 @@ OutlineLeft=bbox_left
 OutlineRight=bbox_right
 OutlineBottom=bbox_bottom
 OutlineTop=bbox_top
-CreateDescriber("A motion detector. Triggers when anyone walks through.")
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkHighlight(sMetalDetectorCrosslink)
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=false { visible=true }
+CreateDescriber(&quot;A motion detector. Triggers when anyone walks through.&quot;)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>CrosslinkHighlight(sMetalDetectorCrosslink)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if visible=false { visible=true }
 if Activate=true {
 
     if image_index=0 {
@@ -98,7 +113,11 @@ if NearestPerson=NearestPersonLast {
 NearestPersonLast=NearestPerson
 NearestPersonLastLeft=NearestPerson.x&lt;x
 NearestPersonLastOverlap=NearestPersonOverlap
-// Description("")
-Description("Motion detectors trigger when anyone walks through.")
-</string></argument></arguments></action></event>
-</events></object>
+// Description(&quot;&quot;)
+Description(&quot;Motion detectors trigger when anyone walks through.&quot;)
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

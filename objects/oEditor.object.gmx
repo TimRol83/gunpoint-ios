@@ -1,48 +1,16 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-999999</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>AutosaveLeve = 0;
-Border = 0;
-BottommostCategory = 0;
-CategoriesXOffset = 0;
-CategoriesYOffset = 0;
-CursorObject = 0;
-CursorOffsetX = 0;
-CursorOffsetY = 0;
-DeleteObjec = 0;
-DescriptionBubbl = 0;
-DrawCategoryButto = 0;
-DrawEditorButton = 0;
-DrawPlayButto = 0;
-DrawSaveButto = 0;
-GoToRoo = 0;
-GridSize = 0;
-IconHover = 0;
-LastSelectedObject = 0;
-LevelNameValid = 0;
-Margin = 0;
-NameToShow = 0;
-Outlin = 0;
-PreviousLevelName = 0;
-RightmostButton = 0;
-SaveAsTypedNam = 0;
-SaveLeve = 0;
-SelectObjec = 0;
-StoreObjectPositio = 0;
-SwitchToPlayMod = 0;
-UnnamedLevelText = 0;
-YOffset = 0;
-draw_rectangl = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_tex = 0;
-file_exist = 0;
-instance_exist = 0;
-mouse_check_butto = 0;
-o = 0;
-roun = 0;
-sound_pla = 0;
-strin = 0;
-string_lowe = 0;
-instance_create(0,0,oPlayer)
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-999999</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>instance_create(0,0,oPlayer)
 oPlayer.visible=false
 MouseControls=false
 KeyControls=false
@@ -63,7 +31,7 @@ TextWidth=232
 TextHeight=30
 TextSelected=false
 
-//So we're never the closest object to the cursor
+//So we&#x27;re never the closest object to the cursor
 ;
 ;
 ;
@@ -86,13 +54,13 @@ TextSelected=false
 ;
 ;
 ;
-if global.LevelToLoad="" { 
+if global.LevelToLoad=&quot;&quot; { 
     LevelName=UnnamedLevelText
-    LoadLevel("Template\Template") //We load this map but don't save over it.
+    LoadLevel(&quot;Template\Template&quot;) //We load this map but don&#x27;t save over it.
 } else {
-    if global.RealLevelName!="" { //Are we loading an autosave?
-        LevelName=global.RealLevelName  //Then don't inherit the filename
-        global.RealLevelName="" //But don't do this in future, unless we undo again.
+    if global.RealLevelName!=&quot;&quot; { //Are we loading an autosave?
+        LevelName=global.RealLevelName  //Then don&#x27;t inherit the filename
+        global.RealLevelName=&quot;&quot; //But don&#x27;t do this in future, unless we undo again.
     } else { 
         LevelName=global.LevelToLoad 
     } 
@@ -104,119 +72,124 @@ if global.Editing=false {
     exit
 }
 
-global.LevelToLoad=""
+global.LevelToLoad=&quot;&quot;
 
 i=0
-EditorButton(oGroundPavement,"Ground")
-EditorButton(oBlockWall,"Wall")
-EditorButton(oFloorWide,"Normal floor")
-EditorButton(oFloor768,"Wide floor")
-EditorButton(oFloor128,"Narrow floor piece")
+EditorButton(oGroundPavement,&quot;Ground&quot;)
+EditorButton(oBlockWall,&quot;Wall&quot;)
+EditorButton(oFloorWide,&quot;Normal floor&quot;)
+EditorButton(oFloor768,&quot;Wide floor&quot;)
+EditorButton(oFloor128,&quot;Narrow floor piece&quot;)
 i=i+1
 DoorsButtonsIndex=i
-EditorButton(oBlockDoorWall,"Door frame")
-EditorButton(oDoor,"Closed door. Requires a door frame. Needs handscanners either side for guards to open it.")
-EditorButton(oDoorOpen,"Open door. Requires a door frame. Needs handscanners either side for guards to use it.")
-EditorButton(oHandScanner,"Handscanner. Connects to nearest door. Must be close to it for guards to know what it's for.")
+EditorButton(oBlockDoorWall,&quot;Door frame&quot;)
+EditorButton(oDoor,&quot;Closed door. Requires a door frame. Needs handscanners either side for guards to open it.&quot;)
+EditorButton(oDoorOpen,&quot;Open door. Requires a door frame. Needs handscanners either side for guards to use it.&quot;)
+EditorButton(oHandScanner,&quot;Handscanner. Connects to nearest door. Must be close to it for guards to know what it&#x27;s for.&quot;)
 i=i+1
 WindowsButtonsIndex=i
-EditorButton(oWindow,"Right-facing window")
-EditorButton(oWindowLeft,"Left-facing window.")
-EditorButton(oWindowFrame,"Right-facing window frame")
-EditorButton(oWindowFrameLeft,"Left-facing window frame")
-EditorButton(oGlassCeiling,"Glass ceiling")
-EditorButton(oCeilingFrame,"Glass ceiling frame")
+EditorButton(oWindow,&quot;Right-facing window&quot;)
+EditorButton(oWindowLeft,&quot;Left-facing window.&quot;)
+EditorButton(oWindowFrame,&quot;Right-facing window frame&quot;)
+EditorButton(oWindowFrameLeft,&quot;Left-facing window frame&quot;)
+EditorButton(oGlassCeiling,&quot;Glass ceiling&quot;)
+EditorButton(oCeilingFrame,&quot;Glass ceiling frame&quot;)
 i=i+1
 StairsButtonsIndex=i
-EditorButton(oStairsGeneric,"Stairs: need to be one floor directly above or below another set to work.")
-EditorButton(oElevatorButtonGeneric,"Elevator doors. You'll also need to place an Elevator at one of them.")
-EditorButton(oElevator,"The elevator itself. Place it at one set of doors.")
+EditorButton(oStairsGeneric,&quot;Stairs: need to be one floor directly above or below another set to work.&quot;)
+EditorButton(oElevatorButtonGeneric,&quot;Elevator doors. You&#x27;ll also need to place an Elevator at one of them.&quot;)
+EditorButton(oElevator,&quot;The elevator itself. Place it at one set of doors.&quot;)
 i=i+1
 ZonesButtonsIndex=i
-EditorButton(oZone,"Indoors area. Where guards hear noises, dark when the lights go off.")
-EditorButton(oZoneDark,"Dark indoors area. Where guards hear noises, and will head to the nearest light switch.")
-EditorButton(oZone768,"Wide indoors area. Where guards hear noises, dark when the lights go off.")
-EditorButton(oZoneDark768,"Wide, dark indoors area. Where guards hear noises, and will head to the nearest light switch.")
+EditorButton(oZone,&quot;Indoors area. Where guards hear noises, dark when the lights go off.&quot;)
+EditorButton(oZoneDark,&quot;Dark indoors area. Where guards hear noises, and will head to the nearest light switch.&quot;)
+EditorButton(oZone768,&quot;Wide indoors area. Where guards hear noises, dark when the lights go off.&quot;)
+EditorButton(oZoneDark768,&quot;Wide, dark indoors area. Where guards hear noises, and will head to the nearest light switch.&quot;)
 i=i+1
 ElectronicsButtonsIndex=i
-EditorButton(oLightSwitch,"Light switch. Connects itself to the nearest light on this floor.")
-EditorButton(oMasterLight,"Light. Must be placed in a Zone to work. Starts off if placed in a dark Zone.")
-EditorButton(oMasterLightPolice,"Light. Must be placed in a Zone to work. Starts off if placed in a dark Zone.")
-EditorButton(oCamera,"Camera. Triggers when the player enters its view. Connects itself to the nearest alarm.")
-EditorButton(oCameraLeft,"Camera. Triggers when the player enters its view. Connects itself to the nearest alarm.")
-EditorButton(oAlarm,"Alarm. When set off, nearest guard within one floor comes to deactivate it. Must be in a Zone.")
-EditorButton(oMetalDetector,"Motion detector. Triggers when anyone walks through it. Connects itself to the nearest door.")
-EditorButton(oBulkhead,"")
-EditorButton(oPowerSocket,"Power socket. Electrocutes nearby guards if the player triggers it. Required for Prankspasm to work.")
-EditorButton(oTrapdoor,"Trap door. Opens for a short time when triggered. Not connected to anything initially.")
+EditorButton(oLightSwitch,&quot;Light switch. Connects itself to the nearest light on this floor.&quot;)
+EditorButton(oMasterLight,&quot;Light. Must be placed in a Zone to work. Starts off if placed in a dark Zone.&quot;)
+EditorButton(oMasterLightPolice,&quot;Light. Must be placed in a Zone to work. Starts off if placed in a dark Zone.&quot;)
+EditorButton(oCamera,&quot;Camera. Triggers when the player enters its view. Connects itself to the nearest alarm.&quot;)
+EditorButton(oCameraLeft,&quot;Camera. Triggers when the player enters its view. Connects itself to the nearest alarm.&quot;)
+EditorButton(oAlarm,&quot;Alarm. When set off, nearest guard within one floor comes to deactivate it. Must be in a Zone.&quot;)
+EditorButton(oMetalDetector,&quot;Motion detector. Triggers when anyone walks through it. Connects itself to the nearest door.&quot;)
+EditorButton(oBulkhead,&quot;&quot;)
+EditorButton(oPowerSocket,&quot;Power socket. Electrocutes nearby guards if the player triggers it. Required for Prankspasm to work.&quot;)
+EditorButton(oTrapdoor,&quot;Trap door. Opens for a short time when triggered. Not connected to anything initially.&quot;)
 i=i+1
 CircuitsButtonsIndex=i
-EditorButton(oCircuitBoxGreen,"Circuit box: the player needs to get to this to crosslink stuff on this circuit.")
-EditorButton(oCircuitBoxOrange,"Circuit box: the player needs to get to this to crosslink stuff on this circuit.")
-EditorButton(oCircuitBoxPink,"Circuit box: the player needs to get to this to crosslink stuff on this circuit.")
-EditorButton(oCircuitBoxBlue,"Circuit box: the player needs to get to this to crosslink stuff on this circuit.")
-EditorButton(oGreenCircuit,"Place this on a device to put the device on this circuit.")
-EditorButton(oOrangeCircuit,"Place this on a device to put the device on this circuit.")
-EditorButton(oPinkCircuit,"Place this on a device to put the device on this circuit.")
-EditorButton(oBlueCircuit,"Place this on a device to put the device on this circuit.")
+EditorButton(oCircuitBoxGreen,&quot;Circuit box: the player needs to get to this to crosslink stuff on this circuit.&quot;)
+EditorButton(oCircuitBoxOrange,&quot;Circuit box: the player needs to get to this to crosslink stuff on this circuit.&quot;)
+EditorButton(oCircuitBoxPink,&quot;Circuit box: the player needs to get to this to crosslink stuff on this circuit.&quot;)
+EditorButton(oCircuitBoxBlue,&quot;Circuit box: the player needs to get to this to crosslink stuff on this circuit.&quot;)
+EditorButton(oGreenCircuit,&quot;Place this on a device to put the device on this circuit.&quot;)
+EditorButton(oOrangeCircuit,&quot;Place this on a device to put the device on this circuit.&quot;)
+EditorButton(oPinkCircuit,&quot;Place this on a device to put the device on this circuit.&quot;)
+EditorButton(oBlueCircuit,&quot;Place this on a device to put the device on this circuit.&quot;)
 i=i+1
 EnemiesButtonsIndex=i
-EditorButton(oGunman,"Normal guard.")
-EditorButton(oGunmanLeft,"Normal guard.")
-EditorButton(oEnforcer,"Enforcer: can't be pinned.")
-EditorButton(oEnforcerLeft,"Enforcer: can't be pinned.")
-EditorButton(oPro,"Pro: can see in the dark and shoots even at gunpoint.")
-EditorButton(oProLeft,"Pro: can see in the dark and shoots even at gunpoint.")
-EditorButton(oPatrol,"Place this on a guard to make him patrol.")
+EditorButton(oGunman,&quot;Normal guard.&quot;)
+EditorButton(oGunmanLeft,&quot;Normal guard.&quot;)
+EditorButton(oEnforcer,&quot;Enforcer: can&#x27;t be pinned.&quot;)
+EditorButton(oEnforcerLeft,&quot;Enforcer: can&#x27;t be pinned.&quot;)
+EditorButton(oPro,&quot;Pro: can see in the dark and shoots even at gunpoint.&quot;)
+EditorButton(oProLeft,&quot;Pro: can see in the dark and shoots even at gunpoint.&quot;)
+EditorButton(oPatrol,&quot;Place this on a guard to make him patrol.&quot;)
 i=i+1
 ObjectivesButtonsIndex=i
-EditorButton(oBossDesk,"Primary objective.")
-EditorButton(oLaptop,"Secondary objective.")
-EditorButton(oSubwayGeneric,"Exit. Place on the far right.")
-EditorButton(oPlayerStart,"Where the player starts.")
+EditorButton(oBossDesk,&quot;Primary objective.&quot;)
+EditorButton(oLaptop,&quot;Secondary objective.&quot;)
+EditorButton(oSubwayGeneric,&quot;Exit. Place on the far right.&quot;)
+EditorButton(oPlayerStart,&quot;Where the player starts.&quot;)
 
 i=i+1
 DecorButtonsIndex=i
-EditorButton(oFilingCabinet,"")
-EditorButton(oBin,"")
-EditorButton(oDesk,"")
-EditorButton(oReception,"")
-EditorButton(oShelves,"")
-EditorButton(oPlantSmall,"")
-EditorButton(oPlantLarge,"")
-EditorButton(oServer,"")
-EditorButton(oFan,"")
-EditorButton(oSofa,"")
-EditorButton(oVents,"")
-EditorButton(oRoofVent,"")
-EditorButton(oSolarPanel,"")
+EditorButton(oFilingCabinet,&quot;&quot;)
+EditorButton(oBin,&quot;&quot;)
+EditorButton(oDesk,&quot;&quot;)
+EditorButton(oReception,&quot;&quot;)
+EditorButton(oShelves,&quot;&quot;)
+EditorButton(oPlantSmall,&quot;&quot;)
+EditorButton(oPlantLarge,&quot;&quot;)
+EditorButton(oServer,&quot;&quot;)
+EditorButton(oFan,&quot;&quot;)
+EditorButton(oSofa,&quot;&quot;)
+EditorButton(oVents,&quot;&quot;)
+EditorButton(oRoofVent,&quot;&quot;)
+EditorButton(oSolarPanel,&quot;&quot;)
 
 i=i+1
 BackgroundButtonsIndex=i
-EditorButton(oOfficeWall,"")
-EditorButton(oOfficeWallWide,"")
-EditorButton(oPillar,"")
-EditorButton(oBackWindow,"")
-EditorButton(oPoliceWall,"")
-EditorButton(oPoliceWindow,"")
-EditorButton(oTXBrick,"")
-EditorButton(oTXBrickPillar,"")
-EditorButton(oTXBrickWindow,"")
-EditorButton(oTXDelta,"")
+EditorButton(oOfficeWall,&quot;&quot;)
+EditorButton(oOfficeWallWide,&quot;&quot;)
+EditorButton(oPillar,&quot;&quot;)
+EditorButton(oBackWindow,&quot;&quot;)
+EditorButton(oPoliceWall,&quot;&quot;)
+EditorButton(oPoliceWindow,&quot;&quot;)
+EditorButton(oTXBrick,&quot;&quot;)
+EditorButton(oTXBrickPillar,&quot;&quot;)
+EditorButton(oTXBrickWindow,&quot;&quot;)
+EditorButton(oTXDelta,&quot;&quot;)
 
 i=i+1
 EquipmentButtonsIndex=i
-EditorButton(oCertainlyABattery,"Battery.")
-EditorButton(oCrosslinkPickup,"Place this anywhere and the player will start the level with the Crosslink (rewire stuff).")
-EditorButton(oWirejackPickup,"Place this anywhere and the player will start the level with the Wirejack (tap into circuits).")
-EditorButton(oResolverPickup,"Place this anywhere and the player will start the level with the Resolver (gun).")
+EditorButton(oCertainlyABattery,&quot;Battery.&quot;)
+EditorButton(oCrosslinkPickup,&quot;Place this anywhere and the player will start the level with the Crosslink (rewire stuff).&quot;)
+EditorButton(oWirejackPickup,&quot;Place this anywhere and the player will start the level with the Wirejack (tap into circuits).&quot;)
+EditorButton(oResolverPickup,&quot;Place this anywhere and the player will start the level with the Resolver (gun).&quot;)
 
 
 if global.LevelAutosaves=0 {
     AutosaveLevel()
 }
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=false {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=false {exit}
 IconHover=false
 
 Margin=20
@@ -232,23 +205,23 @@ LevelNameValid=true
 if TextSelected=true {
     LevelName=keyboard_string
     if LevelName!=PreviousLevelName {
-        if file_exists("Levels\"+LevelName+".lvl") { 
+        if file_exists(&quot;Levels\&quot;+LevelName+&quot;.lvl&quot;) { 
             LevelNameValid=false 
-            DescriptionBubble(view_xview+view_wview/2,view_yview+view_hview,"There's already a file called that, and I'm too scared to overwrite it.")
+            DescriptionBubble(view_xview+view_wview/2,view_yview+view_hview,&quot;There&#x27;s already a file called that, and I&#x27;m too scared to overwrite it.&quot;)
         }
     }   
-    NameToShow=LevelName+"_"
+    NameToShow=LevelName+&quot;_&quot;
 } else {
     NameToShow=LevelName
 }
 
-if LevelName=UnnamedLevelText or LevelName="" or LevelName="Blanjipan" { 
+if LevelName=UnnamedLevelText or LevelName=&quot;&quot; or LevelName=&quot;Blanjipan&quot; { 
     LevelNameValid=false
     if TextSelected=true { 
-        if string_lower(LevelName)="blanjipan" {
-            DescriptionBubble(view_xview+view_wview/2,view_yview+view_hview,"I said don't call it that.")
+        if string_lower(LevelName)=&quot;blanjipan&quot; {
+            DescriptionBubble(view_xview+view_wview/2,view_yview+view_hview,&quot;I said don&#x27;t call it that.&quot;)
         } else {
-            DescriptionBubble(view_xview+view_wview/2,view_yview+view_hview,"Enter a name of some kind. Doesn't have to be good. Even, like, 'Blanjipan' would do. (Don't call it that though).")
+            DescriptionBubble(view_xview+view_wview/2,view_yview+view_hview,&quot;Enter a name of some kind. Doesn&#x27;t have to be good. Even, like, &#x27;Blanjipan&#x27; would do. (Don&#x27;t call it that though).&quot;)
         }
     }
 
@@ -258,29 +231,29 @@ if LevelName=UnnamedLevelText or LevelName="" or LevelName="Blanjipan" {
 
 if LevelNameValid=false { draw_set_color(c_red) }
 
-scr_draw_text(TextX+10,TextY+8,NameToShow)
+draw_text(TextX+10,TextY+8,NameToShow)
 
 
-//scr_draw_text(TextX+10,TextY+38,string(global.LevelAutosaves)) 
+//draw_text(TextX+10,TextY+38,string(global.LevelAutosaves)) 
 
-DrawSaveButton("Save (F5)")
-DrawPlayButton("Play (Enter)")
+DrawSaveButton(&quot;Save (F5)&quot;)
+DrawPlayButton(&quot;Play (Enter)&quot;)
 
 CategoriesXOffset=TextX+TextWidth+Margin
 CategoriesYOffset=0
 
-DrawCategoryButton("Walls and floors",0,"Basic level bits.")
-DrawCategoryButton("Doors",DoorsButtonsIndex,"Doors.")
-DrawCategoryButton("Windows",WindowsButtonsIndex,"Windows and frames.")
-DrawCategoryButton("Stairs/Elevators",StairsButtonsIndex,"Stairs.")
-DrawCategoryButton("Zones",ZonesButtonsIndex,"Indoors areas.")
-DrawCategoryButton("Electronics",ElectronicsButtonsIndex,"Anything crosslinkable.")
-DrawCategoryButton("Circuits",CircuitsButtonsIndex,"Set up secure circuits the player has to Wirejack.")
-DrawCategoryButton("Guards",EnemiesButtonsIndex,"Place guards.")
-DrawCategoryButton("Objectives",ObjectivesButtonsIndex,"Objectives.")
-DrawCategoryButton("Back walls",BackgroundButtonsIndex,"Background walls.")
-DrawCategoryButton("Decor",DecorButtonsIndex,"Decor.")
-DrawCategoryButton("Equipment",EquipmentButtonsIndex,"Walls and decor.")
+DrawCategoryButton(&quot;Walls and floors&quot;,0,&quot;Basic level bits.&quot;)
+DrawCategoryButton(&quot;Doors&quot;,DoorsButtonsIndex,&quot;Doors.&quot;)
+DrawCategoryButton(&quot;Windows&quot;,WindowsButtonsIndex,&quot;Windows and frames.&quot;)
+DrawCategoryButton(&quot;Stairs/Elevators&quot;,StairsButtonsIndex,&quot;Stairs.&quot;)
+DrawCategoryButton(&quot;Zones&quot;,ZonesButtonsIndex,&quot;Indoors areas.&quot;)
+DrawCategoryButton(&quot;Electronics&quot;,ElectronicsButtonsIndex,&quot;Anything crosslinkable.&quot;)
+DrawCategoryButton(&quot;Circuits&quot;,CircuitsButtonsIndex,&quot;Set up secure circuits the player has to Wirejack.&quot;)
+DrawCategoryButton(&quot;Guards&quot;,EnemiesButtonsIndex,&quot;Place guards.&quot;)
+DrawCategoryButton(&quot;Objectives&quot;,ObjectivesButtonsIndex,&quot;Objectives.&quot;)
+DrawCategoryButton(&quot;Back walls&quot;,BackgroundButtonsIndex,&quot;Background walls.&quot;)
+DrawCategoryButton(&quot;Decor&quot;,DecorButtonsIndex,&quot;Decor.&quot;)
+DrawCategoryButton(&quot;Equipment&quot;,EquipmentButtonsIndex,&quot;Walls and decor.&quot;)
 
 DrawEditorButtons()
 
@@ -293,53 +266,103 @@ if instance_exists(LastSelectedObject) &amp;&amp; !instance_exists(CursorObject)
     Outline(CursorObject,1)
 }
 draw_set_alpha(1)
-</string></argument></arguments></action></event>
-    <event eventtype="10" enumb="116"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>SaveLevel(LevelName)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="10" enumb="116">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>SaveLevel(LevelName)
             sound_play(aThunk)
-</string></argument></arguments></action></event>
-    <event eventtype="10" enumb="120"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>global.LevelToLoad=LevelName
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="10" enumb="120">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>global.LevelToLoad=LevelName
 global.Editing=true
 GoToRoom(Editor)
-</string></argument></arguments></action></event>
-    <event eventtype="10" enumb="13"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>SwitchToPlayMode()
-</string></argument></arguments></action></event>
-    <event eventtype="10" enumb="49"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if ((global.Hotkeys) == (true))
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="10" enumb="13">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>SwitchToPlayMode()
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="10" enumb="49">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if ((global.Hotkeys) == (true))
 {
     ;
 }
-</string></argument></arguments></action></event>
-    <event eventtype="10" enumb="50"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if ((global.Hotkeys) == (true))
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="10" enumb="50">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if ((global.Hotkeys) == (true))
 {
     ;
 }
-</string></argument></arguments></action></event>
-    <event eventtype="10" enumb="51"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if ((global.Hotkeys) == (true))
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="10" enumb="51">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if ((global.Hotkeys) == (true))
 {
     ;
 }
-</string></argument></arguments></action></event>
-    <event eventtype="10" enumb="52"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if ((global.Hotkeys) == (true))
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="10" enumb="52">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if ((global.Hotkeys) == (true))
 {
     ;
 }
-</string></argument></arguments></action></event>
-    <event eventtype="10" enumb="90"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.LevelAutosaves&gt;1  &amp;&amp; global.Hotkeys=true { //&amp;&amp; keyboard_check(vk_control)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="10" enumb="90">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.LevelAutosaves&gt;1  &amp;&amp; global.Hotkeys=true { //&amp;&amp; keyboard_check(vk_control)
     global.LevelAutosaves=global.LevelAutosaves-1
-    global.LevelToLoad="Autosaves\"+string(global.LevelAutosaves)
+    global.LevelToLoad=&quot;Autosaves\&quot;+string(global.LevelAutosaves)
     global.RealLevelName=LevelName
     global.Editing=true
     GoToRoom(Editor)
 }
-</string></argument></arguments></action></event>
-    <event eventtype="6" enumb="53"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if TextSelected=true { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="6" enumb="53">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if TextSelected=true { exit }
 
 if IconHover=false { 
     SelectObject() 
 }
 
 if CursorObject=noone {LastSelectedObject=noone}
-</string></argument></arguments></action></event>
-    <event eventtype="6" enumb="54"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if mouse_check_button(mb_left) { exit }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="6" enumb="54">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if mouse_check_button(mb_left) { exit }
 
 if IconHover=false { SelectObject() }
 
@@ -349,14 +372,19 @@ if instance_exists(CursorObject) {
 }
 
 LastSelectedObject=noone
-</string></argument></arguments></action></event>
-    <event eventtype="6" enumb="56"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if mouse_x&gt;TextX &amp;&amp; mouse_x&lt;TextX+TextWidth &amp;&amp; mouse_y&gt;TextY &amp;&amp; mouse_y&lt;TextY+TextHeight {
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="6" enumb="56">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if mouse_x&gt;TextX &amp;&amp; mouse_x&lt;TextX+TextWidth &amp;&amp; mouse_y&gt;TextY &amp;&amp; mouse_y&lt;TextY+TextHeight {
 
     if TextSelected=false { PreviousLevelName=LevelName } //Only first time we click, store old name
     TextSelected=true
     global.Hotkeys=false
     if LevelName=UnnamedLevelText {
-        LevelName=""
+        LevelName=&quot;&quot;
     }
     keyboard_string=LevelName
 
@@ -381,12 +409,21 @@ if instance_exists(CursorObject) {
     AutosaveLevel()
     
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=false {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Editing=false {exit}
 
 if CursorObject!=noone {
     CursorObject.x=GridSize*round((mouse_x+CursorOffsetX)/GridSize)
     CursorObject.y=GridSize*round((mouse_y+CursorOffsetY)/GridSize)
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

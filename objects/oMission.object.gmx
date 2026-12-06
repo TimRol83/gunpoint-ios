@@ -1,38 +1,21 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>-50</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (!variable_instance_exists(id, "MissionTitle")) { MissionTitle = 0; }
-if (!variable_instance_exists(id, "MissionText")) { MissionText = 0; }
-if (!variable_instance_exists(id, "ObjectivePic")) { ObjectivePic = 0; }
-if (!variable_instance_exists(id, "Pay")) { Pay = 0; }
-if (!variable_instance_exists(id, "Equipment")) { Equipment = 0; }
-if (!variable_instance_exists(id, "Completed")) { Completed = 0; }
-if (!variable_instance_exists(id, "HasEquipment")) { HasEquipment = 0; }
-Bottom = 0;
-Bubbl = 0;
-BubbleDetail = 0;
-BubbleEqui = 0;
-GoToSho = 0;
-HasLeft = 0;
-MissionBubbl = 0;
-MissionRoom = 0;
-Right = 0;
-StartMissio = 0;
-Top = 0;
-draw_rectangl = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_fon = 0;
-draw_sprit = 0;
-mouse_check_button_release = 0;
-sound_pla = 0;
-strin = 0;
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
 ;
 ;
 ;
 ;
-;
-MissionLineGap=18;
-HasEquipment=true;
 AcceptLeft=0
     AcceptRight=0
     AcceptTop=0
@@ -49,34 +32,35 @@ AcceptLeft=0
     ShopBottom=0
     
     yOffset=-oMenu.InterfaceTop-20
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if room!=MissionInterface or visible=false {exit}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if room!=MissionInterface or visible=false {exit}
 
-scr_set_font(global.fTutorial)
+draw_set_font(fTutorial)
 draw_set_alpha(0.5)
-var _slot = 0;
-with (oMission) { if (visible &amp;&amp; Completed == 0) { if (id == other.id) break; _slot += 1; } }
-y = 405 + _slot * 108;
-if (y &gt; 740) exit;
-draw_set_color(c_black)
+draw_set_color(c_black) //Bubble
 draw_rectangle(oMenu.x-oMenu.MissionLeft-64,y,oMenu.MissionRight,y+oMenu.MissionHeight,false)
 MissionBubble(oMenu.x-oMenu.MissionLeft-34,y+5,oMenu.MissionRight,y+oMenu.MissionHeight,MissionTitle)
 
-scr_set_font(global.fChoiceText)
+draw_set_font(fMissionText)
 draw_set_alpha(0)
-MissionBubble(oMenu.x-oMenu.MissionLeft-34,y+28,oMenu.MissionRight,y+oMenu.MissionHeight,MissionText)
+MissionBubble(oMenu.x-oMenu.MissionLeft-34,y+5,oMenu.MissionRight,y+oMenu.MissionHeight,MissionText)
 
-BubbleDetails(oMenu.x-oMenu.MissionLeft+138,y+oMenu.MissionHeight-20,"Pay: $"+string(Pay),c_white)
+BubbleDetails(oMenu.x-oMenu.MissionLeft+138,y+oMenu.MissionHeight-20,&quot;Pay: $&quot;+string(Pay),c_white)
 
-//Here's where you'd check for equipment
+//Here&#x27;s where you&#x27;d check for equipment
 if HasEquipment=true {
-    Bubble(oMenu.MissionRight-50,y+oMenu.MissionHeight-20,"Accept")
+    Bubble(oMenu.MissionRight-50,y+oMenu.MissionHeight-20,&quot;Accept&quot;)
     AcceptLeft=Left
     AcceptRight=Right
     AcceptTop=Top
     AcceptBottom=Bottom
 } else {
-    BubbleEquip(oMenu.MissionRight-10,y+oMenu.MissionHeight-20,"Requires " + string(Equipment))
+    BubbleEquip(oMenu.MissionRight-10,y+oMenu.MissionHeight-20,&quot;Requires &quot; + Equipment)
     ShopLeft=Left
     ShopRight=Right
     ShopTop=Top
@@ -85,8 +69,13 @@ if HasEquipment=true {
 }
 
 draw_sprite(ObjectivePic,0,oMenu.x-oMenu.MissionLeft,y+65)
-</string></argument></arguments></action></event>
-    <event eventtype="6" enumb="56"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if visible=true 
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="6" enumb="56">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if visible=true 
 &amp;&amp; AcceptX1 &lt; mouse_x 
 &amp;&amp; mouse_x &lt; AcceptX2
 &amp;&amp; AcceptY1 &lt; mouse_y 
@@ -96,9 +85,13 @@ draw_sprite(ObjectivePic,0,oMenu.x-oMenu.MissionLeft,y+65)
     global.CurrentMissionIndex=global.MissionsComplete //Where to store all the ratings data
     StartMission(MissionRoom,MissionTitle,MissionText)
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (visible &amp;&amp; Completed==0 &amp;&amp; mouse_check_button_pressed(mb_left) &amp;&amp; AcceptLeft &lt; mouse_x &amp;&amp; mouse_x &lt; AcceptRight &amp;&amp; AcceptTop &lt; mouse_y &amp;&amp; mouse_y &lt; AcceptBottom) { oInventory.ClickedSomething=true; global.Pay=Pay; global.CurrentMissionIndex=global.MissionsComplete; StartMission(MissionRoom,MissionTitle,MissionText); }
-if Completed!=0 or visible=false {
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if Completed!=0 or visible=false {
     AcceptX1=0
     AcceptX2=0
     AcceptY1=0
@@ -125,5 +118,9 @@ if mouse_check_button_released(mb_left) &amp;&amp; visible=true {
 }
 
 y=oMenu.y+yOffset
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

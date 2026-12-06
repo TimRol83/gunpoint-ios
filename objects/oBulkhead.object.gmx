@@ -1,26 +1,42 @@
-<object><spriteName>sBulkhead</spriteName><solid>0</solid><visible>-1</visible><depth>64</depth><persistent>0</persistent><parentName>oCrosslinkables</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>image_speed=MaxSpeed
+<object>
+  <spriteName>sBulkhead</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>64</depth>
+  <persistent>0</persistent>
+  <parentName>oCrosslinkables</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>image_speed=MaxSpeed
 sound_play(aBulkheadClose)
-State="Closing"
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oPlayer"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//if oPlayer.x &lt; x { oPlayer.x=oPlayer.x-(oPlayer.bbox_right-bbox_left) } else { oPlayer.x=oPlayer.x+(bbox_right-oPlayer.bbox_left) }
+State=&quot;Closing&quot;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="9">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oPlayer">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>//if oPlayer.x &lt; x { oPlayer.x=oPlayer.x-(oPlayer.bbox_right-bbox_left) } else { oPlayer.x=oPlayer.x+(bbox_right-oPlayer.bbox_left) }
 //A holdover from when we used to forgive stanidng under one.
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
-ActivateTarge = 0;
-AutoCloseTime = 0;
-CrosslinkHighligh = 0;
-Descriptio = 0;
-MaxSpeed = 0;
-State = 0;
-draw_sprit = 0;
-i = 0;
-sound_pla = 0;
-InitialiseElectronics()
-Name="a vault door"
-ConnectFromText="This vault door will activate"
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>InitialiseElectronics()
+Name=&quot;a vault door&quot;
+ConnectFromText=&quot;This vault door will activate&quot;
 if global.Editing=false {
     MyBulkhead=instance_create(x,y,oBulkheadObstacle)
     MyBulkhead.Mimic=self.id
@@ -35,36 +51,48 @@ OutlineLeft=bbox_left
 OutlineRight=bbox_right
 OutlineBottom=bbox_bottom
 OutlineTop=bbox_top
-CreateDescriber("A vault door. Opens when activated, closes "+ string(AutoCloseTime)+" seconds later.")
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>draw_sprite(sBulkheadBackground,0,x,y)
+CreateDescriber(&quot;A vault door. Opens when activated, closes &quot;+ string(AutoCloseTime)+&quot; seconds later.&quot;)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>draw_sprite(sBulkheadBackground,0,x,y)
 CrosslinkHighlight(sBulkheadCrosslink)
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Activate=true {  
-    if State="Closed" { //Only open if not already opening
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if Activate=true {  
+    if State=&quot;Closed&quot; { //Only open if not already opening
         image_speed=MaxSpeed
         sound_play(aBulkhead)
-        State="Opening"
+        State=&quot;Opening&quot;
     }
     alarm[0]=AutoCloseTime*room_speed //Activation postpones closure even if already open
     Activate=false
 }
 
-if (image_index&gt;=12 &amp;&amp; State="Opening") { //Going up and we've gone too far
+if (image_index&gt;=12 &amp;&amp; State=&quot;Opening&quot;) { //Going up and we&#x27;ve gone too far
     
     ActivateTarget() //Only activate our target when we hit fully open
     image_speed=0
     image_index=12
-    State="Open"
-} else if (image_index&gt;(image_number-2) &amp;&amp; State="Closing") { //Going down and we're too far down
+    State=&quot;Open&quot;
+} else if (image_index&gt;(image_number-2) &amp;&amp; State=&quot;Closing&quot;) { //Going down and we&#x27;re too far down
     //if instance_exists(LinkTarget)&amp;&amp;LinkTarget!=self.id {LinkTarget.Activate=true} //Only activate our target when we hit fully shut
     image_speed=0
     image_index=0
-    State="Closed"
+    State=&quot;Closed&quot;
 }
 // Description
-Description("A vault door that closes shortly after opening.")
-</string></argument></arguments></action></event>
-</events></object>
+Description(&quot;A vault door that closes shortly after opening.&quot;)
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

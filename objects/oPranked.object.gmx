@@ -1,3 +1,12 @@
-<object><spriteName>sPranked</spriteName><solid>0</solid><visible>-1</visible><depth>96</depth><persistent>0</persistent><parentName>oPowerSocket</parentName><maskName>&lt;undefined&gt;</maskName><events>
-
-</events></object>
+<object>
+  <spriteName>sPranked</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>96</depth>
+  <persistent>0</persistent>
+  <parentName>oPowerSocket</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

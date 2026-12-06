@@ -1,3 +1,12 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>oBlockLight</parentName><maskName>&lt;undefined&gt;</maskName><events>
-
-</events></object>
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>oBlockLight</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

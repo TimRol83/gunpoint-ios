@@ -1,7 +1,23 @@
-<object><spriteName>sLightness</spriteName><solid>0</solid><visible>0</visible><depth>1000001</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if image_xscale=1 &amp;&amp; image_yscale=1 { 
+<object>
+  <spriteName>sLightness</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>1000001</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if image_xscale=1 &amp;&amp; image_yscale=1 { 
     if instance_exists(oSizer) {
         Sizer=instance_nearest(x,y,oSizer)
         if Sizer.x&lt;bbox_right &amp;&amp; Sizer.x&gt;bbox_left &amp;&amp; Sizer.y&gt;bbox_top &amp;&amp; Sizer.y&lt;bbox_bottom { //cheap collision check
@@ -11,8 +27,13 @@
         }
     }
 }
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oLightSwitch"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Switch1=noone { Switch1=other.id }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oLightSwitch">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if Switch1=noone { Switch1=other.id }
 else if Switch1!=other.id {
     Switch2=other.id
 }
@@ -26,7 +47,7 @@ if MasterLight2!=noone {
         global.TemporaryDarkness=MasterLight1
     }
 } else {
-    //MasterLight 2 doesn't exist
+    //MasterLight 2 doesn&#x27;t exist
     global.TemporaryDarkness=MasterLight1
 }
 
@@ -37,8 +58,13 @@ with (other) {
     }
 
 }
-</string></argument></arguments></action></event>
-    <event eventtype="4" ename="oMasterLight"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>other.Darkness=self.id
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oMasterLight">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>other.Darkness=self.id
 if MasterLight1=noone {
     MasterLight1=other.id
 } else {
@@ -46,23 +72,13 @@ if MasterLight1=noone {
 }
 
 if other.On=false {other.On=true}
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
-New = true;
-LinkTarget = 0;
-MasterLight1 = 0;
-MasterLight2 = 0;
-NewDarkness = 0;
-Sized = 0;
-Sizer = 0;
-Switch1 = 0;
-Switch2 = 0;
-instance_creat = 0;
-instance_destro = 0;
-instance_exist = 0;
-instance_neares = 0;
-point_distanc = 0;
-wit = 0;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
 ;
 ;
@@ -73,9 +89,13 @@ wit = 0;
 ;
 ;
 ;
-;
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>exit //I'm not actually sure why we're skipping this, but it seems to work without it. Y... yay?
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>exit //I&#x27;m not actually sure why we&#x27;re skipping this, but it seems to work without it. Y... yay?
 if Activate=true {
     NewDarkness=instance_create(x,y,oDarkness)
     if Switch1!=noone { Switch1.LinkTarget=NewDarkness.id }
@@ -83,5 +103,9 @@ if Activate=true {
     instance_destroy()
     
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

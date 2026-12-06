@@ -1,5 +1,16 @@
-<object><spriteName>sCamera</spriteName><solid>0</solid><visible>-1</visible><depth>-1024</depth><persistent>0</persistent><parentName>oCrosslinkables</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>AlarmDistance=room_width
+<object>
+  <spriteName>sCamera</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-1024</depth>
+  <persistent>0</persistent>
+  <parentName>oCrosslinkables</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>AlarmDistance=room_width
 if instance_exists(oAlarm) {
     for (i=0;i&lt;instance_number(oAlarm);i=i+1) {
         ThisAlarm=instance_find(oAlarm,i)
@@ -21,29 +32,22 @@ if instance_exists(LinkTarget) {
      //}
 }
 */
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
-ActivateTarge = 0;
-AlarmDistance = 0;
-Broken = 0;
-CrosslinkHighligh = 0;
-LinkTarget = 0;
-ThisAlarm = 0;
-ThisDistance = 0;
-ab = 0;
-draw_tex = 0;
-fo = 0;
-i = 0;
-instance_exist = 0;
-instance_fin = 0;
-instance_numbe = 0;
-place_meetin = 0;
-strin = 0;
-InitialiseElectronics()
-Name="a security camera"
-ConnectFromText="This security camera will activate"
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="9">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>InitialiseElectronics()
+Name=&quot;a security camera&quot;
+ConnectFromText=&quot;This security camera will activate&quot;
 image_speed=0
 image_index=1
 Alarmed=false
@@ -54,21 +58,29 @@ OutlineLeft=bbox_left
 OutlineTop=bbox_top
 OutlineRight=bbox_left+25
 OutlineBottom=bbox_top+25
-CreateDescriber("A security camera. Activates anything it's linked to when it sees an intruder.")
+CreateDescriber(&quot;A security camera. Activates anything it&#x27;s linked to when it sees an intruder.&quot;)
 ;
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkHighlight(sCameraCrosslink)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>CrosslinkHighlight(sCameraCrosslink)
 
 /*
 if instance_exists(LinkTarget) {
-    if LinkTarget.object_index=oAlarm { scr_draw_text(x,bbox_top+35,"count " + string(LinkTarget.CameraCount)) }
+    if LinkTarget.object_index=oAlarm { draw_text(x,bbox_top+35,&quot;count &quot; + string(LinkTarget.CameraCount)) }
 }
 
 */
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>/*
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>/*
 if instance_exists(LinkTarget) {
     if LinkTarget.object_index=oAlarm { LinkTarget.CameraCount=LinkTarget.CameraCount+1 }
 }
@@ -112,5 +124,9 @@ if place_meeting(x,y,oPlayer) &amp;&amp; oPlayer.visible=true {
         //if LinkTarget!=noone {LinkTarget.Activate=true} // Not gonna do this, too annoying with alarms
     }
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

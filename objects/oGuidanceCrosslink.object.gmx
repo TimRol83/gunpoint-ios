@@ -1,21 +1,34 @@
-<object><spriteName>sCrosslinkInstructions</spriteName><solid>0</solid><visible>-1</visible><depth>-99999</depth><persistent>0</persistent><parentName>oGuidance</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Remove self, enable normal tooltips
+<object>
+  <spriteName>sCrosslinkInstructions</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-99999</depth>
+  <persistent>0</persistent>
+  <parentName>oGuidance</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Remove self, enable normal tooltips
 oTutorial.Priority=0
 instance_destroy()
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkUsed = 0;
-GuidanceAlpha = 0;
-GuidanceBubbl = 0;
-action_inherite = 0;
-instance_destro = 0;
-instance_exist = 0;
-action_inherited();
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
 ;
 ;
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>oTutorial.Text=""
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>oTutorial.Text=&quot;&quot;
 oTutorial.Priority=10
 
 if oInventory.Selection=2 {
@@ -24,31 +37,40 @@ if oInventory.Selection=2 {
         sprite_index=sCrosslinkInstructions
         CrosslinkUsed=true
     }
-    GuidanceBubble(sCrosslinkInstructions,"Click and drag a line from any device to link it to any other.
+    GuidanceBubble(sCrosslinkInstructions,&quot;Click and drag a line from any device to link it to any other.
     
 If you link from the switch to the door, the switch can open the door.
 
-Direction matters. Linking them the other way around won't do anything.",665)
+Direction matters. Linking them the other way around won&#x27;t do anything.&quot;,665)
 
 } else {
     if CrosslinkUsed=true { visible=false } else {
         sprite_index=sCrosslinkPic
-        GuidanceBubble(sCrosslinkPic,"Switch to Crosslink mode with the mouse wheel or Alt.",350)
+        GuidanceBubble(sCrosslinkPic,&quot;Switch to Crosslink mode with the mouse wheel or Alt.&quot;,350)
     }
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if alarm[0] &gt; -1 { 
-    GuidanceAlpha=alarm[0]/30 //If we're fading, reduce alpha
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if alarm[0] &gt; -1 { 
+    GuidanceAlpha=alarm[0]/30 //If we&#x27;re fading, reduce alpha
 } else {
     if instance_exists(oLightSwitch.LinkTarget) {
         if oLightSwitch.LinkTarget.object_index=oDoorOpen { alarm[0]=30 }
     }
-    if GuidanceAlpha&lt;1 { GuidanceAlpha=GuidanceAlpha+1/30 } //If we're new, fade in
+    if GuidanceAlpha&lt;1 { GuidanceAlpha=GuidanceAlpha+1/30 } //If we&#x27;re new, fade in
 }
 
 if oInventory.Selection=2 {
     visible=true
 }
 action_inherited();
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

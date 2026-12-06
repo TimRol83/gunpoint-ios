@@ -1,27 +1,17 @@
-<object><spriteName>sCircuitBox</spriteName><solid>0</solid><visible>-1</visible><depth>64</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
-ColourCode = 0;
-CrosslinkBo = 0;
-Descriptio = 0;
-MouseOver = 0;
-Scanned = 0;
-UseTi = 0;
-draw_sprit = 0;
-position_meetin = 0;
-sound_pla = 0;
-;
-image_speed=0;
-OldDepth = depth;
-Scanned = false;
-MouseOver = false;
-FadeOut = 0;
-FadeIn = 0;
-ChangeTime = 15;
-DisplayTime = 15;
-ImageIndex = 0;
-Colour = c_white;
-ColourCode = 0;
-
+<object>
+  <spriteName>sCircuitBox</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>64</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+image_speed=0
 
 if instance_place(x,y,oBlock) &amp;&amp; global.Editing=false {
     visible=false
@@ -42,19 +32,29 @@ OutlineLeft=bbox_left
 OutlineRight=bbox_right
 OutlineBottom=bbox_bottom
 OutlineTop=bbox_top
-CreateDescriber("A circuit box. Using it lets you Crosslink things on this circuit.")
+CreateDescriber(&quot;A circuit box. Using it lets you Crosslink things on this circuit.&quot;)
 ;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkBox(sCircuitBoxCrosslink)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>CrosslinkBox(sCircuitBoxCrosslink)
 if oInventory.Selection=2 &amp;&amp; global.ColourBlind=true {
     draw_sprite(sNode,ColourCode,x,y)
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.CrosslinkCircuits=true &amp;&amp; Scanned=false { 
-    Description("A circuit box - tapping into this lets you Crosslink things on this circuit.") 
-    UseTip("W: Wirejack")
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.CrosslinkCircuits=true &amp;&amp; Scanned=false { 
+    Description(&quot;A circuit box - tapping into this lets you Crosslink things on this circuit.&quot;) 
+    UseTip(&quot;W: Wirejack&quot;)
 } else {
-    UseTip("")
+    UseTip(&quot;&quot;)
 }
 
 if Activate=true &amp;&amp; global.CrosslinkCircuits=true &amp;&amp; Scanned=false {
@@ -73,5 +73,9 @@ if position_meeting(mouse_x,mouse_y,self) &amp;&amp; visible=true {
 }
 
 global.TheCircuits[ColourCode]=self.id
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

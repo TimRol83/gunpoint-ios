@@ -1,8 +1,16 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CreditTex = 0;
-floo = 0;
-roun = 0;
-Credits="DESIGN, CODE, ETC
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>Credits=&quot;DESIGN, CODE, ETC
 Tom Francis#
 CHARACTER AND ENVIRONMENT ART
 John Roberts#
@@ -18,12 +26,26 @@ HyperDuck SoundWorks
 bfxr.org
 Ben Royle
 freesound.org
-Benboncan, Jovica, Jenc, Steveygos93, FreqMan, Anton, Sancho82, NoiseCollector, themfish, melack, fastson, m1a2t3z4, xserra, ShotgunPicker, yzhamua, bulbastre, le_abbaye_Noirl, floriangeyer, joedeshon, duckduckpony, DalomarGrimm, m1rk0, pempi, Traveler, Corsica_S, RHumphries, suzenako, Halleck, reinsamba, qubodup, mkoenig, RutgerMuller, lintphishx, FRANAUDIO, Glaneur de sons, LG, junggle, Spandau, cmusounddesign, 833-45, toyoto"
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CreditText(round(x),round(y),Credits,c_white)
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>x=oMenu.x-oMenu.MissionLeft+410+floor(sprite_width/2)
+Benboncan, Jovica, Jenc, Steveygos93, FreqMan, Anton, Sancho82, NoiseCollector, themfish, melack, fastson, m1a2t3z4, xserra, ShotgunPicker, yzhamua, bulbastre, le_abbaye_Noirl, floriangeyer, joedeshon, duckduckpony, DalomarGrimm, m1rk0, pempi, Traveler, Corsica_S, RHumphries, suzenako, Halleck, reinsamba, qubodup, mkoenig, RutgerMuller, lintphishx, FRANAUDIO, Glaneur de sons, LG, junggle, Spandau, cmusounddesign, 833-45, toyoto&quot;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>CreditText(round(x),round(y),Credits,c_white)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>x=oMenu.x-oMenu.MissionLeft+410+floor(sprite_width/2)
 //y=floor(oMenu.InterfaceTop+20+(sprite_height/2)+(90*Row))
 y=oMenu.y-oMenu.InterfaceTop-20+floor(sprite_height/2)
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

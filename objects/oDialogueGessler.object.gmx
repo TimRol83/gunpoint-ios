@@ -1,56 +1,66 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-99999</depth><persistent>0</persistent><parentName>oDialogue</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="5"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>AddLine(oGesslerController.OneLiner,oPlayer)
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-99999</depth>
+  <persistent>0</persistent>
+  <parentName>oDialogue</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="5">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>AddLine(oGesslerController.OneLiner,oPlayer)
     alarm[6]=120
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="6"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>// Disable after showing one-liner for a while
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="6">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>// Disable after showing one-liner for a while
 Enabled=false
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Achiev = 0;
-AddLin = 0;
-ForceUseTi = 0;
-GesslerUp = 0;
-OneLinerSaid = 0;
-ProgressLine = 0;
-ShootLine = 0;
-SurrenderLine = 0;
-TipShown = 0;
-action_inherite = 0;
-instance_exist = 0;
-keyboard_check_presse = 0;
-event_inherited();
-Enabled = 0;
-action_inherited();
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
 ;
 ;
 ;
-AddLine("Well, look at that. Shit Hat Conway packs a piece.",oGessler)
-AddLine("For your own safety, Fritz, do not insult the hat.",oPlayer)
+AddLine(&quot;Well, look at that. Shit Hat Conway packs a piece.&quot;,oGessler)
+AddLine(&quot;For your own safety, Fritz, do not insult the hat.&quot;,oPlayer)
 if global.Kills&gt;0 {
-    AddLine("...",oGessler)
-    AddLine("...",oPlayer)
-    AddLine("You know what? Fuck this. I've seen your record, I know you'll shoot.",oGessler)
+    AddLine(&quot;...&quot;,oGessler)
+    AddLine(&quot;...&quot;,oPlayer)
+    AddLine(&quot;You know what? Fuck this. I&#x27;ve seen your record, I know you&#x27;ll shoot.&quot;,oGessler)
     AddLine(SurrenderLine,oPlayer)
 } else {
-    AddLine("I've seen your record, you've never shot a goddamn soul.",oGessler)
-    AddLine("You'd be a good one to start with. Drop it.",oPlayer)
+    AddLine(&quot;I&#x27;ve seen your record, you&#x27;ve never shot a goddamn soul.&quot;,oGessler)
+    AddLine(&quot;You&#x27;d be a good one to start with. Drop it.&quot;,oPlayer)
     AddLine(ShootLine,oGessler)
 }
 ;
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>action_inherited();
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>action_inherited();
 GesslerUp=true
 if instance_exists(oGessler) {
-    if oGessler.State="Unconscious" or oGessler.State="Dead" { GesslerUp=false }
+    if oGessler.State=&quot;Unconscious&quot; or oGessler.State=&quot;Dead&quot; { GesslerUp=false }
 } else { 
     GesslerUp=false 
 }
 
-if GesslerUp=false &amp;&amp; oGesslerController.visible=false &amp;&amp; Line[0]!=oGesslerController.OneLiner &amp;&amp; OneLinerSaid=false &amp;&amp; Contact!="Pinned" { //Gessler's dead
+if GesslerUp=false &amp;&amp; oGesslerController.visible=false &amp;&amp; Line[0]!=oGesslerController.OneLiner &amp;&amp; OneLinerSaid=false &amp;&amp; Contact!=&quot;Pinned&quot; { //Gessler&#x27;s dead
 
-    if Line[0]!="" {
-        do { ProgressLines() } until Line[0]=""
+    if Line[0]!=&quot;&quot; {
+        do { ProgressLines() } until Line[0]=&quot;&quot;
     }
     Enabled=true
     OneLinerSaid=true
@@ -58,15 +68,15 @@ if GesslerUp=false &amp;&amp; oGesslerController.visible=false &amp;&amp; Line[0
 
 }
 
-if global.Dead=true or Contact="Pinned" { 
+if global.Dead=true or Contact=&quot;Pinned&quot; { 
     Enabled=false 
 }
 
 if Enabled=false { exit }
 
 
-if Line[0]!="" &amp;&amp; TipShown=false {
-        ForceUseTip("Space: Continue",oPlayerThrown)
+if Line[0]!=&quot;&quot; &amp;&amp; TipShown=false {
+        ForceUseTip(&quot;Space: Continue&quot;,oPlayerThrown)
 } 
 
 if Line[0]=SurrenderLine {
@@ -77,10 +87,10 @@ if Line[0]=SurrenderLine {
             oGessler.image_index=0
             oGessler.image_speed=0.3
             oGessler.Surrendered=true
-            oGessler.State="Surrendered"
+            oGessler.State=&quot;Surrendered&quot;
             oGessler.speed=0
             oGessler.alarm[0]=-1 //Hopefully shuts down his AI forever
-            Achieve("GesslerSurrender")
+            Achieve(&quot;GesslerSurrender&quot;)
         }
     }
 } else if Line[0]=ShootLine {
@@ -88,5 +98,9 @@ if Line[0]=SurrenderLine {
         oGessler.Cautious=false
     }
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

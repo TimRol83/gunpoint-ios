@@ -1,4 +1,3 @@
-if (!instance_exists(oInventory)) { instance_create(0,0,oInventory); }
 NextRoomIndex=argument0
 
 if global.Fullscreen=1 {

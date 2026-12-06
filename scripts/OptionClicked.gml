@@ -13,13 +13,13 @@ draw_rectangle(OptionLeft,OptionTop,OptionRight,OptionBottom,false)
 
 draw_set_color(c_white)
 draw_set_alpha(1)
-scr_set_halign(fa_center)
+draw_set_halign(fa_center)
 
 if argument1=true { ExtraText="On" } else { ExtraText="Off" }
 
-scr_draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-10,argument0+" "+ExtraText)
+draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-10,argument0+" "+ExtraText)
 
-scr_set_halign(fa_left)
+draw_set_halign(fa_left)
 
 OptionTop=OptionTop+OptionHeight+Margin
 

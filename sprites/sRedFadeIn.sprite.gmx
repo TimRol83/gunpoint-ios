@@ -1,4 +1,21 @@
-<sprite><type>0</type><xorig>0</xorig><yorigin>3</yorigin><colkind>1</colkind><coltolerance>0</coltolerance><sepmasks>0</sepmasks><bboxmode>0</bboxmode><bbox_left>0</bbox_left><bbox_right>255</bbox_right><bbox_top>0</bbox_top><bbox_bottom>6</bbox_bottom><HTile>0</HTile><VTile>0</VTile><TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups><For3D>0</For3D><width>1</width><height>1</height><frames>
+<sprite>
+  <xorig>0</xorig>
+  <yorigin>3</yorigin>
+  <colkind>1</colkind>
+  <coltolerance>0</coltolerance>
+  <sepmasks>0</sepmasks>
+  <bboxmode>0</bboxmode>
+  <bbox_left>0</bbox_left>
+  <bbox_right>255</bbox_right>
+  <bbox_top>0</bbox_top>
+  <bbox_bottom>6</bbox_bottom>
+  <HTile>0</HTile>
+  <VTile>0</VTile>
+  <TextureGroups><TextureGroup0>0</TextureGroup0></TextureGroups>
+  <For3D>0</For3D>
+  <width>256</width>
+  <height>7</height>
+  <frames>
     <frame index="0">images\sRedFadeIn_0.png</frame>
     <frame index="1">images\sRedFadeIn_1.png</frame>
     <frame index="2">images\sRedFadeIn_2.png</frame>
@@ -19,4 +36,5 @@
     <frame index="17">images\sRedFadeIn_17.png</frame>
     <frame index="18">images\sRedFadeIn_18.png</frame>
     <frame index="19">images\sRedFadeIn_19.png</frame>
-</frames></sprite>
+  </frames>
+</sprite>

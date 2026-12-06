@@ -1,56 +1,16 @@
-<object><spriteName>sShopItem</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if (!variable_instance_exists(id, "BuyText")) { BuyText = 0; }
-if (!variable_instance_exists(id, "Column")) { Column = 0; }
-if (!variable_instance_exists(id, "Cost")) { Cost = 0; }
-if (!variable_instance_exists(id, "Name")) { Name = 0; }
-if (!variable_instance_exists(id, "Pic")) { Pic = 0; }
-if (!variable_instance_exists(id, "Row")) { Row = 0; }
-if (!variable_instance_exists(id, "ItemText")) { ItemText = 0; }
-if (!variable_instance_exists(id, "Owned")) { Owned = 0; }
-if (!variable_instance_exists(id, "Refunds")) { Refunds = 0; }
-if (!variable_instance_exists(id, "DisableAllloop")) { DisableAllloop = 0; }
-Bottom = 0;
-BuyAlpha = 0;
-BuyButtonWidth = 0;
-BuyColour = 0;
-BuyLeft = 0;
-DisableAllLoop = 0;
-GoToRoo = 0;
-Half = 0;
-Highlighted = 0;
-ItemWidth = 0;
-Left = 0;
-MyMargin = 0;
-Owned = 0;
-Refunds = 0;
-Right = 0;
-SaveGameA = 0;
-ShopAlpha = 0;
-ShopShown = 0;
-ShopTextWidth = 0;
-Slug = 0;
-Top = 0;
-TryAlpha = 0;
-TryButtonHover = 0;
-TryButtonWidth = 0;
-TryColour = 0;
-TryLeft = 0;
-TryRoom = 0;
-draw_rectangl = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_fon = 0;
-draw_set_halig = 0;
-draw_sprite_ex = 0;
-draw_tex = 0;
-make_colo = 0;
-mouse_check_button_presse = 0;
-mouse_check_button_release = 0;
-roun = 0;
-sound_pla = 0;
-strin = 0;
-transition_kind = 0;
-;
+<object>
+  <spriteName>sShopItem</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
 ;
 ;
 ;
@@ -64,8 +24,13 @@ OutlineLeft=x
 OutlineRight=x
 OutlineBottom=y
 OutlineTop=y
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Half=round(sprite_height/2)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>Half=round(sprite_height/2)
 Left=x
 Right=Left+ShopTextWidth
 Top=y-Half
@@ -86,22 +51,22 @@ if Owned=true { //Already owned
     TryAlpha=0.6
     if Highlighted=true &amp;&amp; TryButtonHover=true { TryAlpha=1 }
     if Refunds=true {
-        BuyText="Return: $"+string(Cost)
+        BuyText=&quot;Return: $&quot;+string(Cost)
         BuyColour=make_color(80,140,190)
     } else {
-        BuyText="Owned"
+        BuyText=&quot;Owned&quot;
     }
 } else if Cost&gt;global.Money { //Cannot afford
     BuyColour=make_color(148,92,92)
     TryColour=make_color(148,92,92)
-    BuyText="$"+string(Cost)
+    BuyText=&quot;$&quot;+string(Cost)
     ShopAlpha=0.2 
     BuyAlpha=0.4
     TryAlpha=0
 } else { //Can buy
     BuyColour=global.Green
     TryColour=global.Green
-    BuyText="Buy: $"+string(Cost)
+    BuyText=&quot;Buy: $&quot;+string(Cost)
     ShopAlpha=0.5
     BuyAlpha=0.6
     TryAlpha=0.6
@@ -117,10 +82,10 @@ draw_rectangle(Left,Top,Right,Bottom,false)
 
 draw_set_alpha(1) //Text is never faint
 draw_set_color(c_white)
-scr_set_font(global.fRatings)
-scr_draw_text(Left+Half+MyMargin,Top+MyMargin-3,Name) //Name
-scr_set_font(global.fArial10)
-scr_draw_text(Left+Half+MyMargin,Top+MyMargin+20,Slug) //Slug
+draw_set_font(fRatings)
+draw_text(Left+Half+MyMargin,Top+MyMargin-3,Name) //Name
+draw_set_font(fArial10)
+draw_text(Left+Half+MyMargin,Top+MyMargin+20,Slug) //Slug
 
 //if ShopAlpha&lt;1 {SpriteAlpha=ShopAlpha/2 } else { SpriteAlpha=ShopAlpha } - Nah, sprite is never faint
 draw_sprite_ext(Pic,0,x,y,1,1,0,c_white,1) //Sprite
@@ -134,10 +99,10 @@ if TryRoom!=noone &amp;&amp; TryAlpha!=0 {
 
     draw_set_alpha(1)
     draw_set_color(c_white)
-    scr_set_font(global.fArial10)
-    scr_set_halign(fa_center)
-    scr_draw_text(TryLeft+round(TryButtonWidth/2),Bottom-27,"Try it out") //Try text
-    scr_set_halign(fa_left)
+    draw_set_font(fArial10)
+    draw_set_halign(fa_center)
+    draw_text(TryLeft+round(TryButtonWidth/2),Bottom-27,&quot;Try it out&quot;) //Try text
+    draw_set_halign(fa_left)
     
 }
 
@@ -148,10 +113,10 @@ draw_rectangle(BuyLeft,Top+MyMargin+40,BuyLeft+BuyButtonWidth,Bottom-MyMargin,fa
 
 draw_set_alpha(1)
 draw_set_color(c_white)
-scr_set_font(global.fArial10)
-scr_set_halign(fa_center)
-scr_draw_text(BuyLeft+round(BuyButtonWidth/2),Bottom-27,BuyText) //Buy text
-scr_set_halign(fa_left)
+draw_set_font(fArial10)
+draw_set_halign(fa_center)
+draw_text(BuyLeft+round(BuyButtonWidth/2),Bottom-27,BuyText) //Buy text
+draw_set_halign(fa_left)
 
 TryButtonHover=mouse_x&gt;TryLeft &amp;&amp; mouse_x&lt;(TryLeft+TryButtonWidth) &amp;&amp; mouse_y&gt;(Top+MyMargin+40) &amp;&amp; mouse_y&lt;(Bottom-MyMargin)
 
@@ -159,7 +124,7 @@ if mouse_check_button_released(mb_left) &amp;&amp; Highlighted=true &amp;&amp; S
     if TryRoom!=noone &amp;&amp; TryButtonHover { //Trying
         if TryRoom!=noone &amp;&amp; (Owned=true or Cost&lt;=global.Money) {
             DisableAllLoops()
-            SaveGameAs("Missions.gun")
+            SaveGameAs(&quot;Missions.gun&quot;)
             sound_play(aThunk)
             transition_kind=21
             //if oMusic.Music!=noone { sound_fade(oMusic.Music,0,4000) }
@@ -177,8 +142,13 @@ if mouse_check_button_released(mb_left) &amp;&amp; Highlighted=true &amp;&amp; S
         }
     }
 }
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//x=oMenu.MissionLeft-165+(sprite_width/2)+(165*Column)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>//x=oMenu.MissionLeft-165+(sprite_width/2)+(165*Column)
 //y=oMenu.InterfaceTop+20+(sprite_height/2)+(165*Row)
 ItemWidth=round(ShopTextWidth+sprite_width/2+2*MyMargin)
 x=oMenu.x-oMenu.MissionLeft-25+(ItemWidth*Column)
@@ -190,5 +160,9 @@ OutlineTop=y-round(sprite_height/2)+2
 if mouse_check_button_pressed(mb_left) {
     if visible=true { ShopShown=true } else { ShopShown=false } 
 }
-</string></argument></arguments></action></event>
-</events></object>
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>

@@ -4,7 +4,7 @@ BubbleText=argument4
 
 if string(BubbleText)!="" { 
 
-    scr_set_font(global.fMissionText)
+    draw_set_font(fMissionText)
     
     Left=round(argument0)
     Right=round(argument2)
@@ -29,10 +29,10 @@ if string(BubbleText)!="" {
    draw_rectangle(Left,Top,Right,Bottom,false)
    draw_set_color(c_white)
     draw_set_alpha(1)
-    scr_set_halign(fa_center)    
-    scr_set_valign(fa_middle)    
-    scr_draw_text_ext(round((Left+Right)/2),round((Top+Bottom)/2),BubbleText,global.LineGap,global.MaxTextWidth) 
-    scr_set_valign(fa_top)    
-    scr_set_halign(fa_left)    
+    draw_set_halign(fa_center)    
+    draw_set_valign(fa_middle)    
+    draw_text_ext(round((Left+Right)/2),round((Top+Bottom)/2),BubbleText,global.LineGap,global.MaxTextWidth) 
+    draw_set_valign(fa_top)    
+    draw_set_halign(fa_left)    
    
 }
