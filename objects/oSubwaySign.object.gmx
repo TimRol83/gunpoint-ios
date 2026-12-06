@@ -1,0 +1,89 @@
+<object>
+  <spriteName>sSubway</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+;
+;
+;
+;
+;
+;
+if global.Editing=false { instance_create(x,y,oSubwayFront) } //Don&#x27;t do this in editor mode
+// Set up outlines
+OutlineLeft=bbox_left
+OutlineRight=bbox_right
+OutlineBottom=bbox_bottom
+OutlineTop=bbox_top
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.Dead=true {exit}
+
+if x-oPlayer.x&lt;200 {
+
+    global.LevelComplete=true
+
+    for (i=0; i&lt;instance_number(oBossDesk); i=i+1) {
+        BossDesk=instance_find(oBossDesk,i)
+        if BossDesk.sprite_index=BossDesk.OnSprite { global.LevelComplete=false } //If any boss desks remain unused, level is not complete
+    }
+    
+    if instance_exists(oUncompletedObjective) { global.LevelComplete=false }
+    
+    if instance_exists(oGesslerController) { 
+        if oGesslerController.DealtWith=false { global.LevelComplete=false }
+    }
+    
+    if instance_exists(oHightower) {
+        global.LevelComplete=false
+        if oHightower.sprite_index!=sHightowerLiftExit { global.LevelComplete=true }
+    }
+    
+    if global.LevelComplete=false { ImportantTutorial(&quot;Main objectives not complete.&quot;,120,5) }
+    
+    if oPlayer.x &gt; room_width-20 { //Jumping off the edge of the level here
+  
+            if global.LevelComplete=false { 
+
+                oPlayer.x=room_width-20
+                oPlayer.hspeed=0
+                oPlayer.DesiredSpeed=0
+                
+            } else if Contact!=&quot;None&quot; or oPlayer.bbox_left&gt;room_width { //If we&#x27;re jumping, wait till we&#x27;re off-screen before ending.
+            
+                if oPlayer.GadgetTest=true or room=Editor {
+                    RestoreOwnedGadgets()
+                    if oPlayer.GadgetTest=true  { 
+                        global.StraightToShop=true 
+                        oInventory.NextMission=MissionInterface
+                    }
+                    oPlayer.GadgetTest=false
+                }
+                
+                CompleteLevel() 
+
+            }
+                
+    }
+    
+}
+
+Description(&quot;The subway - head over here when you&#x27;re done with the level.&quot;)
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>
