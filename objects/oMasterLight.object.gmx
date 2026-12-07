@@ -72,7 +72,7 @@ if place_meeting(x,y,oDarkness) {
     
 }
 
-if (!variable_instance_exists(id,"On")) On=false;
+if (!variable_instance_exists(id,"On")) On=true;
 if On=true { sprite_index=OnSprite } else { sprite_index=OffSprite }
 if oInventory.Selection=2 {
     Description(&quot;A light. Turns on or off when activated.&quot;)
