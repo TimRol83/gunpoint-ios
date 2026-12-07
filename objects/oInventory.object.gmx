@@ -25,7 +25,7 @@ global.Time=global.Time+1
     <event eventtype="0" enumb="0">
       <action>
         <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
-        <arguments><argument><kind>1</kind><string>LaptopText=""; Menu=""; ResChosen=false; TryingARes=false; ChangingRes=false;
+        <arguments><argument><kind>1</kind><string>LaptopText=""; Menu=""; SaveText=""; ExitURL=""; BarBottom=0; BarLeft=0; BarRight=0; BarTop=0; BlackOut=0; Border=0; BriefRight=0; Bullets=0; Can=0; CellSize=0; ChangingRes=0; ColourBlind=0; CommentaryEnabled=0; CommentaryInstance=0; Commentator=0; Contact=0; Crosslink=0; CrosslinkKey=0; CrosslinkPossible=0; CursorKeys=0; Demo=0; Disabled=0; Documents=0; Editing=0; End=0; EscapePressed=0; Fullscreen=0; Gun=0; HasGun=0; HighlightObjectives=0; Hushcracker=0; HushcrackerCost=0; IconY=0; InventoryCount=0; KeyControls=0; Latest=0; Leave=0; Longshot=0; LongshotCost=0; Margin=0; MouseControls=0; NativeHeight=0; NativeWidth=0; Never=0; OpenSoundtrack=0; OptionHeight=0; OptionLeft=0; OptionRight=0; OptionTop=0; Paused=0; PlayItNow=0; PlayMakingOf=0; PlayPrototypes=0; Power=0; PowerMax=0; Prankspasm=0; PrankspasmCost=0; Punches=0; QuitMode=0; ResChosen=0; Right=0; ScrollFactor=0; ScrollPosition=0; SwitchOut=0; TryingARes=0; ViewFixed=0; WindowHeight=0; WindowWidth=0;
 Selection=1
 Draw=false
 
