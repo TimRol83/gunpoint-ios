@@ -43,7 +43,7 @@ room_set_view(
     
 room_set_view_enabled(NextRoomIndex, true)
 
-if oInventory.ChangingRes=true { 
+if (instance_exists(oInventory)) if (oInventory.ChangingRes==true) { 
     SetRes() 
 }
 
