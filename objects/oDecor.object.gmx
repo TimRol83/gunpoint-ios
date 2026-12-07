@@ -7,9 +7,9 @@
   <parentName>&lt;undefined&gt;</parentName>
   <maskName>&lt;undefined&gt;</maskName>
   <events>
-    <event enumb="4" eventtype="7"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=false {
+    <event enumb="4" eventtype="7"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname /><codestring /><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=false &amp;&amp; variable_instance_exists(id, "Tile") {
     tile_add(Tile,0,0,sprite_width,sprite_height,x,y,999990)
-    tile_add(CrosslinkTile,0,0,sprite_width,sprite_height,x,y,899990)
+    if (variable_instance_exists(id, "CrosslinkTile")) tile_add(CrosslinkTile,0,0,sprite_width,sprite_height,x,y,899990)
     instance_destroy()
 }
 </string></argument></arguments></action></event></events>
