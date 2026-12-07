@@ -34,8 +34,6 @@
     <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
     <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
   </views>
-  <instances>
-  </instances>
-  <tiles />
+  <instances><instance code="" colour="4294967295" locked="0" name="inst_116142" objName="oMainTitle" rotation="0" scaleX="1" scaleY="1" x="480" y="304" /><instance code="" colour="4294967295" locked="0" name="inst_105712" objName="oPlayer" rotation="0" scaleX="1" scaleY="1" x="256" y="432" /></instances><tiles />
   <PhysicsWorld>0</PhysicsWorld>
 </room>
