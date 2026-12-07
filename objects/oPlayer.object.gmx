@@ -510,6 +510,7 @@ alarm[6] = 10;
 alarm[7] = 30;
 ChangeTimeFactor(1/60)
 
+if (!instance_exists(oLoops)) instance_create(0, 0, oLoops);
 oLoops.Raining=false
 instance_create(x,y,oTutorial)
 instance_create(mouse_x,mouse_y,oCursor)
