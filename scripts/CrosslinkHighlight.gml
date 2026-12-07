@@ -1,3 +1,4 @@
+if (!variable_instance_exists(id, "OldDepth")) OldDepth = depth;
 if global.CrosslinkHighlightEnabled=true && global.Editing=false {
 
 ConnectColour=c_white

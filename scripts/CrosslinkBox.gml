@@ -1,3 +1,4 @@
+if (!variable_instance_exists(id, "OldDepth")) OldDepth = depth;
 if oInventory.Selection=2 {
     if OldDepth = depth { //We've only just switched
         depth=-3000
