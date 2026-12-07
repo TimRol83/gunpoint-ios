@@ -69,7 +69,8 @@
     <event eventtype="0" enumb="0">
       <action>
         <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
-        <arguments><argument><kind>1</kind><string>// Door variables
+        <arguments><argument><kind>1</kind><string>ClosedDescription=""; NewDoor=noone;
+// Door variables
 ;
 ;
 OpenLeftSprite=sDoorOpenLeft
@@ -118,7 +119,7 @@ ConnectFromText=&quot;This door will activate&quot;
         DetectCircuit()
     }
     if global.Editing=false {
-    if instance_exists(NewDoor) {
+    if (NewDoor != noone &amp;&amp; instance_exists(NewDoor)) {
         MyDescriber.MyDescription=ClosedDescription //Restore to my own description
         MyDescriber.OutlineTop=NewDoor.OutlineTop
         MyDescriber.OutlineBottom=NewDoor.OutlineBottom
