@@ -1,0 +1,95 @@
+<object>
+  <spriteName>sDarkness</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>-9999999</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if image_xscale=1 &amp;&amp; image_yscale=1 { //This&#x27;ll need changing if we ever use a Sizer which has nonstandard height but standard width
+    if instance_exists(oSizer) {
+        Sizer=instance_nearest(x,y,oSizer)
+        if Sizer.x&lt;bbox_right &amp;&amp; Sizer.x&gt;bbox_left &amp;&amp; Sizer.y&gt;bbox_top &amp;&amp; Sizer.y&lt;bbox_bottom { //cheap collision check
+            image_xscale=Sizer.Width/sprite_width
+            image_yscale=Sizer.Height/sprite_height
+            Sized=true
+        }
+    }
+}
+visible=1
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oLightSwitch">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if Switch1=noone { Switch1=other.id }
+else if Switch1!=other.id {
+    Switch2=other.id
+}
+
+global.TemporaryDarkness=MasterLight
+
+with (other) {
+
+    if LinkTarget=noone {
+        LinkTarget=global.TemporaryDarkness
+    }
+
+}
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="4" enumb="0" ename="oMasterLight">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>other.Darkness=self.id
+MasterLight=other.id
+if other.On=true { other.On=false }
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>Switcher=noone; Switch1=noone; Switch2=noone; MasterLight=noone;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if (Switcher != noone &amp;&amp; !instance_exists(Switcher)) { //If the guy trying to turn the lights back on is down, find someone else.
+    ANewDark=instance_create(x,y,oDarkness)
+    ANewDark.image_xscale=image_xscale
+    ANewDark.image_yscale=image_yscale
+    ANewDark.visible=true
+    instance_destroy()
+}
+;
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>
