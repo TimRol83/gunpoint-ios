@@ -81,6 +81,7 @@ OutlineRight=bbox_right
 OutlineBottom=bbox_bottom
 OutlineTop=bbox_top
 
+if (!variable_instance_exists(id, "OpenDescription")) OpenDescription = "";
 CreateDescriber(OpenDescription)
 // Initialise Electronics
 InitialiseElectronics()
