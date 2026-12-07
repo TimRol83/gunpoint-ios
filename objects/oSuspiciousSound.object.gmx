@@ -10,7 +10,8 @@
     <event eventtype="0" enumb="0">
       <action>
         <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
-        <arguments><argument><kind>1</kind><string>;
+        <arguments><argument><kind>1</kind><string>Floor=0; Zone=noone; ZoneUp=noone; ZoneDown=noone; NearestGuard=noone; NearestDistance=99999;
+;
 for (i=0;i&lt;instance_number(oGunman);i=i+1) { //Make everyone turn to face it
         ThisGuard=instance_find(oGunman,i)
         if instance_exists(ThisGuard) {
