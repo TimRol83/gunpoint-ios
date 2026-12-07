@@ -496,7 +496,7 @@ draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+180),&quot;room:
 
 */
 // Power readout
-if !instance_exists(oPlayer) { exit }
+draw_set_alpha(1); if !instance_exists(oPlayer) { exit }
 
 if Selection=2 {
 
