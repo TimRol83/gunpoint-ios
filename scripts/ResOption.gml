@@ -11,7 +11,7 @@ if mouse_x>OptionLeft && mouse_x<OptionRight && mouse_y>OptionTop && mouse_y<Opt
 if global.WindowWidth=argument0 && global.WindowHeight=argument1 { draw_set_alpha(1) } else { 
     draw_set_alpha(0.5) 
     if OptionColour=c_gray {
-        if mouse_check_button_released(mb_left) && oInventory.ClickedSomething=false {
+        if gp_lmb_released() && oInventory.ClickedSomething=false {
             oInventory.ClickedSomething=true
             ResChosen=true 
             sound_play(aThunk)

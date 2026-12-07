@@ -120,7 +120,7 @@ draw_set_halign(fa_left)
 
 TryButtonHover=mouse_x&gt;TryLeft &amp;&amp; mouse_x&lt;(TryLeft+TryButtonWidth) &amp;&amp; mouse_y&gt;(Top+MyMargin+40) &amp;&amp; mouse_y&lt;(Bottom-MyMargin)
 
-if mouse_check_button_released(mb_left) &amp;&amp; Highlighted=true &amp;&amp; ShopShown=true {
+if gp_lmb_released() &amp;&amp; Highlighted=true &amp;&amp; ShopShown=true {
     if TryRoom!=noone &amp;&amp; TryButtonHover { //Trying
         if TryRoom!=noone &amp;&amp; (Owned=true or Cost&lt;=global.Money) {
             DisableAllLoops()
@@ -157,7 +157,7 @@ OutlineLeft=x-round(sprite_width/2)
 OutlineRight=x+ItemWidth-round(sprite_width/2)-MyMargin
 OutlineBottom=y+round(sprite_height/2)+2
 OutlineTop=y-round(sprite_height/2)+2
-if mouse_check_button_pressed(mb_left) {
+if gp_lmb_pressed() {
     if visible=true { ShopShown=true } else { ShopShown=false } 
 }
 </string></argument></arguments>

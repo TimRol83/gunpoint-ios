@@ -159,7 +159,7 @@ if !instance_exists(oMission) {
 }
 
 
-  if mouse_check_button_released(mb_left) {
+  if gp_lmb_released() {
     if mouse_x &lt; ShopRight &amp;&amp;
     mouse_x &gt; ShopLeft &amp;&amp;
     mouse_y &lt; ShopBottom &amp;&amp;

@@ -28,7 +28,7 @@ if string(BubbleText)!="" {
         } else {
             OptionColour=make_color(100,100,100)
         }
-        if mouse_check_button_released(mb_left) { 
+        if gp_lmb_released() { 
               if BubbleText=EndCallText {  
                 ReallyFadeAllLoops(1)       
                 if room=ActTwo1Brief && global.Demo=true {

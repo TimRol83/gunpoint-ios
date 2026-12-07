@@ -107,7 +107,7 @@ draw_sprite(ObjectivePic,0,oMenu.x-oMenu.MissionLeft,y+65)
     AcceptY2=AcceptBottom
 }
 
-if mouse_check_button_released(mb_left) &amp;&amp; visible=true {
+if gp_lmb_released() &amp;&amp; visible=true {
     if mouse_x &lt; ShopRight &amp;&amp;
     mouse_x &gt; ShopLeft &amp;&amp;
     mouse_y &lt; ShopBottom &amp;&amp;

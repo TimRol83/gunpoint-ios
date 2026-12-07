@@ -12,7 +12,7 @@
     if mouse_x>Left && mouse_x<Right && mouse_y>Top && mouse_y<Bottom { //cursor was on my icon
         draw_set_color(c_white)
         IconHover=true
-        if mouse_check_button_pressed(mb_left) { //Mouse was clicked
+        if gp_lmb_pressed() { //Mouse was clicked
             SaveAsTypedName()
         }    
     }

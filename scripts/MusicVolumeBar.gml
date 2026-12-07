@@ -35,12 +35,12 @@ draw_set_halign(fa_left)
 OptionTop=OptionTop+OptionHeight+Margin
 
 if OptionColour=c_gray {
-    if mouse_check_button_pressed(mb_left) {
+    if gp_lmb_pressed() {
         AdjustingVolume=true
     }
 }
 
-if !mouse_check_button(mb_left) { AdjustingVolume=false }
+if !gp_lmb() { AdjustingVolume=false }
 
 if AdjustingVolume=true {
 
@@ -50,7 +50,7 @@ if AdjustingVolume=true {
     global.MusicVolumeChanged=true
     AdjustMusicVolume()
 
-    if mouse_check_button_released(mb_left) {   
+    if gp_lmb_released() {   
         sound_play(aThunk)
         sound_volume(aThunk,global.MusicVolume)
     }

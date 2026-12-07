@@ -127,7 +127,7 @@ if instance_exists(CompulsoryOutline) &amp;&amp; !instance_exists(oGuidance) {
         Outline(CompulsoryOutline)
         
         if global.ShowTooltips=true {
-            if instance_exists(oDescriber) &amp;&amp; !(oInventory.Selection=2 &amp;&amp; mouse_check_button(mb_left))  {
+            if instance_exists(oDescriber) &amp;&amp; !(oInventory.Selection=2 &amp;&amp; gp_lmb())  {
                 ClosestThing=instance_nearest(mouse_x,mouse_y,oDescriber)
                 if DescriptionRange(ClosestThing) {
                     ClosestThing.Parent.Examined=true

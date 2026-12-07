@@ -27,7 +27,7 @@ for (i=0;i<global.MissionsComplete;i=i+1) {
      PreviousMissionBlock(TimeRight+Margin,BadgesRight,global.MissionBadges[i],false)    
      if PreviousMissionBlock(BadgesRight+Margin,ExtremeRight,"Play",false) {
             
-        if mouse_check_button_released(mb_left) && oInventory.ClickedSomething=false {
+        if gp_lmb_released() && oInventory.ClickedSomething=false {
             oInventory.ClickedSomething=true
             sound_play(aThunk)
             global.Pay=0

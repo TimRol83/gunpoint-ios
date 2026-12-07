@@ -24,7 +24,7 @@ draw_set_halign(fa_left)
 OptionTop=OptionTop+OptionHeight+Margin
 
 if OptionColour=c_gray {
-    if mouse_check_button_released(mb_left) && oInventory.ClickedSomething=false {
+    if gp_lmb_released() && oInventory.ClickedSomething=false {
         sound_play(aThunk)
         oInventory.ClickedSomething=true
         return true

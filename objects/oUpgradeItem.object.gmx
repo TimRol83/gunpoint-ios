@@ -59,7 +59,7 @@ UpgradeItemText(x,bbox_top+5,Name,TextColour)
 //y=floor(oMenu.InterfaceTop+20+(sprite_height/2)+(90*Row))
 y=floor(oMenu.y-oMenu.InterfaceTop+40+(sprite_height/2)+(90*Row))
 
-if mouse_check_button_released(mb_left) &amp;&amp; Owned=1 {
+if gp_lmb_released() &amp;&amp; Owned=1 {
 
     if global.SpareUpgradePoints&gt;0 &amp;&amp; UpgradePoints &lt; UpgradeMax &amp;&amp; abs(PlusX-mouse_x)&lt;16 &amp;&amp; abs(y-mouse_y) &lt; 16 {
     

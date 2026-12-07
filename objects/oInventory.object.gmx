@@ -572,7 +572,7 @@ if Selection=2 &amp;&amp; CrosslinkPossible=false {
             SwitchOut=false
 }
 
-if CrosslinkPossible &amp;&amp; (mouse_wheel_up() or mouse_wheel_down() or keyboard_check_pressed(global.CrosslinkKey) or SwitchOut=true) &amp;&amp; !mouse_check_button(mb_left) { //&amp;&amp; speed=0 &amp;&amp; Think this was stopping the elevator one sometimes.
+if CrosslinkPossible &amp;&amp; (mouse_wheel_up() or mouse_wheel_down() or keyboard_check_pressed(global.CrosslinkKey) or SwitchOut=true) &amp;&amp; !gp_lmb() { //&amp;&amp; speed=0 &amp;&amp; Think this was stopping the elevator one sometimes.
     SwitchOut=false
     Draw=true
     if Selection=2 {
@@ -679,6 +679,12 @@ if ((QuitMode) == (true))
 Steam_API_RunCallbacks();
 Steam_API_PostInitialise();
 </string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="6" enumb="57">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>ClickedSomething=false;</string></argument></arguments>
       </action>
     </event>
   </events>

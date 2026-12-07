@@ -44,7 +44,7 @@ draw_sprite(sprite_index,image_index,x,y)
         <arguments><argument><kind>1</kind><string>CenterOnScreen(self.id)
 visible=true
 
-if mouse_check_button(mb_left) or keyboard_check_released(vk_space) {
+if gp_lmb() or keyboard_check_released(vk_space) {
     alarm[0]=1
 }
 </string></argument></arguments>

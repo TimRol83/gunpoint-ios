@@ -1,5 +1,5 @@
 
-if hspeed=DesiredSpeed && oPlayer.HasGun=true && oInventory.Selection!=3 && Contact="Down" && MouseControls=true && !mouse_check_button(mb_left) && global.Dead=false { //We only just switched and we're not skidding
+if hspeed=DesiredSpeed && oPlayer.HasGun=true && oInventory.Selection!=3 && Contact="Down" && MouseControls=true && !gp_lmb() && global.Dead=false { //We only just switched and we're not skidding
     oInventory.Selection=3
     oInventory.OldSelection=3
     MaxSpeed=1.5

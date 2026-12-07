@@ -14,7 +14,7 @@ if string(BubbleText)!="" {
     if mouse_x<Right && mouse_x>Left && mouse_y>Top && mouse_y < Bottom { 
         draw_set_color(c_black) 
         draw_set_alpha(1)
-        if mouse_check_button_released(mb_left) { 
+        if gp_lmb_released() { 
             if oInventory.NextMission=Editor {
                 ReturnToEditor()
             } else {

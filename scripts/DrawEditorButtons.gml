@@ -35,7 +35,7 @@ if ButtonObject[0]!=noone {
     if mouse_x>Left && mouse_x<Right && mouse_y>Top && mouse_y<Bottom { //cursor was on my icon
         draw_set_color(HoverColour)
         IconHover=true
-        if mouse_check_button_pressed(mb_left) && TextSelected=false { //Mouse was clicked
+        if gp_lmb_pressed() && TextSelected=false { //Mouse was clicked
             CursorObject=instance_create(mouse_x,mouse_y,ButtonObject[i])
             CursorObject.EditorIndex=TotalObjects  //If we have 0 objects, this first one is object 0
             TotalObjects=TotalObjects+1 //And now we have 1 object

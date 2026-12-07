@@ -62,7 +62,7 @@ sound_loop(aElevatorLoop)
         <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
         <arguments><argument><kind>1</kind><string>if Contact=&quot;Elevator&quot; &amp;&amp; Stopped=&quot;Ready&quot; { //The player&#x27;s in the lift and it&#x27;s ready to go
 
-    if keyboard_check(key_left) or keyboard_check(key_right) or mouse_check_button_pressed(mb_right) { //If we&#x27;re trying to get out
+    if keyboard_check(key_left) or keyboard_check(key_right) or gp_rmb_pressed() { //If we&#x27;re trying to get out
 
         with(oPlayer) {move_contact_solid(270,10)}
         Contact=&quot;Down&quot;

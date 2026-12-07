@@ -51,7 +51,7 @@ Attackable=true
         <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
         <arguments><argument><kind>1</kind><string>// Just clicked?
 JustClicked=false
-if mouse_check_button(mb_left) {
+if gp_lmb() {
     StartChargingJump()
 }
 </string></argument></arguments>
@@ -93,7 +93,7 @@ if Contact=&quot;Down&quot; &amp;&amp; !place_meeting(x,y+1,oSolid)  { //No grou
       exit
 }
 
-if !mouse_check_button(mb_left) or MouseControls=false {exit}
+if !gp_lmb() or MouseControls=false {exit}
 
 if JumpCancel=true {
     exit
@@ -769,7 +769,7 @@ if instance_exists(oLaptop) {
     if oLaptop.alarm[1]&gt;0 { exit } //Don&#x27;t jump if the reason we clicked was to exit a laptop screen
 }
 
-if oInventory.Selection=3 &amp;&amp; (mouse_check_button(mb_right) or keyboard_check(global.GunKey)) { //Shootin&#x27; guns - add key alternative here.
+if oInventory.Selection=3 &amp;&amp; (gp_rmb() or keyboard_check(global.GunKey)) { //Shootin&#x27; guns - add key alternative here.
     if global.Bullets=0 { ImportantTutorial(&quot;No bullets.&quot;,60,5) }
   if alarm[10]&lt;1 &amp;&amp; global.Bullets&gt;0 {
     sound_play(aPistolShot)
@@ -871,7 +871,7 @@ if global.Dead {exit}
 JumpSoundPlayed=true
 DrawChargeBar=false
 
-if MouseControls=false or global.Dead=true or mouse_check_button(mb_right) or keyboard_check(global.GunKey)  {exit}
+if MouseControls=false or global.Dead=true or gp_rmb() or keyboard_check(global.GunKey)  {exit}
 
 if JustClicked=true &amp;&amp; Contact=&quot;Pinned&quot; &amp;&amp; instance_exists(Opponent) {
     if hspeed=0 { PunchAGuy() }
@@ -1116,7 +1116,7 @@ if Contact=&quot;Pinned&quot; { //If we&#x27;re pinning an opponent, let us get 
 //Camera Panning
 PanSpeed=15
 //if oInventory.Selection=1 {
-    if (keyboard_check(key_left) or keyboard_check(key_up) or keyboard_check(key_down) or keyboard_check(key_right))or speed&gt;0 or mouse_check_button(mb_right) {//or mouse_check_button(mb_left)   { //
+    if (keyboard_check(key_left) or keyboard_check(key_up) or keyboard_check(key_down) or keyboard_check(key_right))or speed&gt;0 or gp_rmb() {//or gp_lmb()   { //
         if oInventory.x=oPlayer.x and oInventory.y=oPlayer.y {
              CameraFollow(oPlayer)
         }
@@ -1576,9 +1576,9 @@ if global.Dead=true {
     exit 
 }
 
-if mouse_check_button(mb_right) or keyboard_check(global.GunKey) { SwitchToGun() } else //This function checks we&#x27;re in a position to do so
-if mouse_check_button_released(mb_right) or keyboard_check_released(global.GunKey) { HolsterGunOrCancelJump() }
-if !mouse_check_button_released(mb_left) &amp;&amp; !mouse_check_button(mb_left) &amp;&amp; sprite_index=sPlayerCrouch { //Charging, but not pressing anything
+if gp_rmb() or keyboard_check(global.GunKey) { SwitchToGun() } else //This function checks we&#x27;re in a position to do so
+if gp_rmb_released() or keyboard_check_released(global.GunKey) { HolsterGunOrCancelJump() }
+if !gp_lmb_released() &amp;&amp; !gp_lmb() &amp;&amp; sprite_index=sPlayerCrouch { //Charging, but not pressing anything
     CancelThisJump()
 }
 
@@ -1586,7 +1586,7 @@ if Contact=&quot;Tackled&quot; or PlayerCollision=false { exit }
 
 if Contact=&quot;Struggling&quot; {
 
-    if mouse_check_button_released(mb_left) {
+    if gp_lmb_released() {
         image_index=1
         image_speed=0.3
         if oHightowerFinale.Punches&gt;oHightowerFinale.PunchLimit-4 &amp;&amp; oHightowerFinale.sprite_index!=sNull { //Knock that mother out
@@ -1600,7 +1600,7 @@ if Contact=&quot;Struggling&quot; {
     }
     
     
-    if mouse_check_button_released(mb_right) &amp;&amp; global.Gun=true {
+    if gp_rmb_released() &amp;&amp; global.Gun=true {
         sound_play(aPistolShot)
         oHightowerFinale.sprite_index=sNull
         global.HightowerDead=true
@@ -1619,7 +1619,7 @@ if Contact=&quot;Struggling&quot; {
     
 }
 
-if mouse_check_button(mb_left) &amp;&amp; MouseControls=true {
+if gp_lmb() &amp;&amp; MouseControls=true {
 
         if WaitingToCharge=true {
             StartChargingJump()
@@ -1834,7 +1834,7 @@ if sprite_index=sPlayerGatecrash {
 }  
 
 if Contact=&quot;None&quot; &amp;&amp; global.Hushcracker=true { //Check we&#x27;re not totally vertical, or this&#x27;ll look silly &amp;&amp; sprite_index!=sPlayerFall &amp;&amp; sprite_index!=sPlayerJumpUp 
-    if mouse_check_button(mb_left) { sprite_index=sPlayerHushcracker }
+    if gp_lmb() { sprite_index=sPlayerHushcracker }
 }
 // Stuck
 //Help help I jumped too hard and now I&#x27;m stuck in the scenery!
