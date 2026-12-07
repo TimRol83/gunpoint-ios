@@ -4,8 +4,8 @@ ConnectColour=c_white
 DetectCircuit()
 MyFirstCircuit=FirstCircuitAvailable(self.id)
 
-if instance_exists(LinkTarget) && LinkTarget!=NullTarget {
-    if !instance_exists(LinkTarget.LinkSource) or LinkTarget.LinkSource=NullTarget { LinkTarget.LinkSource=self.id }
+if LinkTarget>0 && LinkTarget!=NullTarget && instance_exists(LinkTarget) {
+    if LinkTarget.LinkSource<=0 || !instance_exists(LinkTarget.LinkSource) or LinkTarget.LinkSource=NullTarget { LinkTarget.LinkSource=self.id }
 }
         
 if oInventory.Selection=2 {

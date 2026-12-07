@@ -13,7 +13,7 @@
         <arguments><argument><kind>1</kind><string>;
 ;
 tile_add(Tile,0,0,sprite_width,sprite_height,x,y,-65)
-tile_add(CrosslinkTile,0,0,sprite_width,sprite_height,x,y,899990)
+if (variable_instance_exists(id, "CrosslinkTile")) tile_add(CrosslinkTile,0,0,sprite_width,sprite_height,x,y,899990)
 instance_destroy()
 </string></argument></arguments>
       </action>
