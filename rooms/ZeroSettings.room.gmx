@@ -10,40 +10,13 @@
   <persistent>0</persistent>
   <colour>7296068</colour>
   <showcolour>-1</showcolour>
-  <code>// native fonts;
-// native fonts;
-NullTarget = noone;
-for (var tc=0; tc&lt;10; tc+=1) { global.TheCircuits[tc] = noone; }
-global.Tile=bOfficeTile;
-global.CrosslinkTile=bOfficeTileCrosslink;
-Contact = 0;
-FuckImStuck = 0;
-SecondContact = 0;
-key_down = 0;
-key_jump = 0;
-key_left = 0;
-key_right = 0;
-key_up = 0;
-pan_down = 0;
-pan_left = 0;
-pan_right = 0;
-pan_up = 0;
-global.BorderFactorX=2.5;
-global.BorderFactorY=2.5;
-global.UpBoostRange=200;
-global.ActPolice1Pay=1000;
-virtual_key_add(30,display_get_gui_height()-150,110,110,ord('A'));
-virtual_key_add(160,display_get_gui_height()-150,110,110,ord('D'));
-virtual_key_add(95,display_get_gui_height()-260,110,90,ord('W'));
-virtual_key_add(95,display_get_gui_height()-60,110,60,ord('S'));
-virtual_key_add(display_get_gui_width()-160,display_get_gui_height()-160,130,130,vk_space);
-virtual_key_add(display_get_gui_width()-160,display_get_gui_height()-310,130,120,vk_alt);
-virtual_key_add(30,display_get_gui_height()-150,110,110,vk_left);
-virtual_key_add(160,display_get_gui_height()-150,110,110,vk_right);
-virtual_key_add(95,display_get_gui_height()-260,110,90,vk_up);
-virtual_key_add(95,display_get_gui_height()-60,110,60,vk_down);
-virtual_key_add(display_get_gui_width()-160,display_get_gui_height()-160,130,130,vk_space);
-virtual_key_add(display_get_gui_width()-160,display_get_gui_height()-310,130,120,ord('E'));
+  <code>globalvar key_right, key_left, key_up, key_down, key_jump, pan_right, pan_left, pan_up, pan_down, Contact, SecondContact, FuckImStuck, theGravity, BottomDifference, OtherSpriteIndex, Opponent, LineGap, MaxTextWidth, TextMargin, dot_x, dot_y, WASD, FuturePlayerX, FuturePlayerY, ElevatorDestination, Menu, ElevatorHalfwayPoint, JumpCancel, KeyControls, MouseControls, Stopped, DummyVariable, Attackable, JumpStrengthMaxBase, JumpChargeTimeBase, HardLandingThreshold, TimeFactor, JumpChargeTime, PlayerCollision;
+LineGap=2; MaxTextWidth=300; TextMargin=20; global.LineGap=2; global.MaxTextWidth=300; global.TextMargin=20;
+scr_init_fonts();
+global.CrosslinkMode = false;
+global.BorderFactorX = 2.5;
+global.BorderFactorY = 2.5;
+if (!instance_exists(oLoops)) instance_create(0, 0, oLoops);
 //Declarations
 globalvar key_right, key_left, key_up, key_down, key_jump, pan_right, pan_left, pan_up, pan_down, Contact, SecondContact,FuckImStuck,
 theGravity,BottomDifference,OtherSpriteIndex,Opponent,LineGap,MaxTextWidth,TextMargin,dot_x,dot_y,WASD,FuturePlayerX,FuturePlayerY,

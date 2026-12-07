@@ -214,24 +214,458 @@ left click mid-air&#xD;
     </event>
     <event eventtype="2" enumb="2">
       <action>
-        <libid>1</libid>
-        <id>603</id>
-        <kind>7</kind>
-        <userelative>0</userelative>
-        <isquestion>0</isquestion>
-        <useapplyto>-1</useapplyto>
-        <exetype>2</exetype>
-        <functionname></functionname>
-        <codestring></codestring>
-        <whoName>self</whoName>
-        <relative>0</relative>
-        <isnot>0</isnot>
-        <arguments>
-          <argument>
-            <kind>1</kind>
-            <string>;</string>
-          </argument>
-        </arguments>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>draw_set_font(fTutorial)
+
+EscapePressed=false
+if keyboard_check_released(vk_escape) {EscapePressed=true}
+
+DrawBordersAtHighRes()
+
+if Paused=true {
+
+    if instance_exists(oPlayer) { //Shouldn&#x27;t do, nothing should exist
+        ShowPauseMenu()
+    }
+
+    PauseX=round(view_xview[0]+(view_wview[0]/2))
+    PauseY=round(view_yview[0]+(view_hview[0]/2))
+    DrawABigBlackBox()    
+    draw_sprite(sPhone,0,PauseX,PauseY)
+
+  if LaptopText!=&quot;&quot; {
+  
+        ShowLaptopText()
+  
+  } else if Menu=&quot;Resolution&quot; {
+
+        OptionTop=PauseY-270
+        OptionLeft=PauseX-230
+        OptionRight=OptionLeft+370
+        OptionHeight=25
+        Margin=3
+        
+    if room=Resolution {
+        if MenuOptionChosen(&quot;Choose a resolution!&quot;) {}
+        OptionTop=OptionTop+OptionHeight+Margin        
+    }
+        
+    if ResChosen=true {
+        
+        if TryingARes=true {
+
+                if MenuOptionChosen(&quot;Accept&quot;) {
+                    SaveResUndoInfo()
+                    SaveResToFile()
+                    ResChosen=false
+                    TryingARes=false
+                    Menu=&quot;Main&quot;
+                    if room=Resolution { 
+                        EscapePressed=false
+                        Unpause()
+                        ChangingRes=false
+                        GoToRoom(global.StartRoom) 
+                    }
+                }
+        
+        } else {
+
+                if MenuOptionChosen(&quot;Try (press Escape to cancel)&quot;) {
+                    TryingARes=true
+                    ChangingRes=true
+                    if room=Resolution { GoToRoom(Resolution) } else  { GoToRoom(MissionInterface) }
+                }
+        
+        }
+
+    } else {
+    
+        OptionTop=OptionTop+OptionHeight+Margin //Leave room for the Try button
+    
+    }
+     
+    if TryingARes=true {
+                
+        if MenuOptionChosen(&quot;Cancel (Escape)&quot;) or EscapePressed=true {
+            EscapePressed=false
+            UndoResChange()  
+            TryingARes=false
+        }
+    
+    } else {
+    
+        if room!=Resolution { //Can&#x27;t cancel at the very start, nothing to go back to.
+        if MenuOptionChosen(&quot;Cancel&quot;) or EscapePressed=true {
+            EscapePressed=false
+            if ResChosen=true {
+                UndoResChange()    
+            }
+            Menu=&quot;Main&quot;
+        }
+        }
+        
+        OptionTop=OptionTop+20
+        
+        Spacer=10
+        ResOption(1024,600)
+        ResOption(1024,768)
+        ResOption(1152,864)
+        ResOption(1280,720)
+        ResOption(1280,800)
+        ResOption(1280,960)
+        ResOption(1280,1024)
+        ResOption(1360,768)
+        ResOption(1366,768)
+        ResOption(1440,900)
+        ResOption(1600,900)
+        ResOption(1680,1050)
+        ResOption(1920,1080)
+        ResOption(1920,1200)
+
+        OptionTop=OptionTop+20
+        
+        if global.Fullscreen=1 {
+        
+            if MenuOptionChosen(&quot;Fullscreen (Click for Windowed mode)&quot;) { 
+                global.Fullscreen=0
+                ResChosen=true
+           }
+
+        } else {
+        
+           if MenuOptionChosen(&quot;Windowed mode (Click for Fullscreen)&quot;) { 
+                global.Fullscreen=1
+                ResChosen=true
+           }
+
+        }
+        
+    }
+    
+  } else if Menu=&quot;Options&quot; {
+
+        OptionTop=PauseY-245
+        OptionLeft=PauseX-230
+        OptionRight=OptionLeft+370
+        OptionHeight=52
+        Margin=12
+        
+        if file_exists(working_directory + &quot;\Extras\Commentary\IntroTom.ogg&quot;) {
+            OptionHeight=45                
+            if OptionClicked(&quot;Developer commentary:&quot;,global.CommentaryEnabled) { 
+                if global.CommentaryEnabled=true { 
+                    global.CommentaryEnabled=false         
+                    StopAndFreeIfPlaying(global.CommentaryInstance)
+                    global.Commentator=noone
+                } else { global.CommentaryEnabled=true }
+            }
+        }  
+        
+        if OptionClicked(&quot;Use arrow keys instead of W,A,S,D:&quot;,global.CursorKeys) { 
+            SwitchControls()
+        }
+        
+        if OptionClicked(&quot;Colour-blind mode:&quot;,global.ColourBlind) { 
+            if global.ColourBlind=true { global.ColourBlind=false } else { global.ColourBlind=true }
+        }
+        
+        if OptionClicked(&quot;Mouse-over descriptions:&quot;,global.ShowTooltips) { 
+            if global.ShowTooltips=true { global.ShowTooltips=false } else { global.ShowTooltips=true }
+        }
+        
+        if OptionClicked(&quot;Control tips:&quot;,global.ShowUseTips) { 
+            if global.ShowUseTips=true { global.ShowUseTips=false } else { global.ShowUseTips=true }
+        }
+        
+        if OptionClicked(&quot;Tutorial boxes:&quot;,global.ShowTutorials) { 
+            if global.ShowTutorials=true { global.ShowTutorials=false } else { global.ShowTutorials=true }
+        }
+        
+        if OptionClicked(&quot;Highlight objectives:&quot;,global.HighlightObjectives) { 
+            if global.HighlightObjectives=true { global.HighlightObjectives=false } else { global.HighlightObjectives=true }
+        }
+        
+        MusicVolumeBar()
+        
+        if MenuOptionChosen(&quot;Back&quot;) or EscapePressed=true {
+            EscapePressed=false
+            Menu=&quot;Main&quot;
+            SaveProgress()
+        }
+  
+  } else if Menu=&quot;Level editor&quot; {
+
+        OptionTop=PauseY-270
+        OptionLeft=PauseX-230
+        OptionRight=OptionLeft+370
+        OptionHeight=25
+        Margin=3
+  
+        if MenuOptionChosen(&quot;Create custom mission&quot;) {
+            Unpause()
+            Menu=&quot;Main&quot;
+            global.Editing=true
+            ResetLevelAutosaves()
+            GoToRoom(Editor)
+        }
+
+        OptionTop=OptionTop+20
+        
+        ListCustomMissions()
+
+        OptionTop=OptionTop+20
+        
+        if MenuOptionChosen(&quot;Back&quot;) or EscapePressed=true {
+            EscapePressed=false
+            Menu=&quot;Main&quot;
+        }
+  
+  } else if Menu=&quot;New game&quot; {
+
+        OptionTop=PauseY-110
+        OptionLeft=PauseX-230
+        OptionRight=OptionLeft+370
+        OptionHeight=90
+        Margin=20
+        
+        if MenuOptionChosen(&quot;Confirm#This&#x27;ll wipe everything except your manual save&quot;) {
+            Menu=&quot;Main&quot;
+            DeleteProgress()
+            UnloadAllLoops()
+            Unpause()
+            GoToRoom(ZeroSettings)
+        }
+        
+        if MenuOptionChosen(&quot;Back&quot;) or EscapePressed=true {
+            EscapePressed=false
+            Menu=&quot;Main&quot;
+        }
+  
+  } else {
+    
+    //sound_stop_all()
+    
+    ShowBriefAndControls()
+    
+    OptionTop=Top
+    OptionLeft=BriefRight+Margin
+    OptionRight=Right
+    OptionHeight=51
+    
+    if MenuOptionChosen(&quot;Resume&quot;) or EscapePressed=true {
+        EscapePressed=false
+        Unpause()
+    }
+    
+    if MenuOptionChosen(SaveText) {
+        Unpause()
+        SaveGameAs(global.Documents+&quot;Savegames\Manual save.gun&quot;)
+        SaveText=&quot;Saved&quot;
+        Paused=true
+        instance_deactivate_all(true)
+    }
+    
+    if MenuOptionChosen(&quot;Load savegame&quot;) {
+        Unpause()
+        instance_create(x,y,oGuidanceLoadMenu)  
+    }
+    
+    if MenuOptionChosen(&quot;Options&quot;) {
+        Menu=&quot;Options&quot;
+    }
+    
+    if room=MissionInterface {
+    
+        if global.WindowWidth &gt; 1680 {
+        
+          if MenuOptionChosen(&quot;Change res (if things look too small)&quot;) { //MenuOptionChosen(&quot;Change screen size&quot;)
+            Menu=&quot;Resolution&quot;
+            SaveResUndoInfo()
+            ResChosen=false
+            TryingARes=false
+          }
+          
+        } else {
+        
+          if MenuOptionChosen(&quot;Change screen size&quot;) {
+            Menu=&quot;Resolution&quot;
+            SaveResUndoInfo()
+            ResChosen=false
+            TryingARes=false
+          }
+        
+        }
+        
+        if global.Demo=true {
+            if MenuOptionChosen(&quot;Level editor (not in demo)&quot;) {
+            }
+        } else {
+            if MenuOptionChosen(&quot;Level editor&quot;) {
+                Menu=&quot;Level editor&quot;
+                ScrollPosition=0
+            }
+        }        
+        
+    } else if room=Editor {
+    
+        if MenuOptionChosen(&quot;Level editor&quot;) {
+            Menu=&quot;Level editor&quot;
+        }
+        
+        if MenuOptionChosen(&quot;Back to agency missions&quot;) {
+            Menu=&quot;Main&quot;
+            global.Editing=false
+            GoToRoom(MissionInterface)
+        }
+        
+    } else if room=Intro or room=IntroFlashback {
+      if global.Demo=false {
+        if MenuOptionChosen(&quot;Skip mission (&quot;+string(global.SkipsLeft)+&quot; left)&quot;) {
+            if global.SkipsLeft&gt;0 {
+                Unpause()
+                SkipMission()
+            }
+        }
+      }
+    } else {
+    
+        if MenuOptionChosen(&quot;Abort mission&quot;) {
+            Unpause()
+            AbortMission()
+        }
+      if global.Demo=false {
+        if MenuOptionChosen(&quot;Skip mission (&quot;+string(global.SkipsLeft)+&quot; left)&quot;) {
+            if global.SkipsLeft&gt;0 {
+                Unpause()
+                SkipMission()
+            }
+        }
+      }
+        
+    }
+    
+    if MenuOptionChosen(&quot;Start a new game from scratch&quot;) {
+        Menu=&quot;New game&quot;
+    }
+
+    //if MenuOptionChosen(&quot;Start from the beginning&quot;) {
+        //if file_exists(&quot;Savegames\RestartGame.gun&quot;) { game_load(&quot;Savegames\RestartGame.gun&quot;) }
+    //}
+    
+    if MenuOptionChosen(&quot;Quit (and autosave)&quot;) {
+        //Unpause() //Would be nice to start unpaused when we load the savegame, but seems to make some variables be forgotten
+        QuitMode=true //This now saves to Latest.gun and quits
+    }
+
+  } //End sub menu check
+
+} else { //Paused is not true
+    if EscapePressed=true { 
+        ShowPauseMenu() 
+        EscapePressed=false
+    }
+}
+
+if keyboard_check(vk_delete) &amp;&amp; keyboard_check(vk_shift) {
+    QuitMode=true
+}
+
+if instance_exists(oHightowerFinale) {
+
+    if oHightowerFinale.Punches&gt;3 &amp;&amp; oHightowerFinale.sprite_index!=sHightowerKnockout &amp;&amp; Contact=&quot;Struggling&quot; &amp;&amp; global.Dead=false {
+            PunchOpacity=(oHightowerFinale.Punches-3)/(oHightowerFinale.PunchLimit-3)
+    } else {
+            if PunchOpacity&gt;0 { PunchOpacity=PunchOpacity-(0.5/room_speed) }
+    }
+    
+    if PunchOpacity&gt;0 { draw_sprite_ext(sBlackBig,0,view_xview[0],view_yview[0],1,1,0,c_white,PunchOpacity) }
+    
+    if Contact=&quot;Struggling&quot; &amp;&amp; global.ShowUseTips=true { 
+        if global.Gun=true { 
+            ForceUseTip(&quot;Click: Punch
+Right-click: Shoot&quot;) 
+        } else {
+            ForceUseTip(&quot;Click: Punch&quot;) 
+        }
+    }
+    
+}
+
+if BlackOut=true {
+    draw_sprite_ext(sBlackBig,0,view_xview[0],view_yview[0],1,1,0,c_white,1) 
+    cursor_sprite=sNull
+} else {
+    if cursor_sprite=sNull { cursor_sprite=sCursorWhite }
+}
+
+draw_set_font(fMissionText)
+draw_set_halign(fa_center)
+draw_set_alpha(0.4)
+draw_set_color(c_white)
+if global.Press=false &amp;&amp; global.Demo=false { draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+5),&quot;Beta version of Gunpoint: www.gunpointgame.com&quot;) }//Disabled for press
+draw_set_halign(fa_left)
+    /*
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+20),&quot;global.WindowWidth: &quot;+string(global.WindowWidth))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+40),&quot;global.WindowHeight: &quot;+string(global.WindowHeight))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+60),&quot;global.screenWidth: &quot;+string(global.screenWidth))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+80),&quot;global.screenHeight: &quot;+string(global.screenHeight))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+100),&quot;global.NativeWidth: &quot; +string(global.NativeWidth))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+120),&quot;global.NativeHeight: &quot;+string(global.NativeHeight))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+140),&quot;view_xview[0]: &quot; +string(view_xview[0]))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+160),&quot;view_yview[0]: &quot;+string(view_yview[0]))
+draw_text(round(view_xview[0]+view_wview/2),round(view_yview[0]+180),&quot;room: &quot;+string(room))
+
+*/
+// Power readout
+draw_set_alpha(1); if !instance_exists(oPlayer) { exit }
+
+if Selection=2 {
+
+    if global.PowerMax!=-1 &amp;&amp; BatteryGadgetOwned() {
+        draw_set_color(c_white)
+        draw_set_alpha(1)
+        CellSize=150
+        BarTop=view_yview+50
+        BarBottom=BarTop+CellSize*global.PowerMax
+        BarLeft=view_xview+50
+        BarRight=BarLeft+10
+        IconY=BarBottom+12
+        draw_sprite(sPrankBattery,0,BarLeft+5,BarBottom+14)
+        //draw_rectangle(view_xview+78,view_yview+18,view_xview+82+(200*global.PowerMax),view_yview+42,true)
+        //draw_rectangle(BarLeft,BarTop,BarRight,BarTop+(CellSize*global.PowerMax)*(global.Power/global.PowerMax),false)
+        draw_set_color(make_color(187,213,225))
+        for (i=0.25;i&lt;=global.PowerMax;i=i+0.25) {
+            if i&lt;=global.Power { draw_set_alpha(1) } else  { draw_set_alpha(0.2) } 
+            draw_rectangle(BarLeft,BarBottom-round(CellSize*(i-0.25))-3,BarRight,BarBottom-round(CellSize*i),false)   
+        }
+        
+        if global.Longshot=1 {
+            IconDescription(global.LongshotCost,sLongshotIcon,&quot;Longshot ready: rewire to or from enemy guns&quot;,&quot;Not enough power to use the Longshot&quot;)
+        }
+        
+        if global.Prankspasm=1 {
+            IconDescription(global.PrankspasmCost,sPrankspasmIcon,&quot;Prankspasm ready: connect a power socket to something to electrify it&quot;,&quot;Not enough power to use the Prankspasm&quot;)
+        }
+        
+        if global.Hushcracker=1 {
+            IconDescription(global.HushcrackerCost,sHushcrackerIcon,&quot;Hushcracker ready: click mid-air to break glass quietly&quot;,&quot;Not enough power to use the Hushcracker&quot;)
+        }
+        
+    }
+
+} else if Selection=3 {
+
+    if global.Bullets&gt;0 {
+        draw_set_color(c_white)
+        draw_text(view_xview+20, view_yview+20,&quot;Bullets: &quot;)
+    
+        for (i=1; i&lt;=global.Bullets; i=i+1) {
+            draw_sprite(sPipFilled,0,view_xview+93+(20*i),view_yview+27)
+        }
+    }
+
+}
+</string></argument></arguments>
       </action>
     </event>
     <event eventtype="2" enumb="0">
