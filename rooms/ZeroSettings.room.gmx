@@ -10,6 +10,7 @@
   <colour>7296068</colour>
   <showcolour>-1</showcolour>
   <code>scr_init_fonts();
+global.CrosslinkMode = false;
 global.BorderFactorX = 2.5;
 global.BorderFactorY = 2.5;
 if (!instance_exists(oLoops)) instance_create(0, 0, oLoops);

@@ -1442,6 +1442,12 @@
     <script>scripts\Steam_UserStats_ResetAllStatsAndAchievements.gml</script>
     <script>scripts\screen_refresh.gml</script>
     <script>scripts\action_splash_web.gml</script>
+    <script>scripts\gp_lmb.gml</script>
+    <script>scripts\gp_lmb_pressed.gml</script>
+    <script>scripts\gp_lmb_released.gml</script>
+    <script>scripts\gp_rmb.gml</script>
+    <script>scripts\gp_rmb_pressed.gml</script>
+    <script>scripts\gp_rmb_released.gml</script>
   </scripts>
   <fonts name="fonts"/>
   <objects name="objects">
