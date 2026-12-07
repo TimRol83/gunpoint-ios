@@ -10,6 +10,8 @@
   <colour>7296068</colour>
   <showcolour>-1</showcolour>
   <code>scr_init_fonts();
+global.BorderFactorX = 2.5;
+global.BorderFactorY = 2.5;
 if (!instance_exists(oLoops)) instance_create(0, 0, oLoops);
 //Declarations
 globalvar key_right, key_left, key_up, key_down, key_jump, pan_right, pan_left, pan_up, pan_down, Contact, SecondContact,FuckImStuck,
