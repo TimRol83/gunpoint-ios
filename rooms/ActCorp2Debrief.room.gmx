@@ -1,5 +1,5 @@
 <room>
-  <caption></caption>
+  <caption />
   <width>1920</width>
   <height>1200</height>
   <vsnap>16</vsnap>
@@ -9,40 +9,33 @@
   <persistent>0</persistent>
   <colour>0</colour>
   <showcolour>-1</showcolour>
-  <code>
-ConversationSetup(&quot;ActCorp2Debrief.gpc&quot;,MissionInterface,sRookePortrait,&quot;Rooke&quot;,&quot;Melanie Rooke
-CEO, Rooke Firearms&quot;)
-
-SetCaseNotes(&quot;Gessler, CEO of Rooke&#x27;s rival Intex, hired me to find the location of Rooke&#x27;s secret prototype.
-
-Rooke tells me there isn&#x27;t one, and hired me to steal a fake so she can track it to Intex&#x27;s labs.&quot;)
-</code>
+  <code />
   <enableViews>-1</enableViews>
   <clearViewBackground>-1</clearViewBackground>
   <clearDisplayBuffer>-1</clearDisplayBuffer>
   <makerSettings><isSet>0</isSet><w>0</w><h>0</h><showGrid>0</showGrid><showObjects>0</showObjects><showTiles>0</showTiles><showBackgrounds>0</showBackgrounds><showForegrounds>0</showForegrounds><showViews>0</showViews><deleteUnderlyingObj>0</deleteUnderlyingObj><deleteUnderlyingTiles>0</deleteUnderlyingTiles><page>0</page><xoffset>0</xoffset><yoffset>0</yoffset></makerSettings>
   <backgrounds>
-    <background visible="-1" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="-1"/>
-    <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="" x="0" y="0" htiled="-1" vtiled="-1" hspeed="0" vspeed="0" stretch="0"/>
+    <background foreground="0" hspeed="0" htiled="-1" name="" stretch="-1" visible="-1" vspeed="0" vtiled="-1" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="" stretch="0" visible="0" vspeed="0" vtiled="-1" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="" stretch="0" visible="0" vspeed="0" vtiled="-1" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="" stretch="0" visible="0" vspeed="0" vtiled="-1" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="" stretch="0" visible="0" vspeed="0" vtiled="-1" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="" stretch="0" visible="0" vspeed="0" vtiled="-1" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="" stretch="0" visible="0" vspeed="0" vtiled="-1" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="" stretch="0" visible="0" vspeed="0" vtiled="-1" x="0" y="0" />
   </backgrounds>
   <views>
-    <view visible="-1" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="-1" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
   </views>
   <instances>
   </instances>
-  <tiles/>
+  <tiles />
   <PhysicsWorld>0</PhysicsWorld>
 </room>

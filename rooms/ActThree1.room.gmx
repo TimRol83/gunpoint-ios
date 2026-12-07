@@ -1,5 +1,5 @@
 <room>
-  <caption></caption>
+  <caption />
   <width>1920</width>
   <height>1200</height>
   <vsnap>16</vsnap>
@@ -9,81 +9,33 @@
   <persistent>0</persistent>
   <colour>3547423</colour>
   <showcolour>-1</showcolour>
-  <code>SetMusicTo(mLeviathanLowKey)
-oRatings.TimeBest=65
-
-if global.SidedWithRooke=true {
-    SetNextLevelTo(ActThreeRookeDebrief)
-} else {
-    SetNextLevelTo(ActThreeJacksonDebrief)
-}
-
-StartLevelLog(112)
-SetClientPreference(&quot;None&quot;)
-oRatings.TimeBest=60
-
-global.ActThree1Completed=CompleteMission(global.ActThree1Completed)
-global.ActThree2Completed=EnableMission(global.ActThree2Completed)
-
-oTomFrancis.Filename=&quot;ActThree1Tom&quot;
-oJohnRoberts.Filename=&quot;GeneralJohn2&quot;
-
-if global.GesslerKnowsAboutTracker=true {
-    SetLaptopText(&quot;From: Fritz Gessler
-To: Melanie Rooke
-
-Subject: Fucked
-
-Hope you enjoyed my little gift to your reception earlier.
-
-Guess what! I&#x27;m fucking you again. The money you put into your husband&#x27;s company - you&#x27;re never getting that back. I have him by the balls.
-
-Any last words before I finish ruining your life and your company?
-  
-FG&quot;)
-  
-} else {
-    SetLaptopText(&quot;From: Fritz Gessler
-To: Melanie Rooke
-
-Subject: Fucked
-
-Congratulations! You fucked me on the prototype thing.
-
-Guess what! I&#x27;m fucking you back. The money you put into your husband&#x27;s company - you&#x27;re never getting that back. I have him by the balls.
-
-Any last words before I finish ruining your life and your company?
-
-FG&quot;)
-
-}
-</code>
+  <code />
   <enableViews>-1</enableViews>
   <clearViewBackground>-1</clearViewBackground>
   <clearDisplayBuffer>-1</clearDisplayBuffer>
   <makerSettings><isSet>0</isSet><w>0</w><h>0</h><showGrid>0</showGrid><showObjects>0</showObjects><showTiles>0</showTiles><showBackgrounds>0</showBackgrounds><showForegrounds>0</showForegrounds><showViews>0</showViews><deleteUnderlyingObj>0</deleteUnderlyingObj><deleteUnderlyingTiles>0</deleteUnderlyingTiles><page>0</page><xoffset>0</xoffset><yoffset>0</yoffset></makerSettings>
   <backgrounds>
-    <background visible="0" foreground="0" name="bEastPoint0" x="0" y="0" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint1" x="0" y="0" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint2a" x="0" y="0" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint3" x="0" y="0" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint0Cross" x="0" y="0" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint1Cross" x="0" y="0" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint2aCross" x="0" y="0" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint3Cross" x="0" y="0" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint0" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint1" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint2a" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint3" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint0Cross" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint1Cross" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint2aCross" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="0" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint3Cross" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="0" />
   </backgrounds>
   <views>
-    <view visible="-1" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="-1" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
   </views>
   <instances>
   </instances>
-  <tiles/>
+  <tiles />
   <PhysicsWorld>0</PhysicsWorld>
 </room>

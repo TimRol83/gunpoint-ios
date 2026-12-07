@@ -1,5 +1,5 @@
 <room>
-  <caption></caption>
+  <caption />
   <width>1920</width>
   <height>1200</height>
   <vsnap>16</vsnap>
@@ -9,57 +9,33 @@
   <persistent>0</persistent>
   <colour>2958115</colour>
   <showcolour>-1</showcolour>
-  <code>SetMusicTo(mSecurity)
-SetNextLevelTo(ActTwo4Debrief)
-oRatings.TimeBest=36
-
-SetClientPreference(&quot;Violence&quot;)
-StartLevelLog(52)
-global.ActTwo4Completed=CompleteMission(global.ActTwo4Completed)
-global.ActThree1Completed=EnableMission(global.ActThree1Completed)
-
-
-oJohnRoberts.Filename=&quot;ActTwo4John&quot;
-
-SetLaptopText(&quot;From: Lt. Det. David Carillo
-To: Det. Sal Godall
-
-Subject: Re: Your theory
-
-So I&#x27;m a jury. The defendant has no alibi, lives alone, and had access to all the security footage that was mysteriously erased for the night of the crime. And a reputable local business owner will testify that she was the last person left alone with the victim.
-
-How much do I care that she did it in a weird way?
-
-The Delgado case is an easy close, Sal, and with your case log, you need an easy close. Just take the win.
-
-Carillo&quot;)
-</code>
+  <code />
   <enableViews>-1</enableViews>
   <clearViewBackground>-1</clearViewBackground>
   <clearDisplayBuffer>-1</clearDisplayBuffer>
   <makerSettings><isSet>0</isSet><w>0</w><h>0</h><showGrid>0</showGrid><showObjects>0</showObjects><showTiles>0</showTiles><showBackgrounds>0</showBackgrounds><showForegrounds>0</showForegrounds><showViews>0</showViews><deleteUnderlyingObj>0</deleteUnderlyingObj><deleteUnderlyingTiles>0</deleteUnderlyingTiles><page>0</page><xoffset>0</xoffset><yoffset>0</yoffset></makerSettings>
   <backgrounds>
-    <background visible="0" foreground="0" name="bEastPoint0" x="0" y="120" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint1" x="0" y="120" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint2" x="0" y="120" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastTrain3" x="0" y="120" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint0Cross" x="0" y="120" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint1Cross" x="0" y="120" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastPoint2Cross" x="0" y="120" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
-    <background visible="0" foreground="0" name="bEastTrainCross" x="0" y="120" htiled="-1" vtiled="0" hspeed="0" vspeed="0" stretch="0"/>
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint0" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="120" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint1" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="120" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint2" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="120" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastTrain3" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="120" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint0Cross" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="120" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint1Cross" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="120" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastPoint2Cross" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="120" />
+    <background foreground="0" hspeed="0" htiled="-1" name="bEastTrainCross" stretch="0" visible="0" vspeed="0" vtiled="0" x="0" y="120" />
   </backgrounds>
   <views>
-    <view visible="-1" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
-    <view visible="0" objName="&lt;undefined&gt;" xview="0" yview="0" wview="1920" hview="1200" xport="0" yport="0" wport="1334" hport="750" hborder="32" vborder="32" hspeed="-1" vspeed="-1"/>
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="-1" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
+    <view hborder="32" hport="750" hspeed="-1" hview="1200" objName="&lt;undefined&gt;" vborder="32" visible="0" vspeed="-1" wport="1334" wview="1920" xport="0" xview="0" yport="0" yview="0" />
   </views>
   <instances>
   </instances>
-  <tiles/>
+  <tiles />
   <PhysicsWorld>0</PhysicsWorld>
 </room>
