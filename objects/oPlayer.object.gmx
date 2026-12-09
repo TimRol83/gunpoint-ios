@@ -2340,12 +2340,8 @@ Frames per second is 1000* that.
     
 } else {
 
-    if fps&gt;0 {
-        AveragedFPS=round((OldFPS+fps)/2)
-        TimeFactor=1/AveragedFPS
-    } else {
-        TimeFactor=1/999
-    }
+    AveragedFPS=60
+    TimeFactor=1/60
     OldFPS=fps
     FPSCheck=0
     
