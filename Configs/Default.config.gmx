@@ -41,7 +41,7 @@
     <option_windows_start_fullscreen>0</option_windows_start_fullscreen>
     <option_windows_allow_fullscreen_switching>0</option_windows_allow_fullscreen_switching>
     <option_windows_interpolate_pixels>0</option_windows_interpolate_pixels>
-    <option_windows_vsync>0</option_windows_vsync>
+    <option_windows_vsync>1</option_windows_vsync>
     <option_windows_resize_window>0</option_windows_resize_window>
     <option_windows_borderless>0</option_windows_borderless>
     <option_windows_scale>-1</option_windows_scale>
