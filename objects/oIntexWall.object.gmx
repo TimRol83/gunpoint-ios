@@ -2,7 +2,7 @@
   <spriteName>sIntexWall</spriteName>
   <solid>0</solid>
   <visible>-1</visible>
-  <depth>1000000</depth>
+  <depth>900000</depth>
   <persistent>0</persistent>
   <parentName>oTile</parentName>
   <maskName>&lt;undefined&gt;</maskName>
