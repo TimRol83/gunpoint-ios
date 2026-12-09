@@ -2,7 +2,7 @@
   <spriteName>sForklift</spriteName>
   <solid>0</solid>
   <visible>-1</visible>
-  <depth>999990</depth>
+  <depth>899999</depth>
   <persistent>0</persistent>
   <parentName>oDecor</parentName>
   <maskName>&lt;undefined&gt;</maskName>
