@@ -154,6 +154,7 @@ Prefix[4]=&quot;4. &quot; //Shouldn&#x27;t be needed
 ;
 ReadInScriptFile()
 EndCallText="End (" + string(ScriptLength) + ":" + string(Line[1]) + ")";
+EndCallText="End (" + string(ScriptLength) + ":" + string(Line[1]) + ")";
 
 if room=Epilogue { 
     BlogTitleHeight=30
