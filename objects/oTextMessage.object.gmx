@@ -57,6 +57,11 @@ action_splash_web(&quot;&quot;+EpilogueURL, 1);
       <action>
         <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
         <arguments><argument><kind>1</kind><string>TopMessageY=0;
+SaidLine[0]="";
+SaidLine[1]="";
+Speaker[0]="";
+Speaker[1]="";
+LineY[0]=0;
 SceneEnded=false;
 Options=0;
 Scrolling=false;
