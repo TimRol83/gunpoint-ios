@@ -65,6 +65,7 @@ SaidLine[0]="";
 Speaker[0]="";
 ChoiceGap=40;
 EndCallText="End call";
+
 ClientBio="";
 ClientName="";
 Prefix[0]="";
