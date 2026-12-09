@@ -1,0 +1,88 @@
+<object>
+  <spriteName>sUpgradeItem</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>UpgradePoints=0;
+UpgradeCost=1000;
+MaxUpgrades=5;
+;
+if UpgradePoints&lt;0 { UpgradePoints=0 }
+;
+;
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>if global.SpareUpgradePoints=0 { Alpha=0 } else { Alpha=Owned }
+
+draw_set_color(c_black)
+draw_set_alpha(0.5)
+draw_rectangle(x-75,y-42,x+75,y+37,false)
+draw_sprite_ext(sprite_index,0,(bbox_right+x+246)/2,y,1,1,0,c_white,0.3+(Alpha*0.7))
+
+for (i=1; i&lt;=UpgradePoints; i=i+1) {
+    draw_sprite(sPipFilled,0,x+200+(20*i),y)
+}
+
+for (j=i; j&lt;=UpgradeMax; j=j+1) {
+    draw_sprite_ext(sPipEmpty,0,x+200+(20*j),y,1,1,0,c_white,0.3+(Alpha*0.7))    
+}
+
+MinusX=x+240+(20*j)
+PlusX=x+275+(20*j)
+
+if UpgradePoints&gt;0 { draw_sprite(sMinus,0,MinusX,y) }
+
+if Alpha=1 { 
+    draw_sprite(sPlus,0,PlusX,y)
+    TextColour=c_white 
+} else { 
+    TextColour=make_color(100,100,100) 
+}
+
+UpgradeItemText(x,bbox_top+5,Name,TextColour)
+</string></argument></arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot>
+        <arguments><argument><kind>1</kind><string>x=floor(oMenu.x-oMenu.MissionLeft+110+(sprite_width/2))
+//y=floor(oMenu.InterfaceTop+20+(sprite_height/2)+(90*Row))
+y=floor(oMenu.y-oMenu.InterfaceTop+40+(sprite_height/2)+(90*Row))
+
+if gp_lmb_released() &amp;&amp; Owned=1 {
+
+    if global.SpareUpgradePoints&gt;0 &amp;&amp; UpgradePoints &lt; UpgradeMax &amp;&amp; abs(PlusX-mouse_x)&lt;16 &amp;&amp; abs(y-mouse_y) &lt; 16 {
+    
+            UpgradePoints=UpgradePoints+1
+            global.SpareUpgradePoints=global.SpareUpgradePoints-1
+            sound_play(aThunk)
+        
+    }
+        
+    if UpgradePoints &gt; 0 &amp;&amp; abs(MinusX-mouse_x)&lt;16 &amp;&amp; abs(y-mouse_y) &lt; 16 {
+    
+        UpgradePoints=UpgradePoints-1
+        global.SpareUpgradePoints=global.SpareUpgradePoints+1
+        sound_play(aBlip)
+        
+    }
+
+}
+</string></argument></arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+</object>
