@@ -1,1 +1,1 @@
-global.cur_valign = argument0;
+draw_set_valign(argument0);
