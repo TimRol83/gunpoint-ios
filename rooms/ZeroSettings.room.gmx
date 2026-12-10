@@ -12,7 +12,6 @@
   <showcolour>-1</showcolour>
   <code>globalvar key_right, key_left, key_up, key_down, key_jump, pan_right, pan_left, pan_up, pan_down, Contact, SecondContact, FuckImStuck, theGravity, BottomDifference, OtherSpriteIndex, Opponent, LineGap, MaxTextWidth, TextMargin, dot_x, dot_y, WASD, FuturePlayerX, FuturePlayerY, ElevatorDestination, Menu, ElevatorHalfwayPoint, JumpCancel, KeyControls, MouseControls, Stopped, DummyVariable, Attackable, JumpStrengthMaxBase, JumpChargeTimeBase, HardLandingThreshold, TimeFactor, JumpChargeTime, PlayerCollision;
 LineGap=2; MaxTextWidth=300; TextMargin=20; global.LineGap=2; global.MaxTextWidth=300; global.TextMargin=20;
-scr_init_fonts();
 global.CrosslinkMode = false;
 global.BorderFactorX = 2.5;
 global.BorderFactorY = 2.5;
