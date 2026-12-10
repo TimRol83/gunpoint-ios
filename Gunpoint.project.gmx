@@ -2264,7 +2264,6 @@
     <script>scripts\wheel.gml</script>
     <script>scripts\window_get_fullscreen.gml</script>
     <script>scripts\window_set_fullscreen.gml</script>
-    <script>scripts\scr_init_sprite_fonts.gml</script>
     <script>scripts\scr_set_font.gml</script>
     <script>scripts\scr_set_halign.gml</script>
     <script>scripts\scr_set_valign.gml</script>

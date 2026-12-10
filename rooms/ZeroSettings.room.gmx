@@ -10,8 +10,8 @@
   <persistent>0</persistent>
   <colour>7296068</colour>
   <showcolour>-1</showcolour>
-  <code>scr_init_sprite_fonts();
-scr_init_sprite_fonts();
+  <code>// native fonts;
+// native fonts;
 NullTarget = noone;
 for (var tc=0; tc&lt;10; tc+=1) { global.TheCircuits[tc] = noone; }
 global.Tile=bOfficeTile;
