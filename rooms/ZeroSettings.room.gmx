@@ -295,9 +295,9 @@ if global.Editing=true { //Can't think why it would be, on first boot.
         GoToRoom(Editor)
 } else {
     if (false)=true {
-        GoToRoom(global.StartRoom)
+        GoToRoom(Resolution)
     } else { //No res file! Let the player set one in windowed mode.
-        GoToRoom(global.StartRoom)
+        GoToRoom(Resolution)
     }
 }</code>
   <enableViews>-1</enableViews>
