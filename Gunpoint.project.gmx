@@ -2277,6 +2277,10 @@
     <script>scripts\scr_draw_text_color.gml</script>
     <script>scripts\scr_draw_text_ext_color.gml</script>
     <script>scripts\scr_draw_text_transformed.gml</script>
+      <script>scripts\BubbleGreyMenu-Obsolete.gml</script>
+    <script>scripts\Known Problems and Questions.gml</script>
+    <script>scripts\editor.gml</script>
+    <script>scripts\until.gml</script>
   </scripts>
   <fonts name="fonts">
     <font>fonts\fArial8</font>
