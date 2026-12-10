@@ -18,7 +18,7 @@ draw_rectangle(FillRight,OptionTop,OptionRight,OptionBottom,false)
 
 draw_set_color(c_white)
 draw_set_alpha(1)
-scr_set_halign(fa_center)
+draw_set_halign(fa_center)
 
 
 if global.MusicVolume<0.01 { 
@@ -28,19 +28,19 @@ if global.MusicVolume<0.01 {
     VolumeReadout=string(round(100*global.MusicVolume))+"%"
 }
 
-scr_draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-10,"Music volume: "+VolumeReadout)
+draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-10,"Music volume: "+VolumeReadout)
 
-scr_set_halign(fa_left)
+draw_set_halign(fa_left)
 
 OptionTop=OptionTop+OptionHeight+Margin
 
 if OptionColour=c_gray {
-    if mouse_check_button_pressed(mb_left) {
+    if gp_lmb_pressed() {
         AdjustingVolume=true
     }
 }
 
-if !mouse_check_button(mb_left) { AdjustingVolume=false }
+if !gp_lmb() { AdjustingVolume=false }
 
 if AdjustingVolume=true {
 
@@ -50,7 +50,7 @@ if AdjustingVolume=true {
     global.MusicVolumeChanged=true
     AdjustMusicVolume()
 
-    if mouse_check_button_released(mb_left) {   
+    if gp_lmb_released() {   
         sound_play(aThunk)
         sound_volume(aThunk,global.MusicVolume)
     }
