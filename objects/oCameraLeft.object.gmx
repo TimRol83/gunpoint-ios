@@ -25,7 +25,21 @@
         <arguments>
           <argument>
             <kind>1</kind>
-            <string>CrosslinkHighligh = 0;&#xD;
+            <string>NullTarget = noone;&#xD;
+LinkTarget = noone;&#xD;
+LinkSource = noone;&#xD;
+Tolerance = 5;&#xD;
+Activate = false;&#xD;
+ShowSecond = false;&#xD;
+ChangeFirst = false;&#xD;
+c = 0;&#xD;
+DisplayColour = c_white;&#xD;
+OldDepth = depth;&#xD;
+Anchor = noone;&#xD;
+Rotation = 0;&#xD;
+MyCircuit[0] = sCircuitBox;&#xD;
+MyCircuit[1] = sCircuitBoxRed;&#xD;
+CrosslinkHighligh = 0;&#xD;
 ;&#xD;
 InitialiseElectronics()&#xD;
 Name="a security camera"&#xD;
