@@ -1,6 +1,6 @@
-StopAndFreeIfPlaying(global.MusicInstance)
-StopAndFreeIfPlaying(global.CrosslinkInstance)
-StopAndFreeIfPlaying(global.SavedMusicInstance)
-StopAndFreeIfPlaying(global.SavedCrosslinkInstance)
-StopAndFreeIfPlaying(global.CommentaryInstance)
-FMODAllStop()
+if (variable_global_exists("CurMusic")) {
+    if (global.CurMusic != noone) {
+        sound_stop(global.CurMusic);
+        global.CurMusic = noone;
+    }
+}
