@@ -88,7 +88,7 @@ Steam_UserStats_RequestCurrentStats()
 
 
 //Progress: 1 is completed, 0 is available, -1 is not available yet
-global.StartRoom=MainTitle
+global.StartRoom=Intro
 global.IntroCompleted=-1
 global.OneCompleted=-1
 global.TwoCompleted=-1
