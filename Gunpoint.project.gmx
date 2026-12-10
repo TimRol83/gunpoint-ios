@@ -2268,7 +2268,8 @@
     <script>scripts\scr_draw_text_color.gml</script>
     <script>scripts\scr_draw_text_ext_color.gml</script>
     <script>scripts\scr_draw_text_transformed.gml</script>
-    </scripts>
+      <script>scripts\scr_nop.gml</script>
+  </scripts>
   <fonts name="fonts">
     <font>fonts\fArial8</font>
     <font>fonts\fTutorial</font>
@@ -2797,6 +2798,7 @@
     <object>objects\oWindowGlowFlat</object>
     <object>objects\oWindowGlowFlatLeft</object>
     <object>objects\oRyanIke</object>
+    <object>objects\object513</object>
   </objects>
   <rooms name="rooms">
     <room>rooms\ZeroSettings</room>

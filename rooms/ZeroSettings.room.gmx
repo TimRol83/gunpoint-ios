@@ -265,16 +265,16 @@ PlayerCollision=true
 global.ClientPunchCount=0
 global.SmashNoise=aGlassSmash
 
-sprite_set_alpha_from_sprite(sBlueFadeOut,sWireAlphaMaskLeft)
-sprite_set_alpha_from_sprite(sBlueFadeIn,sWireAlphaMaskRight)
-sprite_set_alpha_from_sprite(sGreenFadeOut,sWireAlphaMaskLeft)
-sprite_set_alpha_from_sprite(sGreenFadeIn,sWireAlphaMaskRight)
-sprite_set_alpha_from_sprite(sRedFadeOut,sWireAlphaMaskLeft)
-sprite_set_alpha_from_sprite(sRedFadeIn,sWireAlphaMaskRight)
-sprite_set_alpha_from_sprite(sOrangeFadeOut,sWireAlphaMaskLeft)
-sprite_set_alpha_from_sprite(sOrangeFadeIn,sWireAlphaMaskRight)
-sprite_set_alpha_from_sprite(sPinkFadeOut,sWireAlphaMaskLeft)
-sprite_set_alpha_from_sprite(sPinkFadeIn,sWireAlphaMaskRight)
+scr_nop(sBlueFadeOut,sWireAlphaMaskLeft)
+scr_nop(sBlueFadeIn,sWireAlphaMaskRight)
+scr_nop(sGreenFadeOut,sWireAlphaMaskLeft)
+scr_nop(sGreenFadeIn,sWireAlphaMaskRight)
+scr_nop(sRedFadeOut,sWireAlphaMaskLeft)
+scr_nop(sRedFadeIn,sWireAlphaMaskRight)
+scr_nop(sOrangeFadeOut,sWireAlphaMaskLeft)
+scr_nop(sOrangeFadeIn,sWireAlphaMaskRight)
+scr_nop(sPinkFadeOut,sWireAlphaMaskLeft)
+scr_nop(sPinkFadeIn,sWireAlphaMaskRight)
 
 
 global.Editing=false //Set this before creating the player, since he needs to know its value
