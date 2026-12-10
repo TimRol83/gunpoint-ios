@@ -1,11 +1,12 @@
+if (!variable_instance_exists(id, "OldDepth")) OldDepth = depth;
 if global.CrosslinkHighlightEnabled=true && global.Editing=false {
 
 ConnectColour=c_white
 DetectCircuit()
 MyFirstCircuit=FirstCircuitAvailable(self.id)
 
-if instance_exists(LinkTarget) && LinkTarget!=NullTarget {
-    if !instance_exists(LinkTarget.LinkSource) or LinkTarget.LinkSource=NullTarget { LinkTarget.LinkSource=self.id }
+if LinkTarget>0 && LinkTarget!=NullTarget && instance_exists(LinkTarget) {
+    if LinkTarget.LinkSource<=0 || !instance_exists(LinkTarget.LinkSource) or LinkTarget.LinkSource=NullTarget { LinkTarget.LinkSource=self.id }
 }
         
 if oInventory.Selection=2 {
@@ -18,7 +19,7 @@ if oInventory.Selection=2 {
     global.NearestDevice=instance_nearest(mouse_x,mouse_y,oElectronics)
     
     //Tooltip connecting text
-    if mouse_check_button(mb_left) && instance_exists(global.CurrentSource) {
+    if gp_lmb() && instance_exists(global.CurrentSource) {
         if global.NearestDevice=Anchor {
             if AnyOfMyCircuitsMatch(global.CurrentSource) { //Account for transfuser here
                 oTutorial.TextColour=MyFirstCircuit.Colour
@@ -79,7 +80,7 @@ if oInventory.Selection=2 {
     }
     MyCircuit[j]=-1
     
-    if mouse_check_button_pressed(mb_left)  { //Rare, so check this first
+    if gp_lmb_pressed()  { //Rare, so check this first
         if global.NearestDevice=Anchor { //Only true for one, so check this first too
             if AnyOfMyCircuitsScanned(self.id) && (object_index!=oGunLink or global.Longshot=true) {
                 //I'm being clicked on and I'm a thing we're allowed to link from
@@ -89,7 +90,7 @@ if oInventory.Selection=2 {
         }
     }
     
-    if mouse_check_button_released(mb_left) && global.NearestDevice=Anchor && instance_exists(global.CurrentSource) { //I'm being linked to
+    if gp_lmb_released() && global.NearestDevice=Anchor && instance_exists(global.CurrentSource) { //I'm being linked to
         if AnyOfMyCircuitsMatch(global.CurrentSource) { //We're on the same circuit
             if global.CurrentSource=self.id { //I'm the target and the source? Unlink
                 global.UndoSource=global.CurrentSource
@@ -145,7 +146,7 @@ if oInventory.Selection=2 {
     
     //slowdown is to about 35 fps if exit here
     
-    /*if  mouse_check_button(mb_left) {
+    /*if  gp_lmb() {
         if AnyOfMyCircuitsMatch(global.CurrentSource) {
             ConnectAlpha=1
             DisplayAlpha=1
@@ -157,7 +158,7 @@ if oInventory.Selection=2 {
         }
     }*/
     
-    if global.CurrentSource=self.id && mouse_check_button(mb_left) { //I'm where the line is coming from and the button's still being held
+    if global.CurrentSource=self.id && gp_lmb() { //I'm where the line is coming from and the button's still being held
         //LinkTarget=noone
         draw_set_alpha(0.5)
         draw_line_width_color(x,y,mouse_x,mouse_y,2,c_white,c_white)
