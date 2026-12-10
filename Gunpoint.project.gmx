@@ -2254,16 +2254,7 @@
     <script>scripts\sound_stop_all.gml</script>
     <script>scripts\sound_volume.gml</script>
     <script>scripts\soundtrack.gml</script>
-    <script>scripts\sprite_set_alpha_from_sprite.gml</script>
-    <script>scripts\string_delete.gml</script>
-    <script>scripts\string_height_ext.gml</script>
-    <script>scripts\string_replace_all.gml</script>
-    <script>scripts\string_width_ext.gml</script>
-    <script>scripts\tile_add.gml</script>
-    <script>scripts\virtual_key_add.gml</script>
     <script>scripts\wheel.gml</script>
-    <script>scripts\window_get_fullscreen.gml</script>
-    <script>scripts\window_set_fullscreen.gml</script>
     <script>scripts\scr_set_font.gml</script>
     <script>scripts\scr_set_halign.gml</script>
     <script>scripts\scr_set_valign.gml</script>
@@ -2277,11 +2268,7 @@
     <script>scripts\scr_draw_text_color.gml</script>
     <script>scripts\scr_draw_text_ext_color.gml</script>
     <script>scripts\scr_draw_text_transformed.gml</script>
-      <script>scripts\BubbleGreyMenu-Obsolete.gml</script>
-    <script>scripts\Known Problems and Questions.gml</script>
-    <script>scripts\editor.gml</script>
-    <script>scripts\until.gml</script>
-  </scripts>
+    </scripts>
   <fonts name="fonts">
     <font>fonts\fArial8</font>
     <font>fonts\fTutorial</font>
