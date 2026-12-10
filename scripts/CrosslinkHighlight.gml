@@ -6,7 +6,7 @@ DetectCircuit()
 MyFirstCircuit=FirstCircuitAvailable(self.id)
 
 if LinkTarget>0 && LinkTarget!=NullTarget && instance_exists(LinkTarget) {
-    if (variable_instance_exists(LinkTarget, \"LinkSource\") ? LinkTarget.LinkSource : noone)<=0 || !instance_exists((variable_instance_exists(LinkTarget, \"LinkSource\") ? LinkTarget.LinkSource : noone)) or (variable_instance_exists(LinkTarget, \"LinkSource\") ? LinkTarget.LinkSource : noone)=NullTarget { (variable_instance_exists(LinkTarget, \"LinkSource\") ? LinkTarget.LinkSource : noone)=self.id }
+    if LinkTarget.LinkSource<=0 || !instance_exists(LinkTarget.LinkSource) or LinkTarget.LinkSource=NullTarget { LinkTarget.LinkSource=self.id }
 }
         
 if oInventory.Selection=2 {
@@ -19,7 +19,7 @@ if oInventory.Selection=2 {
     global.NearestDevice=instance_nearest(mouse_x,mouse_y,oElectronics)
     
     //Tooltip connecting text
-    if gp_lmb() && instance_exists(global.CurrentSource) {
+    if mouse_check_button(mb_left) && instance_exists(global.CurrentSource) {
         if global.NearestDevice=Anchor {
             if AnyOfMyCircuitsMatch(global.CurrentSource) { //Account for transfuser here
                 oTutorial.TextColour=MyFirstCircuit.Colour
@@ -80,7 +80,7 @@ if oInventory.Selection=2 {
     }
     MyCircuit[j]=-1
     
-    if gp_lmb_pressed()  { //Rare, so check this first
+    if mouse_check_button_pressed(mb_left)  { //Rare, so check this first
         if global.NearestDevice=Anchor { //Only true for one, so check this first too
             if AnyOfMyCircuitsScanned(self.id) && (object_index!=oGunLink or global.Longshot=true) {
                 //I'm being clicked on and I'm a thing we're allowed to link from
@@ -90,27 +90,27 @@ if oInventory.Selection=2 {
         }
     }
     
-    if gp_lmb_released() && global.NearestDevice=Anchor && instance_exists(global.CurrentSource) { //I'm being linked to
+    if mouse_check_button_released(mb_left) && global.NearestDevice=Anchor && instance_exists(global.CurrentSource) { //I'm being linked to
         if AnyOfMyCircuitsMatch(global.CurrentSource) { //We're on the same circuit
             if global.CurrentSource=self.id { //I'm the target and the source? Unlink
                 global.UndoSource=global.CurrentSource
-                global.UndoTarget=global.(variable_instance_exists(CurrentSource, \"LinkTarget\") ? CurrentSource.LinkTarget : noone)
+                global.UndoTarget=global.CurrentSource.LinkTarget
                 global.PowerRefund=0
                 if DeviceExists(LinkTarget) {
-                    (variable_instance_exists(LinkTarget, \"LinkSource\") ? LinkTarget.LinkSource : noone)=(variable_instance_exists(LinkTarget, \"NullTarget\") ? LinkTarget.NullTarget : noone) //Tell the thing I was connected to that it no longer has a connection
+                    LinkTarget.LinkSource=LinkTarget.NullTarget //Tell the thing I was connected to that it no longer has a connection
                 }
                 LinkTarget=NullTarget
                 sound_play(aSnip)
             } else if (object_index!=oGunLink and global.CurrentSource.object_index!=oGunLink) or (global.Power>=global.LongshotCost && global.Longshot=true) {
                 //Woo, something's been linked to me!
                 global.UndoSource=global.CurrentSource
-                global.UndoTarget=global.(variable_instance_exists(CurrentSource, \"LinkTarget\") ? CurrentSource.LinkTarget : noone)
+                global.UndoTarget=global.CurrentSource.LinkTarget
                 global.PowerRefund=0
                 //Tell the thing it was connected to that it no longer has a connection
-                if DeviceExists(global.(variable_instance_exists(CurrentSource, \"LinkTarget\") ? CurrentSource.LinkTarget : noone)) {
-                    global.(variable_instance_exists(CurrentSource, \"LinkTarget\") ? CurrentSource.LinkTarget : noone).LinkSource=global.(variable_instance_exists(CurrentSource, \"LinkTarget\") ? CurrentSource.LinkTarget : noone).NullTarget
+                if DeviceExists(global.CurrentSource.LinkTarget) {
+                    global.CurrentSource.LinkTarget.LinkSource=global.CurrentSource.LinkTarget.NullTarget
                 }
-                global.(variable_instance_exists(CurrentSource, \"LinkTarget\") ? CurrentSource.LinkTarget : noone)=self.id
+                global.CurrentSource.LinkTarget=self.id
                 LinkSource=global.CurrentSource
                 sound_play(aCrosslinkConnect)
                     if object_index=oGunLink or global.CurrentSource.object_index=oGunLink { 
@@ -124,9 +124,9 @@ if oInventory.Selection=2 {
                 if (object_index!=oGunLink and global.CurrentSource.object_index!=oGunLink) or (global.Power>=(global.TransfuserCost+global.LongshotCost) && global.Longshot=true) { //Need two spare power to do this if it's a transfuse and a Longshot
                     ///Hurray, something's been linked to me! And it's a transfuse!
                     global.UndoSource=global.CurrentSource
-                    global.UndoTarget=global.(variable_instance_exists(CurrentSource, \"LinkTarget\") ? CurrentSource.LinkTarget : noone)
+                    global.UndoTarget=global.CurrentSource.LinkTarget
                     global.PowerRefund=0
-                    global.(variable_instance_exists(CurrentSource, \"LinkTarget\") ? CurrentSource.LinkTarget : noone)=self.id
+                    global.CurrentSource.LinkTarget=self.id
                     LinkSource=global.CurrentSource
                     sound_play(aCrosslinkConnect)
                     global.Power=global.Power-global.TransfuserCost
@@ -146,7 +146,7 @@ if oInventory.Selection=2 {
     
     //slowdown is to about 35 fps if exit here
     
-    /*if  gp_lmb() {
+    /*if  mouse_check_button(mb_left) {
         if AnyOfMyCircuitsMatch(global.CurrentSource) {
             ConnectAlpha=1
             DisplayAlpha=1
@@ -158,7 +158,7 @@ if oInventory.Selection=2 {
         }
     }*/
     
-    if global.CurrentSource=self.id && gp_lmb() { //I'm where the line is coming from and the button's still being held
+    if global.CurrentSource=self.id && mouse_check_button(mb_left) { //I'm where the line is coming from and the button's still being held
         //LinkTarget=noone
         draw_set_alpha(0.5)
         draw_line_width_color(x,y,mouse_x,mouse_y,2,c_white,c_white)
