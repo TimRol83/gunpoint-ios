@@ -1,263 +1,365 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CenterOnScree = 0;
-CreditsAcceleration = 0;
-CreditsOffset = 0;
-DrawABigBlackBo = 0;
-GoToRoo = 0;
-Height = 0;
-Speed = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_fon = 0;
-draw_set_halig = 0;
-draw_set_valig = 0;
-draw_tex = 0;
-keyboard_check_release = 0;
-roun = 0;
-string_heigh = 0;
-Text="CREATED IN
-Game Maker 8.0
-
-STEAMWORKS INTEGRATION
-Jonathan Biddle / Curve Studios
-
-SOUND ENGINE
-FMOD
-FMOD Simple for Game Maker
-
-
-
-
-
-SOUNDS
-Here's what you're really hearing, and which attractive user on FreesoundDB.org recorded it.
-
-
-
-
-
-PUNCHING / DOORBASHING / FACEPLANTING
-scarbelly25 - whipping with a belt.
-
-BULLFROG CHARGE
-Benboncan - double ratchet winch raising an anvil.
-Bram - winding up a toy dinosaur.
-
-BULLFROG LAUNCH
-Jovica - open hi-hat sample created in Micro Tonic.
-morgantj - opening a soda can.
-digifishmusic - air hose being pulled off a tire.
-Intimidated - coke bottle being opened.
-steveygos93 - water balloon bursting.
-jenc - machineshop equipment cutting metal.
-
-MENU SOUNDS
-Ben Royle - using bfxr.org.
-Tom Francis - using bfxr.org.
-
-HIGHTOWER'S PISTOL
-qubodup - silenced sniper rifle.
-Thomasweightrr - synthesised silencer sound.
-
-HIGHTOWER SLAM
-cosmicembers - punchbag dropped on concrete.
-
-PHONE VIBRATE
-JamesOC - a Sony Ericsson W300i.
-
-WIREJACK
-floriangeyer - flash bulb charging.
-Franq - flash gun charging.
-emmanuel - disposable camera.
-joedeshon - desk phone button press.
-
-VAULT DOOR
-m1rk0 - automatic door of a bottle recycling bin.
-
-VAULT DOOR CRUSHING SOMEONE
-duckduckpony - wet pasta stirred.
-DalomarGrimm - dry pasta crunched.
-
-ELEVATOR
-pempi - actual elevator - pempi stole the machine room key to get close to the motor.
-
-CROSSLINK ON
-themfish - a lavalier mic receiver being switched on.
-
-CROSSLINKING
-Traveler - speaker interference when powering on a GSM phone.
-Corsica_S - Reaktor ensemble bass loop.
-NoiseCollector - phone transducer suction cup.
-FreqMan - shorted out 12v transformer leads.
-THE_bizniss - licking a line-in jack.
-
-CROSSLINK CONNECT
-RutgerMuller - car door unlocking remotely.
-
-CROSSLINK DISCONNECT
-NoiseCollector - cigar cutter.
-
-CROSSLINK OFF / LAPTOP CLOSE
-ShotgunPicker - closing a book.
-
-PISTOL COCK
-Fr3yr - Glock 19.
-
-PISTOL SHOT
-fastson - Remington 1858.
-
-SKIDDING
-xserra - walking on gravel.
-
-OUTDOOR FOOTSTEPS
-bulbastre - on pavement.
-
-INDOOR FOOTSTEPS
-yzhamua - on carpet.
-
-SLAPSTICK CLIMBING
-NoiseCollector - rubber suction cup peeled off ceramic tile.
-
-SLIDING DOWN WALLS
-le_abbaye_Noirlac - running hands over the French abbey's 12th century bricks.
-Corsica_S - cleaning glass.
-semccab - wiping window.
-
-HEAVY WALL SLAP
-neonaeon - sound created for a school project, inspired by e e cummings poem 'in just'.
-
-HANDSCANNER
-melack - broken Epson Stylus 600 printer being switched on.
-THE_bizniss - image scanner.
-
-RAIN (OUTDOORS)
-RHumphries - real.
-
-RAIN (INDOORS)
-Benboncan - real.
-
-LAPTOP BEEP
-FreqMan - synthesised.
-
-PURCHASE/PICKUP SOUND
-LS - digital camera click.
-
-GATECRASHERS DOOR KICK
-Sancho82 - draft slamming the doors of a church in Warsaw.
-
-TERMINAL HACK
-THE_bizniss - mouse click.
-Anton - keyboard type.
-
-POWER SOCKET/PRANKSPASM SHOCK
-Halleck - elecricity arc travelling up a Jacob's Ladder.
-
-DOOR OPEN/CLOSE
-fresco - real.
-
-SUBWAY TRAIN
-sazman - real.
-
-LIGHT SWITCH
-FRANAUDIO - real.
-
-GLASS BREAKING
-Glaneur de sons - real.
-Cmusounddesign - real.
-m1a2t3z4 - real.
-Hyperduck Soundworks - real.
-themfish - real.
-semccab - bottle thrown against wall.
-
-MISC
-StevenBrown
-SunnySideSound
-digifishmusic
-zippi1
-swelk
-mkoenig
-reinsamba
-FreqMan
-Glaneur de sons
-taylorsyoung@gmail.com
-junggle
-LG
-toyoto
-Jeremy Watssman
-
-
-
-
-THANKS
-
-4,500+ testers
-For hating all the right things, and liking the rest far more than I expected.
-
-Derek Yu
-For Spelunky, which made me realise I should really try Game Maker.
-
-Graham Smith
-Sensible second opinions.
-
-Steve Gaynor
-Player guidance advice.
-
-Robin Walker
-'If it goes well, this'll be the worst game you ever make.'
-
-Chris Delay
-'Double all your time estimates.'
-
-Tim Edwards, James Binns and Richard Keith
-My bosses at PC Gamer, for letting me do this on the side.
-
-David Braben
-Our artist John Roberts' boss, for letting him do this on the side.
-
-Nate Muller and Matt Nickerson at Valve
-For copious Steam help.
-
-Hilary Francis
-'You REVIEW games, what if yours just bombs?' Thanks mum!
-
-John Francis
-'Don't work too hard.' Thanks dad! Slipped a bit on this.
-
-
-
-
-Contact me about anything:
-Tom Francis
-pentadact@gmail.com"
-;
-;
-;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>DrawABigBlackBox()
-scr_set_font(global.fGeorgia16)
-scr_set_halign(fa_center)
-scr_set_valign(fa_top)
-draw_set_color(c_white)
-draw_set_alpha(1)
-CenterOnScreen(self.id)
-scr_draw_text(round(x),round(y+CreditsOffset),Text)
-Height=scr_string_height(Text)
-
-CreditsOffset=CreditsOffset-Speed
-
-scr_set_font(global.fTutorialBold)
-draw_set_color(oPlayer.UseTipColour)
-scr_set_halign(fa_left)
-scr_draw_text(view_xview[0]+40,view_yview[0]+30,"+ Faster
-- Slower
-Space: exit")
-
-if keyboard_check_released(vk_space) or keyboard_check_released (vk_escape) or y+CreditsOffset&lt;view_yview[0]-Height {
-    GoToRoom(MissionInterface)
-}
-</string></argument></arguments></action></event>
-    <event eventtype="5" enumb="107"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Speed=Speed+CreditsAcceleration
-</string></argument></arguments></action></event>
-    <event eventtype="5" enumb="109"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Speed&gt;0 { Speed=Speed-CreditsAcceleration }
-</string></argument></arguments></action></event>
-</events></object>
+<!--This Document is generated by GameMaker, if you edit it by hand then you do so at your own risk!-->
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>CenterOnScree = 0;&#xD;
+CreditsAcceleration = 0;&#xD;
+CreditsOffset = 0;&#xD;
+DrawABigBlackBo = 0;&#xD;
+GoToRoo = 0;&#xD;
+Height = 0;&#xD;
+Speed = 0;&#xD;
+draw_set_alph = 0;&#xD;
+draw_set_colo = 0;&#xD;
+draw_set_fon = 0;&#xD;
+draw_set_halig = 0;&#xD;
+draw_set_valig = 0;&#xD;
+draw_tex = 0;&#xD;
+keyboard_check_release = 0;&#xD;
+roun = 0;&#xD;
+string_heigh = 0;&#xD;
+Text="CREATED IN&#xD;
+Game Maker 8.0&#xD;
+&#xD;
+STEAMWORKS INTEGRATION&#xD;
+Jonathan Biddle / Curve Studios&#xD;
+&#xD;
+SOUND ENGINE&#xD;
+FMOD&#xD;
+FMOD Simple for Game Maker&#xD;
+&#xD;
+&#xD;
+&#xD;
+&#xD;
+&#xD;
+SOUNDS&#xD;
+Here's what you're really hearing, and which attractive user on FreesoundDB.org recorded it.&#xD;
+&#xD;
+&#xD;
+&#xD;
+&#xD;
+&#xD;
+PUNCHING / DOORBASHING / FACEPLANTING&#xD;
+scarbelly25 - whipping with a belt.&#xD;
+&#xD;
+BULLFROG CHARGE&#xD;
+Benboncan - double ratchet winch raising an anvil.&#xD;
+Bram - winding up a toy dinosaur.&#xD;
+&#xD;
+BULLFROG LAUNCH&#xD;
+Jovica - open hi-hat sample created in Micro Tonic.&#xD;
+morgantj - opening a soda can.&#xD;
+digifishmusic - air hose being pulled off a tire.&#xD;
+Intimidated - coke bottle being opened.&#xD;
+steveygos93 - water balloon bursting.&#xD;
+jenc - machineshop equipment cutting metal.&#xD;
+&#xD;
+MENU SOUNDS&#xD;
+Ben Royle - using bfxr.org.&#xD;
+Tom Francis - using bfxr.org.&#xD;
+&#xD;
+HIGHTOWER'S PISTOL&#xD;
+qubodup - silenced sniper rifle.&#xD;
+Thomasweightrr - synthesised silencer sound.&#xD;
+&#xD;
+HIGHTOWER SLAM&#xD;
+cosmicembers - punchbag dropped on concrete.&#xD;
+&#xD;
+PHONE VIBRATE&#xD;
+JamesOC - a Sony Ericsson W300i.&#xD;
+&#xD;
+WIREJACK&#xD;
+floriangeyer - flash bulb charging.&#xD;
+Franq - flash gun charging.&#xD;
+emmanuel - disposable camera.&#xD;
+joedeshon - desk phone button press.&#xD;
+&#xD;
+VAULT DOOR&#xD;
+m1rk0 - automatic door of a bottle recycling bin.&#xD;
+&#xD;
+VAULT DOOR CRUSHING SOMEONE&#xD;
+duckduckpony - wet pasta stirred.&#xD;
+DalomarGrimm - dry pasta crunched.&#xD;
+&#xD;
+ELEVATOR&#xD;
+pempi - actual elevator - pempi stole the machine room key to get close to the motor.&#xD;
+&#xD;
+CROSSLINK ON&#xD;
+themfish - a lavalier mic receiver being switched on.&#xD;
+&#xD;
+CROSSLINKING&#xD;
+Traveler - speaker interference when powering on a GSM phone.&#xD;
+Corsica_S - Reaktor ensemble bass loop.&#xD;
+NoiseCollector - phone transducer suction cup.&#xD;
+FreqMan - shorted out 12v transformer leads.&#xD;
+THE_bizniss - licking a line-in jack.&#xD;
+&#xD;
+CROSSLINK CONNECT&#xD;
+RutgerMuller - car door unlocking remotely.&#xD;
+&#xD;
+CROSSLINK DISCONNECT&#xD;
+NoiseCollector - cigar cutter.&#xD;
+&#xD;
+CROSSLINK OFF / LAPTOP CLOSE&#xD;
+ShotgunPicker - closing a book.&#xD;
+&#xD;
+PISTOL COCK&#xD;
+Fr3yr - Glock 19.&#xD;
+&#xD;
+PISTOL SHOT&#xD;
+fastson - Remington 1858.&#xD;
+&#xD;
+SKIDDING&#xD;
+xserra - walking on gravel.&#xD;
+&#xD;
+OUTDOOR FOOTSTEPS&#xD;
+bulbastre - on pavement.&#xD;
+&#xD;
+INDOOR FOOTSTEPS&#xD;
+yzhamua - on carpet.&#xD;
+&#xD;
+SLAPSTICK CLIMBING&#xD;
+NoiseCollector - rubber suction cup peeled off ceramic tile.&#xD;
+&#xD;
+SLIDING DOWN WALLS&#xD;
+le_abbaye_Noirlac - running hands over the French abbey's 12th century bricks.&#xD;
+Corsica_S - cleaning glass.&#xD;
+semccab - wiping window.&#xD;
+&#xD;
+HEAVY WALL SLAP&#xD;
+neonaeon - sound created for a school project, inspired by e e cummings poem 'in just'.&#xD;
+&#xD;
+HANDSCANNER&#xD;
+melack - broken Epson Stylus 600 printer being switched on.&#xD;
+THE_bizniss - image scanner.&#xD;
+&#xD;
+RAIN (OUTDOORS)&#xD;
+RHumphries - real.&#xD;
+&#xD;
+RAIN (INDOORS)&#xD;
+Benboncan - real.&#xD;
+&#xD;
+LAPTOP BEEP&#xD;
+FreqMan - synthesised.&#xD;
+&#xD;
+PURCHASE/PICKUP SOUND&#xD;
+LS - digital camera click.&#xD;
+&#xD;
+GATECRASHERS DOOR KICK&#xD;
+Sancho82 - draft slamming the doors of a church in Warsaw.&#xD;
+&#xD;
+TERMINAL HACK&#xD;
+THE_bizniss - mouse click.&#xD;
+Anton - keyboard type.&#xD;
+&#xD;
+POWER SOCKET/PRANKSPASM SHOCK&#xD;
+Halleck - elecricity arc travelling up a Jacob's Ladder.&#xD;
+&#xD;
+DOOR OPEN/CLOSE&#xD;
+fresco - real.&#xD;
+&#xD;
+SUBWAY TRAIN&#xD;
+sazman - real.&#xD;
+&#xD;
+LIGHT SWITCH&#xD;
+FRANAUDIO - real.&#xD;
+&#xD;
+GLASS BREAKING&#xD;
+Glaneur de sons - real.&#xD;
+Cmusounddesign - real.&#xD;
+m1a2t3z4 - real.&#xD;
+Hyperduck Soundworks - real.&#xD;
+themfish - real.&#xD;
+semccab - bottle thrown against wall.&#xD;
+&#xD;
+MISC&#xD;
+StevenBrown&#xD;
+SunnySideSound&#xD;
+digifishmusic&#xD;
+zippi1&#xD;
+swelk&#xD;
+mkoenig&#xD;
+reinsamba&#xD;
+FreqMan&#xD;
+Glaneur de sons&#xD;
+taylorsyoung@gmail.com&#xD;
+junggle&#xD;
+LG&#xD;
+toyoto&#xD;
+Jeremy Watssman&#xD;
+&#xD;
+&#xD;
+&#xD;
+&#xD;
+THANKS&#xD;
+&#xD;
+4,500+ testers&#xD;
+For hating all the right things, and liking the rest far more than I expected.&#xD;
+&#xD;
+Derek Yu&#xD;
+For Spelunky, which made me realise I should really try Game Maker.&#xD;
+&#xD;
+Graham Smith&#xD;
+Sensible second opinions.&#xD;
+&#xD;
+Steve Gaynor&#xD;
+Player guidance advice.&#xD;
+&#xD;
+Robin Walker&#xD;
+'If it goes well, this'll be the worst game you ever make.'&#xD;
+&#xD;
+Chris Delay&#xD;
+'Double all your time estimates.'&#xD;
+&#xD;
+Tim Edwards, James Binns and Richard Keith&#xD;
+My bosses at PC Gamer, for letting me do this on the side.&#xD;
+&#xD;
+David Braben&#xD;
+Our artist John Roberts' boss, for letting him do this on the side.&#xD;
+&#xD;
+Nate Muller and Matt Nickerson at Valve&#xD;
+For copious Steam help.&#xD;
+&#xD;
+Hilary Francis&#xD;
+'You REVIEW games, what if yours just bombs?' Thanks mum!&#xD;
+&#xD;
+John Francis&#xD;
+'Don't work too hard.' Thanks dad! Slipped a bit on this.&#xD;
+&#xD;
+&#xD;
+&#xD;
+&#xD;
+Contact me about anything:&#xD;
+Tom Francis&#xD;
+pentadact@gmail.com"&#xD;
+;&#xD;
+;&#xD;
+;</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="5" enumb="109">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>if Speed&gt;0 { Speed=Speed-CreditsAcceleration }</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="5" enumb="107">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>Speed=Speed+CreditsAcceleration</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>DrawABigBlackBox()&#xD;
+scr_set_font(fGeorgia16)&#xD;
+scr_set_halign(fa_center)&#xD;
+scr_set_valign(fa_top)&#xD;
+draw_set_color(c_white)&#xD;
+draw_set_alpha(1)&#xD;
+CenterOnScreen(self.id)&#xD;
+scr_draw_text(round(x),round(y+CreditsOffset),Text)&#xD;
+Height=scr_string_height(Text)&#xD;
+&#xD;
+CreditsOffset=CreditsOffset-Speed&#xD;
+&#xD;
+scr_set_font(fTutorialBold)&#xD;
+draw_set_color(oPlayer.UseTipColour)&#xD;
+scr_set_halign(fa_left)&#xD;
+scr_draw_text(view_xview[0]+40,view_yview[0]+30,"+ Faster&#xD;
+- Slower&#xD;
+Space: exit")&#xD;
+&#xD;
+if keyboard_check_released(vk_space) or keyboard_check_released (vk_escape) or y+CreditsOffset&lt;view_yview[0]-Height {&#xD;
+    GoToRoom(MissionInterface)&#xD;
+}</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+  <PhysicsObjectSensor>0</PhysicsObjectSensor>
+  <PhysicsObjectShape>0</PhysicsObjectShape>
+  <PhysicsObjectDensity>0</PhysicsObjectDensity>
+  <PhysicsObjectRestitution>0</PhysicsObjectRestitution>
+  <PhysicsObjectGroup>0</PhysicsObjectGroup>
+  <PhysicsObjectLinearDamping>0</PhysicsObjectLinearDamping>
+  <PhysicsObjectAngularDamping>0</PhysicsObjectAngularDamping>
+  <PhysicsObjectFriction>0.200000002980232</PhysicsObjectFriction>
+  <PhysicsObjectAwake>-1</PhysicsObjectAwake>
+  <PhysicsObjectKinematic>0</PhysicsObjectKinematic>
+  <PhysicsShapePoints/>
+</object>

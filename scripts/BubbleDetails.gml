@@ -5,7 +5,7 @@ BubbleText=argument2;
 BubbleColour=argument3;
 
 if string(BubbleText)!="" { 
-scr_set_font(global.fChoiceText)
+scr_set_font(fChoiceText)
 
     Width=scr_string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
     Height=scr_string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)*1.1

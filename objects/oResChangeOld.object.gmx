@@ -1,86 +1,208 @@
-<object><spriteName>&lt;undefined&gt;</spriteName><solid>0</solid><visible>-1</visible><depth>-5000</depth><persistent>0</persistent><parentName>oResolutionOld</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>GoToRoo = 0;
-Margin = 0;
-OptionHeight = 0;
-OptionLeft = 0;
-OptionRight = 0;
-OptionTop = 0;
-PauseX = 0;
-PauseY = 0;
-ResOptio = 0;
-Spacer = 0;
-draw_set_fon = 0;
-draw_sprit = 0;
-floo = 0;
-instance_destro = 0;
-keyboard_check_release = 0;
-Text="Press a number key to choose a display mode. You can bring this menu back with Backspace if it doesn't look right.
-
-1. 1024x600
-2. 1280x720 
-3. 1280x800
-4. 1280x1024
-5. 1360x768
-6. 1680x1050
-7. 1600x1200
-8. 1900x1080 (things are small on-screen)
-9. 1920x1200 (things are small on-screen)"
-x=view_xview+(view_wview/2)
-y=view_yview+(view_hview/2)
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>PauseX=floor(view_xview+(view_wview/2))
-    PauseY=floor(view_yview+(view_hview/2))
-    if (room != Ratings) draw_sprite(sPhone,0,PauseX,PauseY)
-    
-    OptionTop=PauseY-240
-    OptionLeft=PauseX-200
-    OptionRight=OptionLeft+400
-    OptionHeight=25
-    
-    Margin=3
-    
-    scr_set_font(global.fArial10)
-
-    Spacer=10
-    
-ResOption(1024,600)
-ResOption(1024,768)
-OptionTop=OptionTop+Spacer
-ResOption(1152,864)
-OptionTop=OptionTop+Spacer
-ResOption(1280,720)
-ResOption(1280,800)
-ResOption(1280,960)
-ResOption(1280,1024)
-OptionTop=OptionTop+Spacer
-ResOption(1360,768)
-ResOption(1366,768)
-OptionTop=OptionTop+Spacer
-ResOption(1440,900)
-OptionTop=OptionTop+Spacer
-ResOption(1600,900)
-ResOption(1680,1050)
-OptionTop=OptionTop+Spacer
-ResOption(1920,1080)
-ResOption(1920,1200)
-</string></argument></arguments></action></event>
-    <event eventtype="9" enumb="27"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>instance_destroy();
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>//Text="1. This is fine.#2. 1280x1024#3. 1360x768#4. 1600x1050#5. 1900x1080#6. 1920x1200#7. 1900x1080 2x scale#8. 950x540"
-
-if keyboard_check_released(ord('1')) { global.screenWidth=1024; global.screenHeight=600; global.screenScale=1; GoToRoom(room) }
-if keyboard_check_released(ord('2')) { global.screenWidth=1280; global.screenHeight=720; global.screenScale=1; GoToRoom(room) }
-if keyboard_check_released(ord('3')) { global.screenWidth=1280; global.screenHeight=800; global.screenScale=1; GoToRoom((room)) }
-if keyboard_check_released(ord('4')) { global.screenWidth=1280; global.screenHeight=1024; global.screenScale=1; GoToRoom((room)) }
-if keyboard_check_released(ord('5')) { global.screenWidth=1360; global.screenHeight=768; global.screenScale=1; GoToRoom((room)) }
-if keyboard_check_released(ord('6')) { global.screenWidth=1680; global.screenHeight=1050; global.screenScale=1; GoToRoom((room)) }
-if keyboard_check_released(ord('7')) { global.screenWidth=1600; global.screenHeight=1200; global.screenScale=1; GoToRoom((room)) }
-if keyboard_check_released(ord('8')) { global.screenWidth=1900; global.screenHeight=1080; global.screenScale=1; GoToRoom((room)) }
-if keyboard_check_released(ord('9')) { global.screenWidth=1920; global.screenHeight=1200; global.screenScale=1; GoToRoom((room)) }
-//if keyboard_check_released(ord('0')) { global.screenWidth=950; global.screenHeight=540; global.screenScale=2; GoToRoom((room)) }
-</string></argument></arguments></action></event>
-</events></object>
+<!--This Document is generated by GameMaker, if you edit it by hand then you do so at your own risk!-->
+<object>
+  <spriteName>&lt;undefined&gt;</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-5000</depth>
+  <persistent>0</persistent>
+  <parentName>oResolutionOld</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>GoToRoo = 0;&#xD;
+Margin = 0;&#xD;
+OptionHeight = 0;&#xD;
+OptionLeft = 0;&#xD;
+OptionRight = 0;&#xD;
+OptionTop = 0;&#xD;
+PauseX = 0;&#xD;
+PauseY = 0;&#xD;
+ResOptio = 0;&#xD;
+Spacer = 0;&#xD;
+draw_set_fon = 0;&#xD;
+draw_sprit = 0;&#xD;
+floo = 0;&#xD;
+instance_destro = 0;&#xD;
+keyboard_check_release = 0;&#xD;
+Text="Press a number key to choose a display mode. You can bring this menu back with Backspace if it doesn't look right.&#xD;
+&#xD;
+1. 1024x600&#xD;
+2. 1280x720 &#xD;
+3. 1280x800&#xD;
+4. 1280x1024&#xD;
+5. 1360x768&#xD;
+6. 1680x1050&#xD;
+7. 1600x1200&#xD;
+8. 1900x1080 (things are small on-screen)&#xD;
+9. 1920x1200 (things are small on-screen)"&#xD;
+x=view_xview+(view_wview/2)&#xD;
+y=view_yview+(view_hview/2)&#xD;
+&#xD;
+event_inherited();</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>;</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>//Text="1. This is fine.#2. 1280x1024#3. 1360x768#4. 1600x1050#5. 1900x1080#6. 1920x1200#7. 1900x1080 2x scale#8. 950x540"&#xD;
+&#xD;
+if keyboard_check_released(ord('1')) { global.screenWidth=1024; global.screenHeight=600; global.screenScale=1; GoToRoom(room) }&#xD;
+if keyboard_check_released(ord('2')) { global.screenWidth=1280; global.screenHeight=720; global.screenScale=1; GoToRoom(room) }&#xD;
+if keyboard_check_released(ord('3')) { global.screenWidth=1280; global.screenHeight=800; global.screenScale=1; GoToRoom((room)) }&#xD;
+if keyboard_check_released(ord('4')) { global.screenWidth=1280; global.screenHeight=1024; global.screenScale=1; GoToRoom((room)) }&#xD;
+if keyboard_check_released(ord('5')) { global.screenWidth=1360; global.screenHeight=768; global.screenScale=1; GoToRoom((room)) }&#xD;
+if keyboard_check_released(ord('6')) { global.screenWidth=1680; global.screenHeight=1050; global.screenScale=1; GoToRoom((room)) }&#xD;
+if keyboard_check_released(ord('7')) { global.screenWidth=1600; global.screenHeight=1200; global.screenScale=1; GoToRoom((room)) }&#xD;
+if keyboard_check_released(ord('8')) { global.screenWidth=1900; global.screenHeight=1080; global.screenScale=1; GoToRoom((room)) }&#xD;
+if keyboard_check_released(ord('9')) { global.screenWidth=1920; global.screenHeight=1200; global.screenScale=1; GoToRoom((room)) }&#xD;
+//if keyboard_check_released(ord('0')) { global.screenWidth=950; global.screenHeight=540; global.screenScale=2; GoToRoom((room)) }</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>PauseX=floor(view_xview+(view_wview/2))&#xD;
+    PauseY=floor(view_yview+(view_hview/2))&#xD;
+    if (room != Ratings) draw_sprite(sPhone,0,PauseX,PauseY)&#xD;
+    &#xD;
+    OptionTop=PauseY-240&#xD;
+    OptionLeft=PauseX-200&#xD;
+    OptionRight=OptionLeft+400&#xD;
+    OptionHeight=25&#xD;
+    &#xD;
+    Margin=3&#xD;
+    &#xD;
+    scr_set_font(fArial10)&#xD;
+&#xD;
+    Spacer=10&#xD;
+    &#xD;
+ResOption(1024,600)&#xD;
+ResOption(1024,768)&#xD;
+OptionTop=OptionTop+Spacer&#xD;
+ResOption(1152,864)&#xD;
+OptionTop=OptionTop+Spacer&#xD;
+ResOption(1280,720)&#xD;
+ResOption(1280,800)&#xD;
+ResOption(1280,960)&#xD;
+ResOption(1280,1024)&#xD;
+OptionTop=OptionTop+Spacer&#xD;
+ResOption(1360,768)&#xD;
+ResOption(1366,768)&#xD;
+OptionTop=OptionTop+Spacer&#xD;
+ResOption(1440,900)&#xD;
+OptionTop=OptionTop+Spacer&#xD;
+ResOption(1600,900)&#xD;
+ResOption(1680,1050)&#xD;
+OptionTop=OptionTop+Spacer&#xD;
+ResOption(1920,1080)&#xD;
+ResOption(1920,1200)</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="9" enumb="27">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>instance_destroy();</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+  <PhysicsObjectSensor>0</PhysicsObjectSensor>
+  <PhysicsObjectShape>0</PhysicsObjectShape>
+  <PhysicsObjectDensity>0</PhysicsObjectDensity>
+  <PhysicsObjectRestitution>0</PhysicsObjectRestitution>
+  <PhysicsObjectGroup>0</PhysicsObjectGroup>
+  <PhysicsObjectLinearDamping>0</PhysicsObjectLinearDamping>
+  <PhysicsObjectAngularDamping>0</PhysicsObjectAngularDamping>
+  <PhysicsObjectFriction>0.200000002980232</PhysicsObjectFriction>
+  <PhysicsObjectAwake>-1</PhysicsObjectAwake>
+  <PhysicsObjectKinematic>0</PhysicsObjectKinematic>
+  <PhysicsShapePoints/>
+</object>

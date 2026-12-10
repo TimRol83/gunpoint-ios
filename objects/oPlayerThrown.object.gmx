@@ -1,138 +1,260 @@
-<object><spriteName>sPlayerThrown</spriteName><solid>0</solid><visible>0</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>visible=true
-hspeed=14
-gravity=theGravity*0.6
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>instance_create(x,y,oDialogueIntro)
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>KeyControls=true
-                    MouseControls=true
-                    oPlayer.x=x
-                    oPlayer.y=y
-                    
-                    oPlayer.sprite_index=sPlayer
-                    
-        with oPlayer {
-            
-            if place_meeting(x,y,oBlock) {
-                do { y=y-1 } until !place_meeting(x,y,oBlock)
-            }
-            
-            if !place_meeting(x,y+1,oBlock) {
-                do { y=y+1 } until place_meeting(x,y+1,oBlock)
-            }
-            
-            Contact="Down"
-        }
-        
-        oPlayer.sprite_index=sPlayer
-        
-        oPlayer.visible=true
-        
-        instance_create(x,y,oUseTipWalking)
-        
-        instance_destroy()
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>NeverFuckingDoThisAgain = 0;
-PreserveBotto = 0;
-PreserveRigh = 0;
-RestoreBotto = 0;
-RestoreRigh = 0;
-instance_creat = 0;
-instance_destro = 0;
-instance_exist = 0;
-keyboard_check_release = 0;
-move_contact_soli = 0;
-place_meetin = 0;
-roun = 0;
-sound_pla = 0;
-;
-;
-;
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>x=round(x)
-y=round(y)
-oPlayer.x=x
-oPlayer.y=y
-oPlayer.visible=false
-oPlayer.hspeed=hspeed
-oPlayer.vspeed=vspeed
-KeyControls=false
-MouseControls=false
-
-if hspeed&gt;0 {
-    if place_meeting(x,y,oWallLight) {
-        sound_play(aPunch4)
-        hspeed=hspeed*-0.3
-        PreserveRight()
-        sprite_index=sPlayerThrownSlam
-        RestoreRight()
-    }
-} else {
-    if sprite_index=sPlayerThrownSlam {
-            PreserveRight()
-            sprite_index=sPlayerThrownDrop
-            RestoreRight()
-    }
-}
-
-if place_meeting(x,y+vspeed,oGroundPavement) {
-    if  sprite_index!=sPlayerPhoneDraw {
-        alarm[1]=100
-        sprite_index=sPlayerPhoneDraw
-        oSelena.sprite_index=sSelenaPhone
-        oSelena.image_speed=0.4
-    }
-    oPlayer.sprite_index=sPlayerPhoneDraw
-    oPlayer.image_index=0
-    oPlayer.image_speed=0
-    move_contact_solid(270,-1)
-    if place_meeting(x,y,oGroundPavement) {
-        do { y=y-1 } until !place_meeting(x,y,oGroundPavement)
-    }
-    image_index=0
-    image_speed=0
-    speed=0
-    gravity=0
-    oPlayer.gravity=0
-    
-}
-
-if sprite_index=sPlayerPhoneDraw &amp;&amp; instance_exists(oDialogueIntro) {
-
-    if oDialogueIntro.Enabled=true {
-    
-        if image_index&lt;image_number-1 { 
-            image_speed=0.3 
-        } else {
-            image_speed=0
-            image_index=image_number-1
-        }
-    
-        if keyboard_check_released(vk_space) {
-    
-            if oDialogueIntro.Line[0]="Well, try to move on. What did you need?"  {  
-                oSelena.image_xscale=1
-                oSelena.hspeed=oSelena.Speed
-            }
-        
-            if oDialogueIntro.Line[1]="" &amp;&amp; NeverFuckingDoThisAgain=false { //Dialogue over
-                    oPlayer.sprite_index=sPlayerLandHard
-                    oPlayer.image_speed=oPlayer.LandingHardAnimationSpeed
-                    oPlayer.image_index=0
-                    PreserveBottom()
-                    sprite_index=sPlayerLandHard
-                    RestoreBottom()
-                    oPlayer.y=y
-                    image_speed=oPlayer.LandingHardAnimationSpeed
-                    image_index=0
-                    alarm[9]=image_number/oPlayer.LandingHardAnimationSpeed //Give controls back then
-                    NeverFuckingDoThisAgain=true
-            }
-        
-        
-        }
-    }
-}
-</string></argument></arguments></action></event>
-</events></object>
+<!--This Document is generated by GameMaker, if you edit it by hand then you do so at your own risk!-->
+<object>
+  <spriteName>sPlayerThrown</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>NeverFuckingDoThisAgain = 0;&#xD;
+PreserveBotto = 0;&#xD;
+PreserveRigh = 0;&#xD;
+RestoreBotto = 0;&#xD;
+RestoreRigh = 0;&#xD;
+instance_creat = 0;&#xD;
+instance_destro = 0;&#xD;
+instance_exist = 0;&#xD;
+keyboard_check_release = 0;&#xD;
+move_contact_soli = 0;&#xD;
+place_meetin = 0;&#xD;
+roun = 0;&#xD;
+sound_pla = 0;&#xD;
+;&#xD;
+;&#xD;
+;</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="9">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>KeyControls=true&#xD;
+                    MouseControls=true&#xD;
+                    oPlayer.x=x&#xD;
+                    oPlayer.y=y&#xD;
+                    &#xD;
+                    oPlayer.sprite_index=sPlayer&#xD;
+                    &#xD;
+        with oPlayer {&#xD;
+            &#xD;
+            if place_meeting(x,y,oBlock) {&#xD;
+                do { y=y-1 } until !place_meeting(x,y,oBlock)&#xD;
+            }&#xD;
+            &#xD;
+            if !place_meeting(x,y+1,oBlock) {&#xD;
+                do { y=y+1 } until place_meeting(x,y+1,oBlock)&#xD;
+            }&#xD;
+            &#xD;
+            Contact="Down"&#xD;
+        }&#xD;
+        &#xD;
+        oPlayer.sprite_index=sPlayer&#xD;
+        &#xD;
+        oPlayer.visible=true&#xD;
+        &#xD;
+        instance_create(x,y,oUseTipWalking)&#xD;
+        &#xD;
+        instance_destroy()</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>instance_create(x,y,oDialogueIntro)</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>visible=true&#xD;
+hspeed=14&#xD;
+gravity=theGravity*0.6</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>x=round(x)&#xD;
+y=round(y)&#xD;
+oPlayer.x=x&#xD;
+oPlayer.y=y&#xD;
+oPlayer.visible=false&#xD;
+oPlayer.hspeed=hspeed&#xD;
+oPlayer.vspeed=vspeed&#xD;
+KeyControls=false&#xD;
+MouseControls=false&#xD;
+&#xD;
+if hspeed&gt;0 {&#xD;
+    if place_meeting(x,y,oWallLight) {&#xD;
+        sound_play(aPunch4)&#xD;
+        hspeed=hspeed*-0.3&#xD;
+        PreserveRight()&#xD;
+        sprite_index=sPlayerThrownSlam&#xD;
+        RestoreRight()&#xD;
+    }&#xD;
+} else {&#xD;
+    if sprite_index=sPlayerThrownSlam {&#xD;
+            PreserveRight()&#xD;
+            sprite_index=sPlayerThrownDrop&#xD;
+            RestoreRight()&#xD;
+    }&#xD;
+}&#xD;
+&#xD;
+if place_meeting(x,y+vspeed,oGroundPavement) {&#xD;
+    if  sprite_index!=sPlayerPhoneDraw {&#xD;
+        alarm[1]=100&#xD;
+        sprite_index=sPlayerPhoneDraw&#xD;
+        oSelena.sprite_index=sSelenaPhone&#xD;
+        oSelena.image_speed=0.4&#xD;
+    }&#xD;
+    oPlayer.sprite_index=sPlayerPhoneDraw&#xD;
+    oPlayer.image_index=0&#xD;
+    oPlayer.image_speed=0&#xD;
+    move_contact_solid(270,-1)&#xD;
+    if place_meeting(x,y,oGroundPavement) {&#xD;
+        do { y=y-1 } until !place_meeting(x,y,oGroundPavement)&#xD;
+    }&#xD;
+    image_index=0&#xD;
+    image_speed=0&#xD;
+    speed=0&#xD;
+    gravity=0&#xD;
+    oPlayer.gravity=0&#xD;
+    &#xD;
+}&#xD;
+&#xD;
+if sprite_index=sPlayerPhoneDraw &amp;&amp; instance_exists(oDialogueIntro) {&#xD;
+&#xD;
+    if oDialogueIntro.Enabled=true {&#xD;
+    &#xD;
+        if image_index&lt;image_number-1 { &#xD;
+            image_speed=0.3 &#xD;
+        } else {&#xD;
+            image_speed=0&#xD;
+            image_index=image_number-1&#xD;
+        }&#xD;
+    &#xD;
+        if keyboard_check_released(vk_space) {&#xD;
+    &#xD;
+            if oDialogueIntro.Line[0]="Well, try to move on. What did you need?"  {  &#xD;
+                oSelena.image_xscale=1&#xD;
+                oSelena.hspeed=oSelena.Speed&#xD;
+            }&#xD;
+        &#xD;
+            if oDialogueIntro.Line[1]="" &amp;&amp; NeverFuckingDoThisAgain=false { //Dialogue over&#xD;
+                    oPlayer.sprite_index=sPlayerLandHard&#xD;
+                    oPlayer.image_speed=oPlayer.LandingHardAnimationSpeed&#xD;
+                    oPlayer.image_index=0&#xD;
+                    PreserveBottom()&#xD;
+                    sprite_index=sPlayerLandHard&#xD;
+                    RestoreBottom()&#xD;
+                    oPlayer.y=y&#xD;
+                    image_speed=oPlayer.LandingHardAnimationSpeed&#xD;
+                    image_index=0&#xD;
+                    alarm[9]=image_number/oPlayer.LandingHardAnimationSpeed //Give controls back then&#xD;
+                    NeverFuckingDoThisAgain=true&#xD;
+            }&#xD;
+        &#xD;
+        &#xD;
+        }&#xD;
+    }&#xD;
+}</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+  <PhysicsObjectSensor>0</PhysicsObjectSensor>
+  <PhysicsObjectShape>0</PhysicsObjectShape>
+  <PhysicsObjectDensity>0</PhysicsObjectDensity>
+  <PhysicsObjectRestitution>0</PhysicsObjectRestitution>
+  <PhysicsObjectGroup>0</PhysicsObjectGroup>
+  <PhysicsObjectLinearDamping>0</PhysicsObjectLinearDamping>
+  <PhysicsObjectAngularDamping>0</PhysicsObjectAngularDamping>
+  <PhysicsObjectFriction>0.200000002980232</PhysicsObjectFriction>
+  <PhysicsObjectAwake>-1</PhysicsObjectAwake>
+  <PhysicsObjectKinematic>0</PhysicsObjectKinematic>
+  <PhysicsShapePoints/>
+</object>

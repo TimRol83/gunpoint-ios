@@ -1,6 +1,6 @@
 
     scr_set_halign(fa_center)
-    scr_set_font(global.fMissionText)
+    scr_set_font(fMissionText)
     draw_set_alpha(1)
     draw_set_color(c_black) //Bubble
     

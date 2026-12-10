@@ -1,135 +1,317 @@
-<object><spriteName>sDoorOpenLeft</spriteName><solid>0</solid><visible>-1</visible><depth>-2</depth><persistent>0</persistent><parentName>oCrosslinkables</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>HitAnyoneInTheWay()
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Dead=false &amp;&amp; oPlayer.sprite_index=sPlayerLandHard {
-                    oPlayer.image_index=0
-                    oPlayer.image_speed=oPlayer.LandingHardAnimationSpeed
-                    Contact="Picking Self Up"
-                    alarm[2]=oPlayer.image_number/oPlayer.LandingHardAnimationSpeed //Give controls back then
-}
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="11"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if oInventory.Selection=2 {
-    alarm[11]=30
-}
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="2"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>KeyControls=true
-                    MouseControls=true
-                    oPlayer.sprite_index=sPlayer
-                    
-        with oPlayer {
-            
-            if place_meeting(x,y,oBlock) {
-                do { y=y-1 } until !place_meeting(x,y,oBlock)
-            }
-            
-            if !place_meeting(x,y+1,oBlock) {
-                do { y=y+1 } until place_meeting(x,y+1,oBlock)
-            }
-            
-            Contact="Down"
-        }
-        
-        oPlayer.visible=true
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
-ActivateTarge = 0;
-ClosedDescription = "a closed door";
-CrosslinkHighligh = 0;
-DetectCircui = 0;
-HitAnyoneInTheWa = 0;
-MyDescriber = 0;
-NewDoor = 0;
-Open = true;
-OpenDescription = "an open door";
-Tampe = 0;
-instance_creat = 0;
-instance_destro = 0;
-instance_exist = 0;
-place_meetin = 0;
-// Door variables
-;
-;
-OpenLeftSprite=sDoorOpenLeft
-OpenRightSprite=sDoorOpenRight
-DoorObject=oDoor
-
-OutlineLeft=bbox_left
-OutlineRight=bbox_right
-OutlineBottom=bbox_bottom
-OutlineTop=bbox_top
-
-CreateDescriber(OpenDescription)
-// Initialise Electronics
-InitialiseElectronics()
-Name="a door"
-ConnectFromText="This door will activate"
-;
-;
-;
-;
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Open=true {
-    if sprite_index=OpenLeftSprite {
-        CrosslinkHighlight(sDoorOpenLeftCrosslink)
-    } else if sprite_index=OpenRightSprite {
-        CrosslinkHighlight(sDoorOpenRightCrosslink)
-    }
-    if global.Editing=false {
-    MyDescriber.MyDescription=OpenDescription //Restore to my own description
-    MyDescriber.OutlineTop=bbox_top
-    MyDescriber.OutlineBottom=bbox_bottom
-    MyDescriber.OutlineLeft=bbox_left
-    MyDescriber.OutlineRight=bbox_right
-    }
-            
-} else { //Closed
-    if oInventory.Selection=2 {
-        CrosslinkHighlight(sDoorClosedCrosslink)
-    } else { 
-        DetectCircuit()
-    }
-    if global.Editing=false {
-    if instance_exists(NewDoor) {
-        MyDescriber.MyDescription=ClosedDescription //Restore to my own description
-        MyDescriber.OutlineTop=NewDoor.OutlineTop
-        MyDescriber.OutlineBottom=NewDoor.OutlineBottom
-        MyDescriber.OutlineLeft=NewDoor.OutlineLeft
-        MyDescriber.OutlineRight=NewDoor.OutlineRight
-    }     
-    }   
-}
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if global.Editing=true { exit }
-
-if Activate=true {
-    
-    if Open=true { //We are open, we should close
-        //SmallSound(x,y) Kinda complicates things, and makes it too easy to manipulate guard facing
-        NewDoor=instance_create(x,y,DoorObject)
-        NewDoor.Parent=self.id
-        Open=false
-        HitAnyoneInTheWay()
-    } else { //We are closed, we should open
-        Open=true
-        if global.ActivatorX&gt;x { sprite_index=OpenLeftSprite } else { sprite_index=OpenRightSprite }
-        MyDescriber.OutlineTop=bbox_top
-        MyDescriber.OutlineBottom=bbox_bottom
-        MyDescriber.OutlineLeft=bbox_left
-        MyDescriber.OutlineRight=bbox_right
-        with NewDoor {instance_destroy()}
-        HitAnyoneInTheWay()
-        //alarm[0]=1 ///This makes no fucking sense. Why the fuck don't we HitAnyoneInTheWay()?
-    }
-    
-    ActivateTarget()
-    
-    Tamper()
-    Activate=false
-        
-}
-</string></argument></arguments></action></event>
-</events></object>
+<!--This Document is generated by GameMaker, if you edit it by hand then you do so at your own risk!-->
+<object>
+  <spriteName>sDoorOpenLeft</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-2</depth>
+  <persistent>0</persistent>
+  <parentName>oCrosslinkables</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>Activate = 0;&#xD;
+ActivateTarge = 0;&#xD;
+ClosedDescription = "a closed door";&#xD;
+CrosslinkHighligh = 0;&#xD;
+DetectCircui = 0;&#xD;
+HitAnyoneInTheWa = 0;&#xD;
+MyDescriber = 0;&#xD;
+NewDoor = 0;&#xD;
+Open = true;&#xD;
+OpenDescription = "an open door";&#xD;
+Tampe = 0;&#xD;
+instance_creat = 0;&#xD;
+instance_destro = 0;&#xD;
+instance_exist = 0;&#xD;
+place_meetin = 0;&#xD;
+// Door variables&#xD;
+;&#xD;
+;&#xD;
+OpenLeftSprite=sDoorOpenLeft&#xD;
+OpenRightSprite=sDoorOpenRight&#xD;
+DoorObject=oDoor&#xD;
+&#xD;
+OutlineLeft=bbox_left&#xD;
+OutlineRight=bbox_right&#xD;
+OutlineBottom=bbox_bottom&#xD;
+OutlineTop=bbox_top&#xD;
+&#xD;
+CreateDescriber(OpenDescription)&#xD;
+// Initialise Electronics&#xD;
+InitialiseElectronics()&#xD;
+Name="a door"&#xD;
+ConnectFromText="This door will activate"&#xD;
+;&#xD;
+;&#xD;
+;&#xD;
+;&#xD;
+&#xD;
+event_inherited();</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="11">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>if oInventory.Selection=2 {&#xD;
+    alarm[11]=30&#xD;
+}</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="9">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>;</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="2">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>KeyControls=true&#xD;
+                    MouseControls=true&#xD;
+                    oPlayer.sprite_index=sPlayer&#xD;
+                    &#xD;
+        with oPlayer {&#xD;
+            &#xD;
+            if place_meeting(x,y,oBlock) {&#xD;
+                do { y=y-1 } until !place_meeting(x,y,oBlock)&#xD;
+            }&#xD;
+            &#xD;
+            if !place_meeting(x,y+1,oBlock) {&#xD;
+                do { y=y+1 } until place_meeting(x,y+1,oBlock)&#xD;
+            }&#xD;
+            &#xD;
+            Contact="Down"&#xD;
+        }&#xD;
+        &#xD;
+        oPlayer.visible=true</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>if global.Dead=false &amp;&amp; oPlayer.sprite_index=sPlayerLandHard {&#xD;
+                    oPlayer.image_index=0&#xD;
+                    oPlayer.image_speed=oPlayer.LandingHardAnimationSpeed&#xD;
+                    Contact="Picking Self Up"&#xD;
+                    alarm[2]=oPlayer.image_number/oPlayer.LandingHardAnimationSpeed //Give controls back then&#xD;
+}</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>HitAnyoneInTheWay()</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>if global.Editing=true { exit }&#xD;
+&#xD;
+if Activate=true {&#xD;
+    &#xD;
+    if Open=true { //We are open, we should close&#xD;
+        //SmallSound(x,y) Kinda complicates things, and makes it too easy to manipulate guard facing&#xD;
+        NewDoor=instance_create(x,y,DoorObject)&#xD;
+        NewDoor.Parent=self.id&#xD;
+        Open=false&#xD;
+        HitAnyoneInTheWay()&#xD;
+    } else { //We are closed, we should open&#xD;
+        Open=true&#xD;
+        if global.ActivatorX&gt;x { sprite_index=OpenLeftSprite } else { sprite_index=OpenRightSprite }&#xD;
+        MyDescriber.OutlineTop=bbox_top&#xD;
+        MyDescriber.OutlineBottom=bbox_bottom&#xD;
+        MyDescriber.OutlineLeft=bbox_left&#xD;
+        MyDescriber.OutlineRight=bbox_right&#xD;
+        with NewDoor {instance_destroy()}&#xD;
+        HitAnyoneInTheWay()&#xD;
+        //alarm[0]=1 ///This makes no fucking sense. Why the fuck don't we HitAnyoneInTheWay()?&#xD;
+    }&#xD;
+    &#xD;
+    ActivateTarget()&#xD;
+    &#xD;
+    Tamper()&#xD;
+    Activate=false&#xD;
+        &#xD;
+}</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>if Open=true {&#xD;
+    if sprite_index=OpenLeftSprite {&#xD;
+        CrosslinkHighlight(sDoorOpenLeftCrosslink)&#xD;
+    } else if sprite_index=OpenRightSprite {&#xD;
+        CrosslinkHighlight(sDoorOpenRightCrosslink)&#xD;
+    }&#xD;
+    if global.Editing=false {&#xD;
+    MyDescriber.MyDescription=OpenDescription //Restore to my own description&#xD;
+    MyDescriber.OutlineTop=bbox_top&#xD;
+    MyDescriber.OutlineBottom=bbox_bottom&#xD;
+    MyDescriber.OutlineLeft=bbox_left&#xD;
+    MyDescriber.OutlineRight=bbox_right&#xD;
+    }&#xD;
+            &#xD;
+} else { //Closed&#xD;
+    if oInventory.Selection=2 {&#xD;
+        CrosslinkHighlight(sDoorClosedCrosslink)&#xD;
+    } else { &#xD;
+        DetectCircuit()&#xD;
+    }&#xD;
+    if global.Editing=false {&#xD;
+    if instance_exists(NewDoor) {&#xD;
+        MyDescriber.MyDescription=ClosedDescription //Restore to my own description&#xD;
+        MyDescriber.OutlineTop=NewDoor.OutlineTop&#xD;
+        MyDescriber.OutlineBottom=NewDoor.OutlineBottom&#xD;
+        MyDescriber.OutlineLeft=NewDoor.OutlineLeft&#xD;
+        MyDescriber.OutlineRight=NewDoor.OutlineRight&#xD;
+    }     &#xD;
+    }   &#xD;
+}</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+  <PhysicsObjectSensor>0</PhysicsObjectSensor>
+  <PhysicsObjectShape>0</PhysicsObjectShape>
+  <PhysicsObjectDensity>0</PhysicsObjectDensity>
+  <PhysicsObjectRestitution>0</PhysicsObjectRestitution>
+  <PhysicsObjectGroup>0</PhysicsObjectGroup>
+  <PhysicsObjectLinearDamping>0</PhysicsObjectLinearDamping>
+  <PhysicsObjectAngularDamping>0</PhysicsObjectAngularDamping>
+  <PhysicsObjectFriction>0.200000002980232</PhysicsObjectFriction>
+  <PhysicsObjectAwake>-1</PhysicsObjectAwake>
+  <PhysicsObjectKinematic>0</PhysicsObjectKinematic>
+  <PhysicsShapePoints/>
+</object>

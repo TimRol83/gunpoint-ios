@@ -5,7 +5,7 @@ BubbleText=argument2
 
 if string(BubbleText)!="" { 
     scr_set_halign(fa_center)
-    scr_set_font(global.fChoiceText)
+    scr_set_font(fChoiceText)
 
     Width=scr_string_width_ext(BubbleText,18,800)
     Height=scr_string_height_ext(BubbleText,18,800)

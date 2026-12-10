@@ -1,4 +1,4 @@
-scr_set_font(global.fConsolas);
+scr_set_font(fConsolas);
 
     Top=PauseY-240
     Bottom=Top+490

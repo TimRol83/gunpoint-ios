@@ -1,161 +1,243 @@
-<object><spriteName>sHightowerIdle</spriteName><solid>0</solid><visible>0</visible><depth>-65</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>ChangeSpriteT = 0;
-DrawSpriteDarkInCrosslin = 0;
-KillPlaye = 0;
-NearestFreeSpotVertica = 0;
-PounceSpeed = 0;
-PreserveBotto = 0;
-PunchSoundPlayed = 0;
-RestoreBotto = 0;
-XOffset = 0;
-collision_lin = 0;
-floo = 0;
-place_meetin = 0;
-sound_pla = 0;
-PunchLimit = 0;
-Punches = 0;
-;
-MyStairs=instance_nearest(x,y,oStairsGeneric)
-MyWindow=instance_nearest(x,y,oWindowLeft)
-MyWindowX=0
-if instance_exists(MyWindow) { MyWindowX=MyWindow.x }
-if global.SidedWithRooke=false {
-    instance_destroy()
-} else {
-    visible=true
-}
-;
-;
-;
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>DrawSpriteDarkInCrosslink()
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if sprite_index=sHightowerCrouch { //Poised to pounce
-
-    if oPlayer.visible { //Player is here //Potential bug if a guard is taking the stairs at the same time - probably impossible
-        sprite_index=sHightowerLeap
-        sound_play(aBullfrogLaunch)
-        hspeed=PounceSpeed
-        vspeed=-3
-        gravity=theGravity
-    }
-    
-    if image_index&gt;image_number-1 {
-        image_index=image_number-1
-        image_speed=0
-    }
-
-} else if sprite_index=sHightowerLeap { //Flying
-
-    if collision_line(xprevious,yprevious,x,y,oPlayer,false,true) {
-    
-        Contact="Tackled"
-        XOffset=x-oPlayer.x-35
-        
-    }
-        
-    if Contact="Tackled" &amp;&amp; hspeed=PounceSpeed &amp;&amp; x&lt;MyWindowX { //Don't reduce speed if we didn't hit him, that way we'll fly off the screen.
-        
-        hspeed=-4
-        
-    }
-    
-    if place_meeting(x,y,oGroundPavement) {
-        
-        sound_play(aHeavyLand)
-    
-        hspeed=0
-        vspeed=0
-        gravity=0
-        
-        if sprite_index!=sHightowerPunch &amp;&amp; global.Dead=false {
-            PreserveBottom()
-            sprite_index=sHightowerPunch
-            RestoreBottom()
-            NearestFreeSpotVertical()
-            image_speed=0.3
-            PunchSoundPlayed=false
-        }
-        
-        if global.Dead=true {
-            ChangeSpriteTo(sHightowerLand,"Left","Bottom")
-            NearestFreeSpotVertical()
-            image_index=0
-            image_speed=0
-        }
-        oPlayer.x=x
-        oPlayer.y=y
-        oPlayer.sprite_index=sPlayerPinned
-        oPlayer.image_speed=0
-        Contact="Struggling"
-        KeyControls=false
-        MouseControls=false
-        oPlayer.visible=true
-        oPlayer.speed=0
-        oPlayer.Attackable=false
-        oPlayer.Facing=1
-        
-    }
-
-} else if sprite_index=sHightowerPunch {  
-    
-        hspeed=0
-        vspeed=0
-        gravity=0
-        
-        oPlayer.x=x
-        oPlayer.y=y
-        Contact="Struggling"
-        KeyControls=false
-        MouseControls=false
-        oPlayer.speed=0
-        oPlayer.Attackable=false
-        oPlayer.Facing=-1
-
-
-    if floor(image_index)&gt;1 {
-    
-        if PunchSoundPlayed=false { //Moment of punch impact
-            sound_play(aPunch1)
-            PunchSoundPlayed=true
-            Punches=Punches+1
-        }
-        
-    } else {
-    
-        PunchSoundPlayed=false
-        
-    }
-    
-    if Punches&gt;PunchLimit {
-        KillPlayer()
-        oPlayerShot.sprite_index=sPlayerUnconscious
-        sprite_index=sHightowerStandingUp
-        image_speed=0.3
-    }
-    
-} else if sprite_index=sHightowerStandingUp or sprite_index=sHightowerShot or sprite_index=sHightowerKnockout {
-
-    if image_index&gt;image_number-1 { image_speed=0 }
-
-} else if sprite_index=sHightowerIdle { //Waiting
-
-    if oPlayer.alarm[11]&gt;-1 {
-        if place_meeting(MyStairs.x,oPlayer.StairExitY,MyStairs) { //If the player's heading to my stairs
-            sprite_index=sHightowerCrouch
-            sound_play(aHightowerCharge)
-            image_speed=0.2
-        }
-    } else { 
-        if !collision_line(x,y,oPlayer.x,oPlayer.y,oSolid,false,true) {
-            if !collision_line(x,y,oPlayer.x,oPlayer.y,oGlass,false,true) {
-                sprite_index=sHightowerCrouch
-                if oPlayer.x&gt;x { PounceSpeed=-12 } //If he's surprised us, jump off screen as fast as poss.
-                image_speed=0.5
-            }
-        }
-    }
-
-}
-</string></argument></arguments></action></event>
-</events></object>
+<!--This Document is generated by GameMaker, if you edit it by hand then you do so at your own risk!-->
+<object>
+  <spriteName>sHightowerIdle</spriteName>
+  <solid>0</solid>
+  <visible>0</visible>
+  <depth>-65</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>ChangeSpriteT = 0;&#xD;
+DrawSpriteDarkInCrosslin = 0;&#xD;
+KillPlaye = 0;&#xD;
+NearestFreeSpotVertica = 0;&#xD;
+PounceSpeed = 0;&#xD;
+PreserveBotto = 0;&#xD;
+PunchSoundPlayed = 0;&#xD;
+RestoreBotto = 0;&#xD;
+XOffset = 0;&#xD;
+collision_lin = 0;&#xD;
+floo = 0;&#xD;
+place_meetin = 0;&#xD;
+sound_pla = 0;&#xD;
+PunchLimit = 0;&#xD;
+Punches = 0;&#xD;
+;&#xD;
+MyStairs=instance_nearest(x,y,oStairsGeneric)&#xD;
+MyWindow=instance_nearest(x,y,oWindowLeft)&#xD;
+MyWindowX=0&#xD;
+if instance_exists(MyWindow) { MyWindowX=MyWindow.x }&#xD;
+if global.SidedWithRooke=false {&#xD;
+    instance_destroy()&#xD;
+} else {&#xD;
+    visible=true&#xD;
+}&#xD;
+;&#xD;
+;&#xD;
+;</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>if sprite_index=sHightowerCrouch { //Poised to pounce&#xD;
+&#xD;
+    if oPlayer.visible { //Player is here //Potential bug if a guard is taking the stairs at the same time - probably impossible&#xD;
+        sprite_index=sHightowerLeap&#xD;
+        sound_play(aBullfrogLaunch)&#xD;
+        hspeed=PounceSpeed&#xD;
+        vspeed=-3&#xD;
+        gravity=theGravity&#xD;
+    }&#xD;
+    &#xD;
+    if image_index&gt;image_number-1 {&#xD;
+        image_index=image_number-1&#xD;
+        image_speed=0&#xD;
+    }&#xD;
+&#xD;
+} else if sprite_index=sHightowerLeap { //Flying&#xD;
+&#xD;
+    if collision_line(xprevious,yprevious,x,y,oPlayer,false,true) {&#xD;
+    &#xD;
+        Contact="Tackled"&#xD;
+        XOffset=x-oPlayer.x-35&#xD;
+        &#xD;
+    }&#xD;
+        &#xD;
+    if Contact="Tackled" &amp;&amp; hspeed=PounceSpeed &amp;&amp; x&lt;MyWindowX { //Don't reduce speed if we didn't hit him, that way we'll fly off the screen.&#xD;
+        &#xD;
+        hspeed=-4&#xD;
+        &#xD;
+    }&#xD;
+    &#xD;
+    if place_meeting(x,y,oGroundPavement) {&#xD;
+        &#xD;
+        sound_play(aHeavyLand)&#xD;
+    &#xD;
+        hspeed=0&#xD;
+        vspeed=0&#xD;
+        gravity=0&#xD;
+        &#xD;
+        if sprite_index!=sHightowerPunch &amp;&amp; global.Dead=false {&#xD;
+            PreserveBottom()&#xD;
+            sprite_index=sHightowerPunch&#xD;
+            RestoreBottom()&#xD;
+            NearestFreeSpotVertical()&#xD;
+            image_speed=0.3&#xD;
+            PunchSoundPlayed=false&#xD;
+        }&#xD;
+        &#xD;
+        if global.Dead=true {&#xD;
+            ChangeSpriteTo(sHightowerLand,"Left","Bottom")&#xD;
+            NearestFreeSpotVertical()&#xD;
+            image_index=0&#xD;
+            image_speed=0&#xD;
+        }&#xD;
+        oPlayer.x=x&#xD;
+        oPlayer.y=y&#xD;
+        oPlayer.sprite_index=sPlayerPinned&#xD;
+        oPlayer.image_speed=0&#xD;
+        Contact="Struggling"&#xD;
+        KeyControls=false&#xD;
+        MouseControls=false&#xD;
+        oPlayer.visible=true&#xD;
+        oPlayer.speed=0&#xD;
+        oPlayer.Attackable=false&#xD;
+        oPlayer.Facing=1&#xD;
+        &#xD;
+    }&#xD;
+&#xD;
+} else if sprite_index=sHightowerPunch {  &#xD;
+    &#xD;
+        hspeed=0&#xD;
+        vspeed=0&#xD;
+        gravity=0&#xD;
+        &#xD;
+        oPlayer.x=x&#xD;
+        oPlayer.y=y&#xD;
+        Contact="Struggling"&#xD;
+        KeyControls=false&#xD;
+        MouseControls=false&#xD;
+        oPlayer.speed=0&#xD;
+        oPlayer.Attackable=false&#xD;
+        oPlayer.Facing=-1&#xD;
+&#xD;
+&#xD;
+    if floor(image_index)&gt;1 {&#xD;
+    &#xD;
+        if PunchSoundPlayed=false { //Moment of punch impact&#xD;
+            sound_play(aPunch1)&#xD;
+            PunchSoundPlayed=true&#xD;
+            Punches=Punches+1&#xD;
+        }&#xD;
+        &#xD;
+    } else {&#xD;
+    &#xD;
+        PunchSoundPlayed=false&#xD;
+        &#xD;
+    }&#xD;
+    &#xD;
+    if Punches&gt;PunchLimit {&#xD;
+        KillPlayer()&#xD;
+        oPlayerShot.sprite_index=sPlayerUnconscious&#xD;
+        sprite_index=sHightowerStandingUp&#xD;
+        image_speed=0.3&#xD;
+    }&#xD;
+    &#xD;
+} else if sprite_index=sHightowerStandingUp or sprite_index=sHightowerShot or sprite_index=sHightowerKnockout {&#xD;
+&#xD;
+    if image_index&gt;image_number-1 { image_speed=0 }&#xD;
+&#xD;
+} else if sprite_index=sHightowerIdle { //Waiting&#xD;
+&#xD;
+    if oPlayer.alarm[11]&gt;-1 {&#xD;
+        if place_meeting(MyStairs.x,oPlayer.StairExitY,MyStairs) { //If the player's heading to my stairs&#xD;
+            sprite_index=sHightowerCrouch&#xD;
+            sound_play(aHightowerCharge)&#xD;
+            image_speed=0.2&#xD;
+        }&#xD;
+    } else { &#xD;
+        if !collision_line(x,y,oPlayer.x,oPlayer.y,oSolid,false,true) {&#xD;
+            if !collision_line(x,y,oPlayer.x,oPlayer.y,oGlass,false,true) {&#xD;
+                sprite_index=sHightowerCrouch&#xD;
+                if oPlayer.x&gt;x { PounceSpeed=-12 } //If he's surprised us, jump off screen as fast as poss.&#xD;
+                image_speed=0.5&#xD;
+            }&#xD;
+        }&#xD;
+    }&#xD;
+&#xD;
+}</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>DrawSpriteDarkInCrosslink()</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+  <PhysicsObjectSensor>0</PhysicsObjectSensor>
+  <PhysicsObjectShape>0</PhysicsObjectShape>
+  <PhysicsObjectDensity>0</PhysicsObjectDensity>
+  <PhysicsObjectRestitution>0</PhysicsObjectRestitution>
+  <PhysicsObjectGroup>0</PhysicsObjectGroup>
+  <PhysicsObjectLinearDamping>0</PhysicsObjectLinearDamping>
+  <PhysicsObjectAngularDamping>0</PhysicsObjectAngularDamping>
+  <PhysicsObjectFriction>0.200000002980232</PhysicsObjectFriction>
+  <PhysicsObjectAwake>-1</PhysicsObjectAwake>
+  <PhysicsObjectKinematic>0</PhysicsObjectKinematic>
+  <PhysicsShapePoints/>
+</object>

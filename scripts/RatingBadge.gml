@@ -1,7 +1,7 @@
 //Draw the rating
-scr_set_font(global.fRatings)
+scr_set_font(fRatings)
 scr_draw_text(BarX+BarWidth+20,argument0,argument1)
-scr_set_font(global.fTutorial)
+scr_set_font(fTutorial)
 
 //Save the rating
 if room=Ratings && oInventory.FirstRatingsRun=true {

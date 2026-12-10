@@ -1,163 +1,245 @@
-<object><spriteName>sPlayerShot</spriteName><solid>0</solid><visible>-1</visible><depth>0</depth><persistent>0</persistent><parentName>&lt;undefined&gt;</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Debu = 0;
-DebugText = 0;
-FallingSprite = 0;
-GlassBrokenB = 0;
-GlassCollision = 0;
-LessOldX = 0;
-LessOldY = 0;
-NearestFreeSpotHorizonta = 0;
-NearestFreeSpotVertica = 0;
-NearestFreeSpotVerticalDesperat = 0;
-OldDebugText = 0;
-OldX = 0;
-OldY = 0;
-PreserveBotto = 0;
-PreserveLef = 0;
-PreserveRigh = 0;
-RestoreBotto = 0;
-RestoreLef = 0;
-RestoreRigh = 0;
-RollingDebugText = 0;
-instance_exist = 0;
-instance_plac = 0;
-move_contact_soli = 0;
-place_meetin = 0;
-roun = 0;
-sound_pla = 0;
-strin = 0;
-CorpseCollision = 0;
-//MyDot=instance_create(x,y,oTestDot)
-
-if instance_exists(oStairArrive) { with oStairArrive {instance_destroy()} }
-if instance_exists(oStairArrive) { with oStairEnter {instance_destroy()} }
-;
-;
-;
-;
-;
-</string></argument></arguments></action></event>
-    <event eventtype="7" enumb="7"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>image_index=image_number-1
-image_speed=0
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>x=round(x)
-y=round(y)
-oPlayer.speed=0
-oPlayer.x=x
-oPlayer.y=y
-
-DebugText=""
-if CorpseCollision=false { exit } //Only care about collisions if we're flying through the air.
-
-GlassCollision=instance_place(x+hspeed,y+vspeed,oGlassSolid)
-if instance_exists(GlassCollision) {
-    with GlassCollision { GlassBrokenBy(oPlayerShot) }
-}
-if place_meeting(x,y,oSolid) {
-    OldX=x
-    OldY=y
-    NearestFreeSpotVertical()
-    Debug("Nearest free spot vertical, moved from " + string(OldX) + "," + string(OldY) + " to " + string(x) + "," + string(y))
-    LessOldX=x
-    LessOldY=y
-    NearestFreeSpotHorizontal()
-    Debug("Nearest free spot Horizontal, moved from " + string(LessOldX) + "," + string(LessOldY) + " to " + string(x) + "," + string(y))
-    if x=OldX &amp;&amp; y=OldY { //We're totally stuck
-        NearestFreeSpotVerticalDesperate()
-        if place_meeting(x,y+1,oSolid) {
-              PreserveBottom()
-              sprite_index=sPlayerDead
-              RestoreBottom()
-            vspeed=0
-            gravity=0
-        } else {
-            gravity=theGravity
-        }
-    }
-        
-} else if place_meeting(x,y+vspeed,oSolid) { //If we're going to collide vertically
-   Debug("Vertical collision predicted")
-   if vspeed&lt;0 { //If we're travelling up, we must have hit the roof
-      Debug("Traveling up, vspeed stopped")
-      vspeed=0
-   } else if vspeed&gt;0 { //We must have hit the ground - make us look dead
-     Debug("Travelling down, presumably hitting floor. Gravity and speed zeroed.")
-     vspeed=0
-     gravity=0
-     move_contact_solid(270,-1)
-     if sprite_index=FallingSprite {
-         if image_xscale=-1 {
-              PreserveRight()
-              PreserveBottom()
-              sprite_index=sPlayerDead
-              RestoreRight()
-              RestoreBottom()
-         } else {
-              PreserveLeft()
-              PreserveBottom()
-              sprite_index=sPlayerDead
-              RestoreLeft()
-              RestoreBottom()
-         }
-         sound_play(aPunch4)
-         NearestFreeSpotHorizontal()
-     }
-   }
-}   
-
-
-
-if place_meeting(x+hspeed,y,oSolid) { //If we're going to collide horizontally
-    Debug("Horizontal collision predicted, stopping hspeed")
-    hspeed=0
-}
-
-
-if place_meeting(x,y+1,oSolid) { //&amp;&amp; sprite_index!=FallingSprite - not sure that's needed, fallin' dudes should fall off stuff too.
-    Debug("We've stopped, check we're not overhanging")
-  if !place_meeting(bbox_right,y+1,oSolid) { //No ground beneath us    
-    Debug("But not under right side - move to there to fall off")
-    y=y+1
-    NearestFreeSpotHorizontal()
-    if place_meeting(x,y,oSolid) {
-        x=x+(bbox_right-bbox_left)
-    }
-    PreserveBottom()
-    PreserveLeft()
-    sprite_index=FallingSprite
-    RestoreLeft()
-    RestoreBottom()
-    gravity=theGravity
-  } else if !place_meeting(bbox_left,y+1,oSolid) {
-    Debug("But not under left side - move to there to fall off")
-    y=y+1
-    NearestFreeSpotHorizontal()
-    if place_meeting(x,y,oSolid) {
-        x=x-(bbox_right-bbox_left)
-    }
-    PreserveRight()
-    PreserveBottom()
-    sprite_index=FallingSprite
-    RestoreBottom()
-    RestoreRight()
-    gravity=theGravity
-  } else { //Solid ground all round
-    vspeed=0
-    gravity=0
-    if sprite_index=FallingSprite {
-              PreserveBottom()
-              sprite_index=sPlayerDead
-              RestoreBottom()    
-    }
-  }
-}
-
-if vspeed=0 { friction=0.2 } else { friction=0 }
-
-if DebugText!=OldDebugText { 
-    RollingDebugText=RollingDebugText+"#"+DebugText
-}
-
-OldDebugText=DebugText
-</string></argument></arguments></action></event>
-</events></object>
+<!--This Document is generated by GameMaker, if you edit it by hand then you do so at your own risk!-->
+<object>
+  <spriteName>sPlayerShot</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>0</depth>
+  <persistent>0</persistent>
+  <parentName>&lt;undefined&gt;</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>Debu = 0;&#xD;
+DebugText = 0;&#xD;
+FallingSprite = 0;&#xD;
+GlassBrokenB = 0;&#xD;
+GlassCollision = 0;&#xD;
+LessOldX = 0;&#xD;
+LessOldY = 0;&#xD;
+NearestFreeSpotHorizonta = 0;&#xD;
+NearestFreeSpotVertica = 0;&#xD;
+NearestFreeSpotVerticalDesperat = 0;&#xD;
+OldDebugText = 0;&#xD;
+OldX = 0;&#xD;
+OldY = 0;&#xD;
+PreserveBotto = 0;&#xD;
+PreserveLef = 0;&#xD;
+PreserveRigh = 0;&#xD;
+RestoreBotto = 0;&#xD;
+RestoreLef = 0;&#xD;
+RestoreRigh = 0;&#xD;
+RollingDebugText = 0;&#xD;
+instance_exist = 0;&#xD;
+instance_plac = 0;&#xD;
+move_contact_soli = 0;&#xD;
+place_meetin = 0;&#xD;
+roun = 0;&#xD;
+sound_pla = 0;&#xD;
+strin = 0;&#xD;
+CorpseCollision = 0;&#xD;
+//MyDot=instance_create(x,y,oTestDot)&#xD;
+&#xD;
+if instance_exists(oStairArrive) { with oStairArrive {instance_destroy()} }&#xD;
+if instance_exists(oStairArrive) { with oStairEnter {instance_destroy()} }&#xD;
+;&#xD;
+;&#xD;
+;&#xD;
+;&#xD;
+;</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>x=round(x)&#xD;
+y=round(y)&#xD;
+oPlayer.speed=0&#xD;
+oPlayer.x=x&#xD;
+oPlayer.y=y&#xD;
+&#xD;
+DebugText=""&#xD;
+if CorpseCollision=false { exit } //Only care about collisions if we're flying through the air.&#xD;
+&#xD;
+GlassCollision=instance_place(x+hspeed,y+vspeed,oGlassSolid)&#xD;
+if instance_exists(GlassCollision) {&#xD;
+    with GlassCollision { GlassBrokenBy(oPlayerShot) }&#xD;
+}&#xD;
+if place_meeting(x,y,oSolid) {&#xD;
+    OldX=x&#xD;
+    OldY=y&#xD;
+    NearestFreeSpotVertical()&#xD;
+    Debug("Nearest free spot vertical, moved from " + string(OldX) + "," + string(OldY) + " to " + string(x) + "," + string(y))&#xD;
+    LessOldX=x&#xD;
+    LessOldY=y&#xD;
+    NearestFreeSpotHorizontal()&#xD;
+    Debug("Nearest free spot Horizontal, moved from " + string(LessOldX) + "," + string(LessOldY) + " to " + string(x) + "," + string(y))&#xD;
+    if x=OldX &amp;&amp; y=OldY { //We're totally stuck&#xD;
+        NearestFreeSpotVerticalDesperate()&#xD;
+        if place_meeting(x,y+1,oSolid) {&#xD;
+              PreserveBottom()&#xD;
+              sprite_index=sPlayerDead&#xD;
+              RestoreBottom()&#xD;
+            vspeed=0&#xD;
+            gravity=0&#xD;
+        } else {&#xD;
+            gravity=theGravity&#xD;
+        }&#xD;
+    }&#xD;
+        &#xD;
+} else if place_meeting(x,y+vspeed,oSolid) { //If we're going to collide vertically&#xD;
+   Debug("Vertical collision predicted")&#xD;
+   if vspeed&lt;0 { //If we're travelling up, we must have hit the roof&#xD;
+      Debug("Traveling up, vspeed stopped")&#xD;
+      vspeed=0&#xD;
+   } else if vspeed&gt;0 { //We must have hit the ground - make us look dead&#xD;
+     Debug("Travelling down, presumably hitting floor. Gravity and speed zeroed.")&#xD;
+     vspeed=0&#xD;
+     gravity=0&#xD;
+     move_contact_solid(270,-1)&#xD;
+     if sprite_index=FallingSprite {&#xD;
+         if image_xscale=-1 {&#xD;
+              PreserveRight()&#xD;
+              PreserveBottom()&#xD;
+              sprite_index=sPlayerDead&#xD;
+              RestoreRight()&#xD;
+              RestoreBottom()&#xD;
+         } else {&#xD;
+              PreserveLeft()&#xD;
+              PreserveBottom()&#xD;
+              sprite_index=sPlayerDead&#xD;
+              RestoreLeft()&#xD;
+              RestoreBottom()&#xD;
+         }&#xD;
+         sound_play(aPunch4)&#xD;
+         NearestFreeSpotHorizontal()&#xD;
+     }&#xD;
+   }&#xD;
+}   &#xD;
+&#xD;
+&#xD;
+&#xD;
+if place_meeting(x+hspeed,y,oSolid) { //If we're going to collide horizontally&#xD;
+    Debug("Horizontal collision predicted, stopping hspeed")&#xD;
+    hspeed=0&#xD;
+}&#xD;
+&#xD;
+&#xD;
+if place_meeting(x,y+1,oSolid) { //&amp;&amp; sprite_index!=FallingSprite - not sure that's needed, fallin' dudes should fall off stuff too.&#xD;
+    Debug("We've stopped, check we're not overhanging")&#xD;
+  if !place_meeting(bbox_right,y+1,oSolid) { //No ground beneath us    &#xD;
+    Debug("But not under right side - move to there to fall off")&#xD;
+    y=y+1&#xD;
+    NearestFreeSpotHorizontal()&#xD;
+    if place_meeting(x,y,oSolid) {&#xD;
+        x=x+(bbox_right-bbox_left)&#xD;
+    }&#xD;
+    PreserveBottom()&#xD;
+    PreserveLeft()&#xD;
+    sprite_index=FallingSprite&#xD;
+    RestoreLeft()&#xD;
+    RestoreBottom()&#xD;
+    gravity=theGravity&#xD;
+  } else if !place_meeting(bbox_left,y+1,oSolid) {&#xD;
+    Debug("But not under left side - move to there to fall off")&#xD;
+    y=y+1&#xD;
+    NearestFreeSpotHorizontal()&#xD;
+    if place_meeting(x,y,oSolid) {&#xD;
+        x=x-(bbox_right-bbox_left)&#xD;
+    }&#xD;
+    PreserveRight()&#xD;
+    PreserveBottom()&#xD;
+    sprite_index=FallingSprite&#xD;
+    RestoreBottom()&#xD;
+    RestoreRight()&#xD;
+    gravity=theGravity&#xD;
+  } else { //Solid ground all round&#xD;
+    vspeed=0&#xD;
+    gravity=0&#xD;
+    if sprite_index=FallingSprite {&#xD;
+              PreserveBottom()&#xD;
+              sprite_index=sPlayerDead&#xD;
+              RestoreBottom()    &#xD;
+    }&#xD;
+  }&#xD;
+}&#xD;
+&#xD;
+if vspeed=0 { friction=0.2 } else { friction=0 }&#xD;
+&#xD;
+if DebugText!=OldDebugText { &#xD;
+    RollingDebugText=RollingDebugText+"#"+DebugText&#xD;
+}&#xD;
+&#xD;
+OldDebugText=DebugText</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="7" enumb="7">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>image_index=image_number-1&#xD;
+image_speed=0</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+  <PhysicsObjectSensor>0</PhysicsObjectSensor>
+  <PhysicsObjectShape>0</PhysicsObjectShape>
+  <PhysicsObjectDensity>0</PhysicsObjectDensity>
+  <PhysicsObjectRestitution>0</PhysicsObjectRestitution>
+  <PhysicsObjectGroup>0</PhysicsObjectGroup>
+  <PhysicsObjectLinearDamping>0</PhysicsObjectLinearDamping>
+  <PhysicsObjectAngularDamping>0</PhysicsObjectAngularDamping>
+  <PhysicsObjectFriction>0.200000002980232</PhysicsObjectFriction>
+  <PhysicsObjectAwake>-1</PhysicsObjectAwake>
+  <PhysicsObjectKinematic>0</PhysicsObjectKinematic>
+  <PhysicsShapePoints/>
+</object>

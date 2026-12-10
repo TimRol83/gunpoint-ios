@@ -4,7 +4,7 @@ BubbleText=argument4
 
 if string(BubbleText)!="" { 
 
-    scr_set_font(global.fMissionText)
+    scr_set_font(fMissionText)
     
     Left=round(argument0)
     Right=round(argument2)

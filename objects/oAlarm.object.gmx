@@ -1,161 +1,323 @@
-<object><spriteName>sAlarm</spriteName><solid>0</solid><visible>-1</visible><depth>-1</depth><persistent>0</persistent><parentName>oPrankables</parentName><maskName>&lt;undefined&gt;</maskName><events>
-    <event eventtype="2" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if sprite_index=sAlarmActive {   
-        sprite_index=sAlarm
-        sound_stop(aAlarm)
-}
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>/*
-if CameraCount&lt;1 {
-    DrawCountdown=false
-    Activate=true
-    Reset=false
-}
-*/
-</string></argument></arguments></action></event>
-    <event eventtype="2" enumb="9"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>;
-</string></argument></arguments></action></event>
-    <event eventtype="0" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>Activate = 0;
-ActivateTarge = 0;
-CameraCount = 0;
-CrosslinkHighligh = 0;
-Descriptio = 0;
-Disarm = 0;
-DrawCountdown = 0;
-LinkSource = 0;
-MySound = 0;
-OldLinkSource = 0;
-Problem = 0;
-Reset = 0;
-TamperTimer = 0;
-Width = 0;
-draw_rectangl = 0;
-draw_set_alph = 0;
-draw_set_colo = 0;
-draw_set_halig = 0;
-draw_tex = 0;
-floo = 0;
-instance_creat = 0;
-instance_destro = 0;
-instance_exist = 0;
-proofing = 0;
-sound_pla = 0;
-sound_sto = 0;
-strin = 0;
-InitialiseElectronics()
-Name="an alarm"
-ConnectFromText="This alarm will activate"
-image_speed=0.3
-// Set up outlines
-OutlineLeft=bbox_left
-OutlineRight=bbox_right
-OutlineBottom=bbox_bottom
-OutlineTop=bbox_top
-CreateDescriber("An alarm. When it goes off, the nearest guard comes to deactivate it.")
-;
-;
-;
-;
-;
-;
-;
-;
-
-event_inherited();
-</string></argument></arguments></action></event>
-    <event eventtype="8" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>CrosslinkHighlight(sAlarmCrosslink)
-/*
-if DrawCountdown=true {
-    Width=(bbox_right+20)-(bbox_left-20)
-    draw_set_color(c_red)
-    draw_set_alpha(1)
-    draw_rectangle(bbox_left-20,bbox_bottom+20,bbox_left-20 + Width*(alarm[1]/TamperTimer),bbox_bottom+15,false)
-    scr_set_halign(fa_center)
-    if CameraCount&lt;1 { scr_draw_text(x,bbox_bottom+35,"Camera feed lost!") }
-    scr_set_halign(fa_left)
-}
-
-
-
-
-scr_draw_text(x,bbox_bottom+35,"reset " + string(Reset))
-scr_draw_text(x,bbox_bottom+25,"Problem " + Problem)
-
-
-
-
-//    scr_draw_text(x,bbox_bottom+10,string(floor(alarm[1]*room_speed)/100))
-    scr_draw_text(x,bbox_bottom+20,string(CameraCount))
-    if instance_exists(global.CurrentSource) {
-        if instance_exists(global.CurrentSource.LinkTarget) {
-            scr_draw_text(x,bbox_bottom+30,string(global.CurrentSource.LinkTarget.object_index))
-            scr_draw_text(x,bbox_bottom+40,string(object_index))
-            scr_draw_text(x,bbox_bottom+50,string(global.CurrentSource.object_index))
-        }
-    }*/
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="0"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>if Activate=true {
-//    if sprite_index=sAlarm { //We're not on
-        sprite_index=sAlarmActive
-        sound_stop(aAlarm)
-        sound_play(aAlarm)
-        //alarm[0]=180 // Boredom alarm, complicates matters#
-        if instance_exists(MySound) { with MySound { instance_destroy() } }
-        MySound=instance_create(x,y,oSuspiciousSound)
-/*    } else {
-        sprite_index=sAlarm
-        sound_stop(aAlarm)
-    }*/
-    Activate=false
-}
-
-if Disarm=true {
-    
-        sprite_index=sAlarm
-        sound_stop(aAlarm)
-        if instance_exists(MySound) { with MySound { instance_destroy() } }
-        Disarm=false
-        
-        ActivateTarget()
-        
-}
-
-
-/* Tamper proofing
-if OldLinkSource!=LinkSource  {
-        Problem="OldLinkSource!=LinkSource"
-        Reset=true
-}
-
-if instance_exists(LinkSource) {
-    if LinkSource.LinkTarget!=self.id { //The thing I think is linking to me isn't linking to me anymore!
-        Problem="LinkSource.LinkTarget!=self.id"
-        LinkSource=noone
-        Reset=true
-    }
-}
-
-OldLinkSource=LinkSource
-
-if floor(alarm[1]/30)=alarm[1]/30 { //Every 30 ticks of alarm[1]
-    sound_play(aSharpClick)
-}
-
-*/
-// Description
-Description("An alarm. Guards within one floor will hear it, and the nearest will come running.")
-</string></argument></arguments></action></event>
-    <event eventtype="3" enumb="1"><action><libid>1</libid><id>603</id><kind>7</kind><userelative>0</userelative><isquestion>0</isquestion><useapplyto>-1</useapplyto><exetype>2</exetype><functionname></functionname><codestring></codestring><whoName>self</whoName><relative>0</relative><isnot>0</isnot><arguments><argument><kind>1</kind><string>/*
-if CameraCount&lt;1 &amp;&amp; DrawCountdown=false &amp;&amp; Reset=true { //Start countdown if links have changed
-    alarm[1]=TamperTimer
-    DrawCountdown=true
-    Reset=false
-} else if CameraCount&gt;0 &amp;&amp; DrawCountdown=true { //Abort countdown
-    DrawCountdown=false
-    alarm[1]=-1
-}
-
-CameraCount=0
-
-*/
-</string></argument></arguments></action></event>
-</events></object>
+<!--This Document is generated by GameMaker, if you edit it by hand then you do so at your own risk!-->
+<object>
+  <spriteName>sAlarm</spriteName>
+  <solid>0</solid>
+  <visible>-1</visible>
+  <depth>-1</depth>
+  <persistent>0</persistent>
+  <parentName>oPrankables</parentName>
+  <maskName>&lt;undefined&gt;</maskName>
+  <events>
+    <event eventtype="0" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>Activate = 0;&#xD;
+ActivateTarge = 0;&#xD;
+CameraCount = 0;&#xD;
+CrosslinkHighligh = 0;&#xD;
+Descriptio = 0;&#xD;
+Disarm = 0;&#xD;
+DrawCountdown = 0;&#xD;
+LinkSource = 0;&#xD;
+MySound = 0;&#xD;
+OldLinkSource = 0;&#xD;
+Problem = 0;&#xD;
+Reset = 0;&#xD;
+TamperTimer = 0;&#xD;
+Width = 0;&#xD;
+draw_rectangl = 0;&#xD;
+draw_set_alph = 0;&#xD;
+draw_set_colo = 0;&#xD;
+draw_set_halig = 0;&#xD;
+draw_tex = 0;&#xD;
+floo = 0;&#xD;
+instance_creat = 0;&#xD;
+instance_destro = 0;&#xD;
+instance_exist = 0;&#xD;
+proofing = 0;&#xD;
+sound_pla = 0;&#xD;
+sound_sto = 0;&#xD;
+strin = 0;&#xD;
+InitialiseElectronics()&#xD;
+Name="an alarm"&#xD;
+ConnectFromText="This alarm will activate"&#xD;
+image_speed=0.3&#xD;
+// Set up outlines&#xD;
+OutlineLeft=bbox_left&#xD;
+OutlineRight=bbox_right&#xD;
+OutlineBottom=bbox_bottom&#xD;
+OutlineTop=bbox_top&#xD;
+CreateDescriber("An alarm. When it goes off, the nearest guard comes to deactivate it.")&#xD;
+;&#xD;
+;&#xD;
+;&#xD;
+;&#xD;
+;&#xD;
+;&#xD;
+;&#xD;
+;&#xD;
+&#xD;
+event_inherited();</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="9">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>;</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="1">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>/*&#xD;
+if CameraCount&lt;1 {&#xD;
+    DrawCountdown=false&#xD;
+    Activate=true&#xD;
+    Reset=false&#xD;
+}&#xD;
+*/</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="2" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>if sprite_index=sAlarmActive {   &#xD;
+        sprite_index=sAlarm&#xD;
+        sound_stop(aAlarm)&#xD;
+}</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="1">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>/*&#xD;
+if CameraCount&lt;1 &amp;&amp; DrawCountdown=false &amp;&amp; Reset=true { //Start countdown if links have changed&#xD;
+    alarm[1]=TamperTimer&#xD;
+    DrawCountdown=true&#xD;
+    Reset=false&#xD;
+} else if CameraCount&gt;0 &amp;&amp; DrawCountdown=true { //Abort countdown&#xD;
+    DrawCountdown=false&#xD;
+    alarm[1]=-1&#xD;
+}&#xD;
+&#xD;
+CameraCount=0&#xD;
+&#xD;
+*/</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="3" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>if Activate=true {&#xD;
+//    if sprite_index=sAlarm { //We're not on&#xD;
+        sprite_index=sAlarmActive&#xD;
+        sound_stop(aAlarm)&#xD;
+        sound_play(aAlarm)&#xD;
+        //alarm[0]=180 // Boredom alarm, complicates matters#&#xD;
+        if instance_exists(MySound) { with MySound { instance_destroy() } }&#xD;
+        MySound=instance_create(x,y,oSuspiciousSound)&#xD;
+/*    } else {&#xD;
+        sprite_index=sAlarm&#xD;
+        sound_stop(aAlarm)&#xD;
+    }*/&#xD;
+    Activate=false&#xD;
+}&#xD;
+&#xD;
+if Disarm=true {&#xD;
+    &#xD;
+        sprite_index=sAlarm&#xD;
+        sound_stop(aAlarm)&#xD;
+        if instance_exists(MySound) { with MySound { instance_destroy() } }&#xD;
+        Disarm=false&#xD;
+        &#xD;
+        ActivateTarget()&#xD;
+        &#xD;
+}&#xD;
+&#xD;
+&#xD;
+/* Tamper proofing&#xD;
+if OldLinkSource!=LinkSource  {&#xD;
+        Problem="OldLinkSource!=LinkSource"&#xD;
+        Reset=true&#xD;
+}&#xD;
+&#xD;
+if instance_exists(LinkSource) {&#xD;
+    if LinkSource.LinkTarget!=self.id { //The thing I think is linking to me isn't linking to me anymore!&#xD;
+        Problem="LinkSource.LinkTarget!=self.id"&#xD;
+        LinkSource=noone&#xD;
+        Reset=true&#xD;
+    }&#xD;
+}&#xD;
+&#xD;
+OldLinkSource=LinkSource&#xD;
+&#xD;
+if floor(alarm[1]/30)=alarm[1]/30 { //Every 30 ticks of alarm[1]&#xD;
+    sound_play(aSharpClick)&#xD;
+}&#xD;
+&#xD;
+*/&#xD;
+// Description&#xD;
+Description("An alarm. Guards within one floor will hear it, and the nearest will come running.")</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+    <event eventtype="8" enumb="0">
+      <action>
+        <libid>1</libid>
+        <id>603</id>
+        <kind>7</kind>
+        <userelative>0</userelative>
+        <isquestion>0</isquestion>
+        <useapplyto>-1</useapplyto>
+        <exetype>2</exetype>
+        <functionname></functionname>
+        <codestring></codestring>
+        <whoName>self</whoName>
+        <relative>0</relative>
+        <isnot>0</isnot>
+        <arguments>
+          <argument>
+            <kind>1</kind>
+            <string>CrosslinkHighlight(sAlarmCrosslink)&#xD;
+/*&#xD;
+if DrawCountdown=true {&#xD;
+    Width=(bbox_right+20)-(bbox_left-20)&#xD;
+    draw_set_color(c_red)&#xD;
+    draw_set_alpha(1)&#xD;
+    draw_rectangle(bbox_left-20,bbox_bottom+20,bbox_left-20 + Width*(alarm[1]/TamperTimer),bbox_bottom+15,false)&#xD;
+    scr_set_halign(fa_center)&#xD;
+    if CameraCount&lt;1 { scr_draw_text(x,bbox_bottom+35,"Camera feed lost!") }&#xD;
+    scr_set_halign(fa_left)&#xD;
+}&#xD;
+&#xD;
+&#xD;
+&#xD;
+&#xD;
+scr_draw_text(x,bbox_bottom+35,"reset " + string(Reset))&#xD;
+scr_draw_text(x,bbox_bottom+25,"Problem " + Problem)&#xD;
+&#xD;
+&#xD;
+&#xD;
+&#xD;
+//    scr_draw_text(x,bbox_bottom+10,string(floor(alarm[1]*room_speed)/100))&#xD;
+    scr_draw_text(x,bbox_bottom+20,string(CameraCount))&#xD;
+    if instance_exists(global.CurrentSource) {&#xD;
+        if instance_exists(global.CurrentSource.LinkTarget) {&#xD;
+            scr_draw_text(x,bbox_bottom+30,string(global.CurrentSource.LinkTarget.object_index))&#xD;
+            scr_draw_text(x,bbox_bottom+40,string(object_index))&#xD;
+            scr_draw_text(x,bbox_bottom+50,string(global.CurrentSource.object_index))&#xD;
+        }&#xD;
+    }*/</string>
+          </argument>
+        </arguments>
+      </action>
+    </event>
+  </events>
+  <PhysicsObject>0</PhysicsObject>
+  <PhysicsObjectSensor>0</PhysicsObjectSensor>
+  <PhysicsObjectShape>0</PhysicsObjectShape>
+  <PhysicsObjectDensity>0</PhysicsObjectDensity>
+  <PhysicsObjectRestitution>0</PhysicsObjectRestitution>
+  <PhysicsObjectGroup>0</PhysicsObjectGroup>
+  <PhysicsObjectLinearDamping>0</PhysicsObjectLinearDamping>
+  <PhysicsObjectAngularDamping>0</PhysicsObjectAngularDamping>
+  <PhysicsObjectFriction>0.200000002980232</PhysicsObjectFriction>
+  <PhysicsObjectAwake>-1</PhysicsObjectAwake>
+  <PhysicsObjectKinematic>0</PhysicsObjectKinematic>
+  <PhysicsShapePoints/>
+</object>

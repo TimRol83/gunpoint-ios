@@ -6,7 +6,7 @@ if global.ShowUseTips=true {
 
     if string(BubbleText)!="" { 
     
-    scr_set_font(global.fTutorialBold)    
+    scr_set_font(fTutorialBold)    
     Width=scr_string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
     Height=scr_string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)
     Left=floor(BubbleX-Width/2)

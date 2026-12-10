@@ -4,7 +4,7 @@ BubbleY=argument1;
 BubbleText=argument2;
 
 if string(BubbleText)!="" { 
-    scr_set_font(global.fMissionText)
+    scr_set_font(fMissionText)
 
     Width=scr_string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
     Height=scr_string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)*1.1

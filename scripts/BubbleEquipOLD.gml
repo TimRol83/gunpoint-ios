@@ -1,4 +1,4 @@
-scr_set_font(global.fTutorial)
+scr_set_font(fTutorial)
 
     Width=scr_string_width_ext(BubbleText,global.LineGap,global.MaxTextWidth)+global.TextMargin
     Height=scr_string_height_ext(BubbleText,global.LineGap,global.MaxTextWidth)*1.1

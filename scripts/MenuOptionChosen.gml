@@ -14,7 +14,7 @@ draw_rectangle(OptionLeft,OptionTop,OptionRight,OptionBottom,false)
 draw_set_color(c_white)
 draw_set_alpha(1)
 scr_set_halign(fa_center)
-scr_set_font(global.fChoiceText)
+scr_set_font(fChoiceText)
 
 scr_draw_text(floor((OptionLeft+OptionRight)/2),floor((OptionTop+OptionBottom)/2)-10,argument0)
 

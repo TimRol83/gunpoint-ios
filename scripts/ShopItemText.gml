@@ -6,7 +6,7 @@ TextColour=argument3
 
 if string(BubbleText)!="" { 
 
-    scr_set_font(global.fArial10)
+    scr_set_font(fArial10)
     Width=scr_string_width_ext(BubbleText,global.LineGap,150)+global.TextMargin
     Height=scr_string_height_ext(BubbleText,global.LineGap,150)*1.1
     Left=floor(BubbleX-Width/2)
